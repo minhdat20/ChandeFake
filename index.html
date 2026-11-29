@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHANDE BOOTCAMP — BY. MINGG (©26)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f1513'/%3E%3Cpath fill='%2368f12b' d='M10 18h10v28H10V18zm10-8h12v8H20v-8zm0 36h12v8H20v-8zm12-28h8v8h-8v-8zm0 20h8v8h-8v-8zm10-20h12v28H42V18z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Herr+Von+Muellerhoff&family=Phudu:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Preloader Curtain matching centered 4-col bar + pixel dot grid -->
+    <div class="cl__backdrop" id="preloader">
+      <canvas class="cl__dither" id="preloader-dither"></canvas>
+      <div class="cl__loader-bar" id="loader-bar">
+        <div class="cl__loader-cell cl__loader-cell--brand">
+          <div class="cl__brand-row">
+            <svg class="chande-mark chande-mark--sm" viewBox="0 0 64 44" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M0 10h12v24H0V10zm12-10h14v10H12V0zm0 34h14v10H12V34zm14-24h10v8H26v-8zm0 16h10v8H26v-8zm12-16h12v24H38V10zm12-10h14v10H50V0zm0 34h14v10H50V34z"
+              />
+            </svg>
+            <div class="cl__brand-text">
+              <span class="cl__brand-title">CHANDE<br />BOOTCAMP</span>
+              <span class="cl__loader-pct">LOADING<br /><span id="loader-pct">00%</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="cl__loader-cell cl__loader-cell--track">
+          <div class="cl__loader-fill" id="loader-fill"></div>
+        </div>
+        <div class="cl__loader-cell cl__loader-cell--nav">
+          <span class="cl__nav-stack">
+            <span class="cl__nav-idx mono">01</span>
+            <span class="cl__nav-main">WORKJAM</span>
+          </span>
+        </div>
+        <div class="cl__loader-cell cl__loader-cell--nav cl__loader-cell--segs">
+          <span class="cl__nav-stack">
+            <span class="cl__nav-idx mono">02</span>
+            <span class="cl__nav-main">CHILL &amp; FUN</span>
+          </span>
+          <span class="cl__loader-segs" id="loader-segs" aria-hidden="true"></span>
+        </div>
+        <div class="cl__loader-cell cl__loader-cell--end"></div>
+      </div>
+    </div>
+
+    <!-- Fixed 3D WebGL Butterfly Overlay -->
+    <canvas class="cflyer" id="flyer-canvas" aria-hidden="true"></canvas>
+
+    <!-- Fixed Top Navigation Bar -->
+    <header class="cl__bar" id="topbar">
+      <a href="/" class="cl__cell cl__cell--brand" data-route="/">
+        <div class="cl__brand-row">
+          <svg class="chande-mark chande-mark--sm" viewBox="0 0 64 44" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0 10h12v24H0V10zm12-10h14v10H12V0zm0 34h14v10H12V34zm14-24h10v8H26v-8zm0 16h10v8H26v-8zm12-16h12v24H38V10zm12-10h14v10H50V0zm0 34h14v10H50V34z"
+            />
+          </svg>
+          <div class="cl__brand-text">
+            <span class="cl__brand-title">CHANDE<br />BOOTCAMP</span>
+            <span class="cl__brand-clock mono" id="hanoi-clock">HANOI<br />11:30 GMT+7</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="cl__cell cl__cell--track">
+        <div class="cl__fill" id="scroll-fill"></div>
+        <div class="cl__track-inner">
+          <svg class="cl__eye" viewBox="0 0 60 36" aria-hidden="true">
+            <path
+              d="M3 18C10 6 20 3 30 3s20 3 27 15c-7 12-17 15-27 15S10 30 3 18Z"
+              fill="#f5f0e3"
+              stroke="#0f1513"
+              stroke-width="2.5"
+            />
+            <circle class="cl__eye-iris" cx="30" cy="18" r="8.5" fill="#245535" />
+            <circle class="cl__eye-pupil" cx="30" cy="18" r="4" fill="#0f1513" />
+          </svg>
+        </div>
+      </div>
+
+      <button type="button" class="cl__cell cl__cell--nav1" data-route="/gallery">
+        <span class="cl__nav-stack">
+          <span class="cl__nav-idx mono">01</span>
+          <span class="cl__nav-main">GALLERY</span>
+        </span>
+        <span class="cl__nav-tag mono">WORKJAM</span>
+      </button>
+
+      <button type="button" class="cl__cell cl__cell--nav2" data-route="/about">
+        <span class="cl__nav-stack">
+          <span class="cl__nav-idx mono">02</span>
+          <span class="cl__nav-main">ABOUT</span>
+        </span>
+        <span class="cl__nav-tag mono">CHILL &amp; FUN</span>
+      </button>
+
+      <button
+        type="button"
+        class="cl__menu"
+        id="menu-toggle"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <span class="dots4" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+    </header>
+
+    <!-- Fullscreen 12x6 Grid Menu -->
+    <nav class="cmenu" id="cmenu" aria-hidden="true">
+      <div class="cmenu__grid" id="cmenu-grid"></div>
+    </nav>
+
+    <main id="top" class="router-stage">
+      <div class="page-view page-view--home is-active" data-route-view="/">
+      <!-- Sticky Left Travel Column (spans Hero -> Intro -> Story) -->
+      <div class="hero-stage">
+        <aside class="travel__col is-short" aria-label="Bootcamp Recap & Manifesto">
+          <div class="travel__sticky">
+            <div class="hero-card__prog"><i id="hero-card-prog"></i></div>
+            <div class="travel__card">
+              <p class="travel__date b16">
+                2-4 OCTOBER<br />
+                RETREAT - HANOI, VN
+              </p>
+              <p class="travel__copy b16">
+                A COMMUNITY CONNECTING EVENT<br />
+                FOR VIETNAMESE DESIGNERS.<br />
+                IN THE MOST PEACEFUL WAY.
+              </p>
+              <button type="button" class="hero__recap" data-modal-open="recap">
+                <div class="hero__recap-media">
+                  <canvas id="recap-preview-canvas" width="464" height="278"></canvas>
+                </div>
+                <span class="hero__recap-pill">VIDEO RECAP</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- SECTION 1: HERO -->
+        <section class="hero" id="section-hero">
+          <canvas class="field__gl" data-field="hero" aria-hidden="true"></canvas>
+
+          <div class="hero__right">
+            <div class="hero__right-top">
+              <svg class="chande-mark chande-mark--md" viewBox="0 0 64 44" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M0 10h12v24H0V10zm12-10h14v10H12V0zm0 34h14v10H12V34zm14-24h10v8H26v-8zm0 16h10v8H26v-8zm12-16h12v24H38V10zm12-10h14v10H50V0zm0 34h14v10H50V34z"
+                />
+              </svg>
+            </div>
+            <div class="hero__right-bottom">
+              <h1 class="hero__title">CHANDE<br />BOOTCAMP<br />BY. MINGG</h1>
+              <span class="hero__year">(©26)</span>
+            </div>
+          </div>
+
+          <!-- 4 Staircase Portrait Cards -->
+          <div class="hero__cards" id="hero-cards">
+            <figure class="hero-card hero-card--1" data-card="0">
+              <canvas class="hero-card__cv" width="464" height="450"></canvas>
+              <figcaption class="hero-card__cap">
+                <span class="hero-card__num mono">01</span>
+                <span class="hero-card__name">KENNY HO</span>
+              </figcaption>
+            </figure>
+
+            <figure class="hero-card hero-card--2" data-card="1">
+              <canvas class="hero-card__cv" width="464" height="450"></canvas>
+              <figcaption class="hero-card__cap">
+                <span class="hero-card__num mono">02</span>
+                <span class="hero-card__name">HUY PHAN</span>
+              </figcaption>
+            </figure>
+
+            <figure class="hero-card hero-card--3" data-card="2">
+              <canvas class="hero-card__cv" width="464" height="450"></canvas>
+              <figcaption class="hero-card__cap">
+                <span class="hero-card__num mono">05</span>
+                <span class="hero-card__name">TRONG MOTION</span>
+              </figcaption>
+            </figure>
+
+            <figure class="hero-card hero-card--4" data-card="3">
+              <canvas class="hero-card__cv" width="464" height="450"></canvas>
+              <figcaption class="hero-card__cap">
+                <span class="hero-card__num mono">06</span>
+                <span class="hero-card__name">HANLION</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <button type="button" class="hero__scroll" data-scroll-to="#section-intro">
+            <span class="mono">SCROLL MORE</span>
+            <span class="hero__dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+        </section>
+
+        <!-- SECTION 2: HS-INTRO (Video 00:16 / 01:48: only lime smile pill left + orange eye pill right) -->
+        <section class="hs-intro" id="section-intro">
+          <div class="hs-intro__a">
+            <h2 class="d106">
+              AN EVENT FOR ALL DESIGNERS TO CONNECT.<br />
+              <span class="pill pill--lime" aria-hidden="true">
+                <svg viewBox="0 0 140 44" class="pill__smile">
+                  <path
+                    d="M16 14 C38 36, 102 36, 124 14"
+                    fill="none"
+                    stroke="#0f1513"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              LISTEN &amp; SHARE
+            </h2>
+          </div>
+          <div class="hs-intro__b">
+            <div class="d106 hs-intro__show">
+              SHOW
+              <span class="pill pill--orange" aria-hidden="true">
+                <svg viewBox="0 0 80 46" class="hs-intro__eye" id="intro-eye">
+                  <path
+                    d="M6 23C16 8 28 5 40 5s24 3 34 18c-10 15-22 18-34 18S16 38 6 23Z"
+                    fill="#fffef8"
+                    stroke="#0f1513"
+                    stroke-width="3"
+                  />
+                  <circle cx="40" cy="23" r="10" fill="#0f1513" class="eye-pupil" />
+                </svg>
+              </span>
+              <br />(THE LOVE)
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: HS-STORY -->
+        <section class="hs-story" id="section-story">
+          <div class="hs-story__pin">
+            <div class="hs-story__media is-zoom is-cells" id="story-stage">
+              <img
+                src="/assets/story-walk.jpg"
+                alt="Designers walking along misty pine trail"
+                class="hs-story__img hs-story__img--1"
+              />
+              <img
+                src="/assets/story-invite.jpg"
+                alt="Printed invitation cards on dark studio desk"
+                class="hs-story__img hs-story__img--2"
+              />
+              <!-- Concentric Nested Tunnel Frame Reveal -->
+              <div class="hs-story__tunnels" aria-hidden="true">
+                <div class="hs-story__tframe hs-story__tframe--1"></div>
+                <div class="hs-story__tframe hs-story__tframe--2"></div>
+                <div class="hs-story__tframe hs-story__tframe--3"></div>
+                <div class="hs-story__tframe hs-story__tframe--4"></div>
+              </div>
+            </div>
+
+            <div class="hs-story__col">
+              <article class="hs-story__panel hs-story__panel--top">
+                <span class="mono hs-story__tag">[ CHAPTER A ]</span>
+                <h3 class="d48">06 YEARS</h3>
+                <p class="mono">
+                  STARTED AS A SMALL STUDIO RETREAT IN 2020. SIX SEASONS LATER, CREATIVE DIRECTORS,
+                  3D ARTISTS, MOTION DESIGNERS &amp; INDIE FOUNDERS GATHER OFFLINE TO UNPLUG AND
+                  MAKE REAL ART TOGETHER.
+                </p>
+                <a href="#section-about" class="hs-story__link mono" data-scroll-to="#section-about">
+                  [ MINGG PATREON ]
+                </a>
+              </article>
+
+              <article class="hs-story__panel hs-story__panel--bot">
+                <span class="mono hs-story__tag">[ CHAPTER B ]</span>
+                <h3 class="d48">CHANDE.</h3>
+                <p class="mono">
+                  NO STAGE KEYNOTES, NO CORPORATE BADGES. JUST PRINTED INVITATIONS, SHARED MEALS,
+                  MUDDY BOOTS, SKETCHBOOKS, AND UNFILTERED CONVERSATIONS AROUND THE FIRE.
+                </p>
+                <a href="#section-agenda" class="hs-story__link mono" data-scroll-to="#section-agenda">
+                  [ CHANDE SEASON 01 ]
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION 4: HS-SCHEME & HS-STRIP -->
+      <section class="hs-scheme" id="section-scheme" aria-label="Color System Spectrum">
+        <div class="scheme scheme--fwd" data-scheme="fwd">
+          <div class="scheme__bar" style="--cb: #000000; --cf: #f5f0e3"></div>
+          <div class="scheme__bar" style="--cb: #0d1712; --cf: #e9e2c8"></div>
+          <div class="scheme__bar" style="--cb: #1c2e22; --cf: #dad0a7"></div>
+          <div class="scheme__bar" style="--cb: #2e4a39; --cf: #e9e2c8"></div>
+          <div class="scheme__bar" style="--cb: #3f6b4c; --cf: #f5f0e3"></div>
+          <div class="scheme__bar" style="--cb: #97a180; --cf: #0f1513"></div>
+          <div class="scheme__bar" style="--cb: #dad0a7; --cf: #1c2e22"></div>
+          <div class="scheme__bar" style="--cb: #e9e2c8; --cf: #0d1712"></div>
+          <div class="scheme__bar" style="--cb: #f5f0e3; --cf: #000000"></div>
+        </div>
+      </section>
+
+      <div class="hs-strip">
+        <div class="hs-strip__gl">
+          <canvas class="field__gl" data-field="strip-1" aria-hidden="true"></canvas>
+        </div>
+        <div class="hs-strip__marquee">
+          <div class="pillrun__track">
+            <span class="pillrun__pill is-cream"></span>
+            <span class="pillrun__pill is-lime"></span>
+            <span class="pillrun__pill is-cream"></span>
+            <span class="pillrun__pill is-lime"></span>
+            <span class="pillrun__pill is-cream"></span>
+            <span class="pillrun__pill is-lime"></span>
+            <span class="pillrun__pill is-cream"></span>
+            <span class="pillrun__pill is-lime"></span>
+            <span class="pillrun__pill is-cream"></span>
+            <span class="pillrun__pill is-lime"></span>
+            <span class="pillrun__pill is-cream"></span>
+            <span class="pillrun__pill is-lime"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: HS-LAND (Pinned Craft Table + Layered Pop-in Cutouts) -->
+      <section class="hs-land" id="section-land">
+        <div class="hs-land__pin">
+          <img
+            src="/assets/land-bg.jpg"
+            alt="Craft workshop table with tools and paper cutouts"
+            class="hs-land__bg"
+          />
+          <div class="hs-land__frame">
+            <!-- Piece 1: 03 DAYS Ticket -->
+            <div class="hs-land__piece hs-land__piece--1" data-land-piece="0">
+              <canvas class="cutout-canvas" id="cutout-ticket" width="995" height="788"></canvas>
+            </div>
+            <!-- Piece 2: 46 DESIGNERS JOINED Dithered Duck Stamp -->
+            <div class="hs-land__piece hs-land__piece--2" data-land-piece="1">
+              <canvas class="cutout-canvas" id="cutout-duck" width="603" height="603"></canvas>
+            </div>
+            <!-- Piece 3: IMMERSED IN NATURE + CHILL pill -->
+            <div class="hs-land__piece hs-land__piece--3" data-land-piece="2">
+              <canvas class="cutout-canvas" id="cutout-nature" width="1140" height="860"></canvas>
+            </div>
+            <!-- Piece 4: SHARE TO UNDERSTAND + NHẬU stamp (Video 00:29-00:33) -->
+            <div class="hs-land__piece hs-land__piece--4" data-land-piece="3">
+              <canvas class="cutout-canvas" id="cutout-share" width="1080" height="820"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: HS-ABOUT -->
+      <section class="hs-about" id="section-about">
+        <div class="hs-about__top">
+          <div class="hs-about__statement-wrap">
+            <h2 class="hs-about__statement d106 tfx-on" id="halftone-headline">
+              AMID THE RELENTLESS (RISE OF AI). WE LONG FOR A SPACE ROOTED IN NATURE, A PLACE OF
+              DEEP (STILLNESS). HERE WE SLOW DOWN TOGETHER.
+            </h2>
+            <h2 class="hs-about__statement hs-about__statement--sub d106 tfx-on">
+              SHARE &amp; LISTEN TO THE STORIES OF THE PAST YEAR. DESIGN IS NOT MERELY A PROFESSION.
+              IT IS A (WAY OF LIFE). CHERISHED.
+            </h2>
+          </div>
+
+          <div class="hs-about__aside">
+            <div class="hs-about__photo-box">
+              <img src="/assets/about-butterfly.jpg" alt="Pale lime butterfly on botanical stem" />
+            </div>
+            <p class="b16 hs-about__note">
+              WE BELIEVE CREATIVE ENERGY COMES FROM HUMAN PRESENCE — HANDS ON PAPER, EYES OFF
+              TIMELINES, AND SHARED CURIOSITY UNDER OPEN SKIES.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Concentric Ring Canvases -->
+        <div class="circles" id="about-circles">
+          <canvas
+            class="peek-cv peek-cv--big"
+            width="928"
+            height="928"
+            data-outer="#68f12b"
+            data-inner="#182220"
+            data-label="CONNECT"
+          ></canvas>
+          <div class="circles__right">
+            <canvas
+              class="peek-cv"
+              width="928"
+              height="928"
+              data-outer="#245535"
+              data-inner="#e9e2c8"
+              data-label="WORKJAM"
+            ></canvas>
+            <canvas
+              class="peek-cv"
+              width="928"
+              height="928"
+              data-outer="#0f1513"
+              data-inner="#68f12b"
+              data-label="CHILL"
+            ></canvas>
+          </div>
+        </div>
+
+        <!-- Included Roles Row (1-Column List + Left Bio + Right Passion Tag) -->
+        <div class="hs-about__roles-row">
+          <div class="hs-about__roles-left">
+            <p class="mono hs-about__roles-bio">
+              WE DO NOT JUST STOP AT ROLES. AROUND CHANDE, WE SHARE CREATIVE PERSPECTIVES AND
+              CONNECTIONS WITH ONE ANOTHER.<br />[ FOR EVERYONE ]
+            </p>
+            <div class="hs-about__roles-card">
+              <span class="mono hs-about__roles-kicker">WHO IS INCLUDED<br />IN THIS EVENT</span>
+              <img src="/assets/gallery-10.jpg" alt="Hands shaping raw terracotta clay pottery" />
+            </div>
+          </div>
+          <ul class="hs-about__roles d48">
+            <li>ART DIRECTOR</li>
+            <li>STUDIO FOUNDER</li>
+            <li>GAMER</li>
+            <li>AWARDS WINNER</li>
+            <li>PRODUCT DESIGNER</li>
+            <li>PLANTER</li>
+            <li>UI/UX DESIGNER</li>
+            <li>MOTION DESIGNER</li>
+            <li>3D DESIGNER</li>
+            <li>PHOTOGRAPHER</li>
+          </ul>
+          <div class="hs-about__passion d48">ALL YOU NEED<br />IS PASSION</div>
+        </div>
+
+        <!-- Split Transition Block -->
+        <div class="hs-about__split">
+          <div class="hs-about__split-left">
+            <div class="hs-about__ctas">
+              <button type="button" class="pill-cta pill-cta--forest" data-route="/gallery">
+                EXPLORE GALLERY
+              </button>
+              <button type="button" class="pill-cta pill-cta--lime" data-route="/about">
+                ABOUT US
+              </button>
+            </div>
+            <div class="hs-about__split-visuals">
+              <div class="scheme scheme--rev hs-about__scheme" data-scheme="rev">
+                <div class="scheme__bar" style="--cb: #f5f0e3; --cf: #000000"></div>
+                <div class="scheme__bar" style="--cb: #e9e2c8; --cf: #0d1712"></div>
+                <div class="scheme__bar" style="--cb: #dad0a7; --cf: #1c2e22"></div>
+                <div class="scheme__bar" style="--cb: #97a180; --cf: #2e4a39"></div>
+                <div class="scheme__bar" style="--cb: #3f6b4c; --cf: #3f6b4c"></div>
+                <div class="scheme__bar" style="--cb: #2e4a39; --cf: #97a180"></div>
+                <div class="scheme__bar" style="--cb: #1c2e22; --cf: #dad0a7"></div>
+                <div class="scheme__bar" style="--cb: #0d1712; --cf: #e9e2c8"></div>
+                <div class="scheme__bar" style="--cb: #000000; --cf: #f5f0e3"></div>
+              </div>
+              <img
+                src="/assets/land-bg.jpg"
+                alt="Craft table & design swatches"
+                class="hs-about__pottery"
+              />
+            </div>
+          </div>
+          <div class="hs-about__split-gl">
+            <canvas class="field__gl" data-field="about" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- Bottom Banner -->
+        <div class="hs-about__band">
+          <div class="dotrun dotrun--about" aria-hidden="true">
+            <div class="dotrun__track">
+              <i class="is-dark"></i><i class="is-light"></i>
+              <i class="is-dark"></i><i class="is-light"></i>
+              <i class="is-dark"></i><i class="is-light"></i>
+              <i class="is-dark"></i><i class="is-light"></i>
+            </div>
+          </div>
+          <div class="hs-about__band-text">
+            <h2 class="d106">(12) EVENTS AT BOOTCAMP</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: HS-POSTER (3D WebGL Bending Paper Collage) -->
+      <section class="hs-poster" id="section-poster">
+        <div class="hs-poster__pin">
+          <div class="hs-poster__topo" aria-hidden="true"></div>
+          <canvas class="paper-stack-canvas" id="poster-canvas"></canvas>
+        </div>
+      </section>
+
+      <!-- SECTION 8: HS-AGENDA -->
+      <section class="hs-agenda" id="section-agenda">
+        <!-- Expanding Concentric Circular Tunnel -->
+        <div class="hs-agenda__tunnel" id="agenda-tunnel">
+          <div class="tunnel__rings" aria-hidden="true">
+            <span class="tunnel__ring" style="--r: 1; --bg: #0f1513"></span>
+            <span class="tunnel__ring" style="--r: 2; --bg: #1c2e22"></span>
+            <span class="tunnel__ring" style="--r: 3; --bg: #68f12b"></span>
+            <span class="tunnel__ring" style="--r: 4; --bg: #c4ff6b"></span>
+            <span class="tunnel__ring" style="--r: 5; --bg: #f4f3eb"></span>
+          </div>
+          <div class="tunnel__center">
+            <div class="tunnel__pills">
+              <span class="pill-tag pill-tag--lime">AGENDA</span>
+              <span class="pill-tag pill-tag--dark">BOOTCAMP</span>
+            </div>
+            <h2 class="d106 hs-agenda__head">
+              KICK-OFF<br />
+              SETTLE IN<br />
+              GET TO KNOW EACH OTHER<br />
+              <span class="is-lime-txt">WORKSHOP—001: DAS<br />BY LUMEN STU.</span><br />
+              CHAN-PARTY
+            </h2>
+          </div>
+        </div>
+
+        <!-- 3 Day Schedule Blocks -->
+        <div class="agenda__days" id="agenda-days">
+          <!-- Day 1 -->
+          <article class="agenda__day is-cream" data-day="0">
+            <div class="agenda__edge agenda__edge--l d106">02<br />OCT</div>
+            <div class="agenda__edge agenda__edge--r d106">D—1<br />12—20</div>
+            <div class="agenda__body">
+              <div class="agenda__slider" data-slider="0">
+                <div class="agenda__prog-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="agenda__slides">
+                  <img src="/assets/agenda-1.jpg" alt="Cabin arrival in pine forest" class="is-active" />
+                  <img src="/assets/story-walk.jpg" alt="Forest trail walk" />
+                  <img src="/assets/agenda-2.jpg" alt="Evening campfire" />
+                </div>
+                <div class="agenda__controls">
+                  <button type="button" class="agenda__btn" data-dir="-1" aria-label="Previous slide">&lt;</button>
+                  <button type="button" class="agenda__btn" data-dir="1" aria-label="Next slide">&gt;</button>
+                </div>
+              </div>
+              <div class="agenda__gl-bar">
+                <canvas class="field__gl" data-field="agenda-1" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 2 (Dual Side-by-Side Frames + Segmented Progress + 3D Cube Bar, Video 00:53-00:55) -->
+          <article class="agenda__day is-cream" data-day="1">
+            <div class="agenda__edge agenda__edge--l d106">03<br />OCT</div>
+            <div class="agenda__edge agenda__edge--r d106">D—2<br />8—23</div>
+            <div class="agenda__body">
+              <h3 class="d106 agenda__title">
+                WAKE UP<br />
+                JOIN ME IN<br />
+                NATURE<br />
+                WORKSHOP—002:<br />
+                AI ERA BY EVERFIT<br />
+                CHANDE-NIGHT
+              </h3>
+              <div class="agenda__dual" data-slider="1">
+                <div class="agenda__dual-left">
+                  <img src="/assets/agenda-2.jpg" alt="Evening campfire gathering" />
+                </div>
+                <div class="agenda__dual-right">
+                  <div class="agenda__prog-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="agenda__slides agenda__slides--compact">
+                    <img src="/assets/story-walk.jpg" alt="Morning forest trail" class="is-active" />
+                    <img src="/assets/agenda-3.jpg" alt="Daytime outdoor workshop" />
+                    <img src="/assets/land-bg.jpg" alt="Craft table crafting" />
+                  </div>
+                  <div class="agenda__controls agenda__controls--float">
+                    <button type="button" class="agenda__btn" data-dir="-1" aria-label="Previous slide">&lt;</button>
+                    <button type="button" class="agenda__btn" data-dir="1" aria-label="Next slide">&gt;</button>
+                  </div>
+                </div>
+              </div>
+              <div class="agenda__gl-bar">
+                <canvas class="field__gl" data-field="agenda-2" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 3 (Dark Contrast) -->
+          <article class="agenda__day is-dark" data-day="2">
+            <div class="agenda__edge agenda__edge--l d106">04<br />OCT</div>
+            <div class="agenda__edge agenda__edge--r d106">D—3<br />8—12</div>
+            <div class="agenda__body">
+              <h3 class="d106 agenda__title">
+                EXCHANGE<br />
+                MEMORY GIFTS<br />
+                FAREWELL<br />
+                GET BACK — SAY GOODBYE<br />
+                TO CHANDE
+              </h3>
+              <div class="agenda__dual" data-slider="2">
+                <div class="agenda__dual-left">
+                  <img src="/assets/story-invite.jpg" alt="Printed design artifacts" />
+                </div>
+                <div class="agenda__dual-right">
+                  <div class="agenda__prog-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="agenda__slides agenda__slides--compact">
+                    <img src="/assets/agenda-1.jpg" alt="Morning wrap-up" class="is-active" />
+                    <img src="/assets/land-bg.jpg" alt="Craft table showcase" />
+                    <img src="/assets/agenda-3.jpg" alt="Community goodbye" />
+                  </div>
+                  <div class="agenda__controls agenda__controls--float">
+                    <button type="button" class="agenda__btn" data-dir="-1" aria-label="Previous slide">&lt;</button>
+                    <button type="button" class="agenda__btn" data-dir="1" aria-label="Next slide">&gt;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 9: HS-WALL -->
+      <section class="hs-wall" id="section-wall">
+        <div class="hs-wall__grid">
+          <div class="hs-wall__board" id="wall-board"></div>
+        </div>
+        <div class="hs-strip">
+          <div class="hs-strip__gl">
+            <canvas class="field__gl" data-field="strip-2" aria-hidden="true"></canvas>
+          </div>
+          <div class="hs-strip__marquee">
+            <div class="pillrun__track">
+              <span class="pillrun__pill is-cream"></span>
+              <span class="pillrun__pill is-lime"></span>
+              <span class="pillrun__pill is-cream"></span>
+              <span class="pillrun__pill is-lime"></span>
+              <span class="pillrun__pill is-cream"></span>
+              <span class="pillrun__pill is-lime"></span>
+              <span class="pillrun__pill is-cream"></span>
+              <span class="pillrun__pill is-lime"></span>
+              <span class="pillrun__pill is-cream"></span>
+              <span class="pillrun__pill is-lime"></span>
+              <span class="pillrun__pill is-cream"></span>
+              <span class="pillrun__pill is-lime"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: HS-QUOTE -->
+      <section class="hs-quote" id="section-quote">
+        <div class="hs-quote__main">
+          <div class="hs-quote__left">
+            <img src="/assets/portrait-1.jpg" alt="Quote author portrait" id="quote-portrait" />
+          </div>
+          <div class="hs-quote__right">
+            <blockquote class="hs-quote__text" id="quote-text">
+              “THREE DAYS IN THE WOODS REMINDED ME WHY WE FELL IN LOVE WITH MAKING THINGS IN THE
+              FIRST PLACE.”
+            </blockquote>
+            <div class="hs-quote__sig-row">
+              <svg class="hs-quote__sig" viewBox="0 0 220 110" id="quote-sig-svg">
+                <path
+                  id="quote-sig-path"
+                  d="M18 78 C36 24, 52 22, 46 80 C44 92, 62 52, 84 48 C102 44, 88 76, 108 72 C128 68, 138 36, 152 46 C164 56, 148 80, 174 70 C190 64, 198 56, 206 58"
+                  fill="none"
+                  stroke="#68f12b"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="hs-quote__meta mono">
+                <span id="quote-author">[ KAIXA ]</span>
+                <span id="quote-role">[ CREATIVE DIRECTOR · LUMEN STU. ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hs-quote__bar">
+          <div class="hs-quote__bar-accent"></div>
+          <div class="hs-quote__nav">
+            <button type="button" class="hs-quote__nav-btn" id="quote-prev" aria-label="Previous quote">
+              &lt;
+            </button>
+            <button type="button" class="hs-quote__nav-btn" id="quote-next" aria-label="Next quote">
+              &gt;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 11: HS-COLORS -->
+      <section class="hs-colors" aria-label="Transition Palette">
+        <div class="scheme is-3d" data-scheme="foot">
+          <div class="scheme__bar" style="--cb: #f5f0e3; --cf: #000000"></div>
+          <div class="scheme__bar" style="--cb: #e9e2c8; --cf: #0d1712"></div>
+          <div class="scheme__bar" style="--cb: #dad0a7; --cf: #1c2e22"></div>
+          <div class="scheme__bar" style="--cb: #97a180; --cf: #2e4a39"></div>
+          <div class="scheme__bar" style="--cb: #3f6b4c; --cf: #3f6b4c"></div>
+          <div class="scheme__bar" style="--cb: #2e4a39; --cf: #97a180"></div>
+          <div class="scheme__bar" style="--cb: #1c2e22; --cf: #dad0a7"></div>
+          <div class="scheme__bar" style="--cb: #0d1712; --cf: #e9e2c8"></div>
+          <div class="scheme__bar" style="--cb: #000000; --cf: #f5f0e3"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 12: HS-FOOT -->
+      <footer class="hs-foot" id="section-foot">
+        <div class="hs-foot__top">
+          <div class="hs-foot__credits">
+            <span class="mono hs-foot__sub">[ 46 ATTENDEES &amp; CONTRIBUTORS ]</span>
+            <p class="hs-foot__names" id="footer-credits"></p>
+          </div>
+          <div class="hs-foot__logo">
+            <svg class="chande-mark chande-mark--xl" viewBox="0 0 64 44" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M0 10h12v24H0V10zm12-10h14v10H12V0zm0 34h14v10H12V34zm14-24h10v8H26v-8zm0 16h10v8H26v-8zm12-16h12v24H38V10zm12-10h14v10H50V0zm0 34h14v10H50V34z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hs-foot__bottom">
+          <div class="hs-foot__gl">
+            <canvas class="field__gl" data-field="footer" aria-hidden="true"></canvas>
+          </div>
+
+          <div class="hs-foot__right">
+            <div class="hs-foot__ctas">
+              <button type="button" class="hs-foot__cta hs-foot__cta--1" data-modal-open="partner">
+                <span class="dots4 is-lime"><i></i><i></i><i></i><i></i></span>
+                <span>BECOME A PARTNER</span>
+                <span class="hs-foot__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="hs-foot__cta hs-foot__cta--2" data-modal-open="register">
+                <span class="dots4 is-lime"><i></i><i></i><i></i><i></i></span>
+                <span>REGISTER FOR THE NEXT EVENT</span>
+                <span class="hs-foot__arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="hs-foot__links">
+              <div class="hs-foot__col">
+                <span class="mono hs-foot__col-h">[ SOCIAL ]</span>
+                <a href="#top" data-scroll-to="top">FACEBOOK</a>
+                <a href="#top" data-scroll-to="top">YOUTUBE</a>
+                <a href="#top" data-scroll-to="top">INSTAGRAM</a>
+                <a href="#top" data-scroll-to="top">LINKEDIN</a>
+              </div>
+              <div class="hs-foot__col">
+                <span class="mono hs-foot__col-h">[ MINGG PATREON ]</span>
+                <a href="#top" data-scroll-to="top">PATREON</a>
+                <a href="#top" data-scroll-to="top">DISCORD</a>
+                <a href="#top" data-scroll-to="top">BEHANCE</a>
+              </div>
+              <div class="hs-foot__col">
+                <span class="mono hs-foot__col-h">[ SITE INDEX ]</span>
+                <a href="#section-hero" data-scroll-to="#section-hero">HOME</a>
+                <a href="/gallery" data-route="/gallery">GALLERY</a>
+                <a href="/about" data-route="/about">ABOUT</a>
+                <a href="#section-agenda" data-scroll-to="#section-agenda">AGENDA</a>
+              </div>
+              <div class="hs-foot__col">
+                <span class="mono hs-foot__col-h">[ BACK TO TOP ]</span>
+                <a href="#top" data-scroll-to="top">↑ TOP</a>
+                <a href="#top" data-scroll-to="top">IG: @CHANDE.CAMP</a>
+                <a href="#top" data-scroll-to="top">FLICKR: @CHANDECAMP</a>
+                <a href="#top" data-scroll-to="top">CONTACT BY EMAIL</a>
+              </div>
+            </div>
+
+            <div class="hs-foot__bar mono">
+              <span>[ CHANDE2026. ALL RIGHTS RESERVED ]</span>
+              <span>[ ASK AI ABOUT CHANDE ]</span>
+              <span>[ MADE BY LUMEN STU. · DESIGN BY KAIXA ]</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+      </div>
+
+      <!-- Subpage View: /gallery -->
+      <div class="page-view page-view--gallery" data-route-view="/gallery" hidden></div>
+
+      <!-- Subpage View: /about -->
+      <div class="page-view page-view--about" data-route-view="/about" hidden></div>
+    </main>
+
+    <!-- 3-Layer "Stack" Page Transition Overlay + Bayer16 Dither -->
+    <div class="ctrans" id="ctrans" aria-hidden="true">
+      <div class="ctrans__bg" id="ctrans-bg">
+        <div class="ctrans__hud">
+          <span class="ctrans__title" id="ctrans-title">GALLERY</span>
+          <span class="ctrans__idx" id="ctrans-idx">002</span>
+        </div>
+      </div>
+      <div class="ctrans__mid" id="ctrans-mid">
+        <canvas class="ctrans__dither" id="ctrans-dither"></canvas>
+      </div>
+    </div>
+
+    <!-- Interactive Drawer / Modal for Gallery, Recap, Partner & Registration -->
+    <div class="cmodal" id="cmodal" aria-hidden="true">
+      <div class="cmodal__backdrop" data-modal-close></div>
+      <div class="cmodal__box">
+        <div class="cmodal__head">
+          <span class="mono" id="cmodal-tag">[ MODAL ]</span>
+          <button type="button" class="cmodal__close mono" data-modal-close>[ CLOSE × ]</button>
+        </div>
+        <div class="cmodal__body" id="cmodal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
