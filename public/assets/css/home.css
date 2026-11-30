@@ -135,8 +135,8 @@ a.pill:hover, a.pill:focus-visible{background-size:100% 100%; color:var(--on)}
 .hs-scheme .scheme{position:absolute; left:calc(492 * var(--u)); right:0; top:0}
 
 /* ---------------------------------------------------------------- 4. STRIP */
-.hs-strip{height:calc(96 * var(--u))} /* vừa đúng dải — không chừa khoảng kem trước phong cảnh */
-.strip{position:absolute; left:0; right:0; height:calc(96 * var(--u)); display:flex}
+.hs-strip{height:calc(96 * var(--u)); overflow:visible; z-index:2} /* vừa đúng dải — overflow:visible để ô gạch dạt tràn 2 mép dọc như footer */
+.strip{position:absolute; left:0; right:0; height:calc(96 * var(--u)); display:flex; background:#000}
 .strip__field{width:50%; height:100%}
 .strip__run{width:50%; height:100%; background:#1b2524; position:relative}
 .strip__run .pillrun{position:absolute; left:calc(24 * var(--u)); top:calc(20 * var(--u)); width:calc(911 * var(--u)); height:calc(56 * var(--u))}
@@ -335,8 +335,8 @@ a.pill:hover, a.pill:focus-visible{background-size:100% 100%; color:var(--on)}
 .hs-wall__grid{left:0; right:0; top:calc(322 * var(--u)); bottom:calc(96 * var(--u));
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M0 .5H96M.5 0V96' stroke='%23212121' stroke-dasharray='4 4'/%3E%3C/svg%3E") 0 0 / calc(96 * var(--u)) calc(96 * var(--u))}
 /* bảng collage kéo thả (chande-wall.js): toạ độ mảnh theo px bản 1920 (× --u) tính từ đỉnh section */
-.hs-wall__board{inset:0; z-index:1}
-.wall__piece{position:absolute; display:block; height:auto; max-width:none; transform-origin:50% 50%; user-select:none; -webkit-user-drag:none;
+.hs-wall__board{inset:0; z-index:1; pointer-events:none}
+.wall__piece{position:absolute; display:block; height:auto; max-width:none; transform-origin:50% 50%; user-select:none; -webkit-user-drag:none; pointer-events:auto;
   left:calc(var(--x) * var(--u)); top:calc(var(--y) * var(--u)); width:calc(var(--w) * var(--u)); rotate:calc(var(--r) * 1deg);
   transition:scale .2s cubic-bezier(.2,.7,.2,1), filter .2s ease}
 @media (hover:hover) and (pointer:fine){ .wall__piece{cursor:grab} }

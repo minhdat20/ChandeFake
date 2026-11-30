@@ -535,8 +535,9 @@ void main() {
   // Vùng lẻ (canvas nằm trong chính nó): canvas nới ra `pad` px mỗi phía, tràn
   // khỏi phần tử (overflow: visible) để ô Dạt có chỗ tràn ra. Nhóm root (hero)
   // không cần — canvas của nó đã phủ cả root, rộng hơn các vùng.
+  const hasFinePointer = () => matchMedia('(any-pointer: fine), (pointer: fine)').matches
   function padFor(g) {
-    if (g.root.hasAttribute('data-field-root') || !matchMedia('(pointer: fine)').matches) return 0
+    if (g.root.hasAttribute('data-field-root') || !hasFinePointer()) return 0
     return Math.ceil(g.root.clientWidth / Math.max(1, regionOptions(g.root).tiles)) + 2
   }
   function measure(g) {
@@ -564,6 +565,7 @@ void main() {
   // Bỏ qua chính phần tử .field (nền ảnh dự phòng). Chỉ đọc khi đang rê chuột,
   // mỗi khung — nền đang chuyển màu (hero sáng ↔ tối) thì khe đổi theo.
   function bgBehind(g, rg) {
+    if (rg.el.dataset.fieldGap) return hexToRgb(rg.el.dataset.fieldGap)
     let el = (g.root.hasAttribute('data-field-root') ? rg.el : g.root).parentElement
     while (el) {
       const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)
@@ -574,6 +576,10 @@ void main() {
   }
 
   function drawGroup(g) {
+    if (!g.r && !g.failed && g.visible && (!g.lostAt || performance.now() - g.lostAt > 500)) {
+      ensureRenderer(g)
+      measure(g)
+    }
     if (!g.r) return
     // ngân sách điểm ảnh: màn rất lớn (5K, toàn màn hình) thì hạ độ phân giải canvas — ô gạch
     // mềm, nhìn không khác mà đỡ hẳn việc cho GPU
@@ -631,8 +637,19 @@ void main() {
   function flipped(el) {
     return el.dataset.fieldFlip === 'y' || (el.dataset.fieldFlipNarrow === 'y' && matchMedia('(max-width: 899px)').matches)
   }
-  function onPointer(rg, e) {
+  function onPointer(rg, e, g) {
     const r = rg.el.getBoundingClientRect()
+    if (r.width < 1 || r.height < 1) return
+    if (g) {
+      if (!g.visible && r.bottom > 0 && r.top < innerHeight) {
+        g.visible = true
+        g.seen = performance.now()
+      }
+      if (!g.r && !g.failed) {
+        ensureRenderer(g)
+        measure(g)
+      }
+    }
     const x = (e.clientX - r.left) / r.width
     const yDom = (e.clientY - r.top) / r.height
     // shader: vUv.y đi từ ĐÁY; vùng lật dọc thì uv.y = 1 - vUv.y = yDom
@@ -640,6 +657,72 @@ void main() {
     rg.target = { x, y, on: 1 }
     kick()
   }
+
+  const lastPointer = { x: -1e4, y: -1e4, active: false }
+  function isPointerBlocked(target) {
+    return (
+      document.documentElement.classList.contains('menu-open') ||
+      document.documentElement.classList.contains('cl-loading') ||
+      !!target?.closest?.('.cmenu, .vbox, .cl__bar, .hero-card, .wall__piece, .agenda__nav, .agenda__nnav')
+    )
+  }
+  function syncGlobalPointer(clientX, clientY, target) {
+    if (reduced.matches || !CONFIG.hover) return
+    const blocked = isPointerBlocked(target)
+    groups.forEach((g) => {
+      if (!g.root.isConnected) return
+      g.regions.forEach((rg) => {
+        const r = rg.el.getBoundingClientRect()
+        const hit =
+          !blocked &&
+          r.width >= 1 &&
+          r.height >= 1 &&
+          clientX >= r.left &&
+          clientX <= r.right &&
+          clientY >= r.top &&
+          clientY <= r.bottom
+        if (hit) {
+          onPointer(rg, { clientX, clientY }, g)
+        } else if (rg.target?.on) {
+          rg.target.on = 0
+          kick()
+        }
+      })
+    })
+  }
+  function clearGlobalPointers() {
+    lastPointer.active = false
+    groups.forEach((g) =>
+      g.regions.forEach((rg) => {
+        if (rg.target?.on) {
+          rg.target.on = 0
+          kick()
+        }
+      }),
+    )
+  }
+  addEventListener(
+    'pointermove',
+    (e) => {
+      if (reduced.matches || e.pointerType === 'touch') return
+      lastPointer.x = e.clientX
+      lastPointer.y = e.clientY
+      lastPointer.active = true
+      syncGlobalPointer(e.clientX, e.clientY, e.target)
+    },
+    { passive: true },
+  )
+  addEventListener(
+    'scroll',
+    () => {
+      if (!lastPointer.active || reduced.matches || !CONFIG.hover) return
+      const hitEl = document.elementFromPoint(lastPointer.x, lastPointer.y)
+      syncGlobalPointer(lastPointer.x, lastPointer.y, hitEl)
+    },
+    { passive: true },
+  )
+  document.addEventListener('pointerleave', clearGlobalPointers)
+  addEventListener('blur', clearGlobalPointers)
 
   let frameScale = 1 // thời gian khung này / (1000/30 ms)
   function loop(t) {
@@ -682,9 +765,9 @@ void main() {
     io.observe(root)
     ro.observe(root)
     regionEls.forEach((el) => el !== root && ro.observe(el))
-    if (!reduced.matches && matchMedia('(pointer: fine)').matches) {
+    if (!reduced.matches && hasFinePointer()) {
       g.regions.forEach((rg) => {
-        rg.onMove = (e) => onPointer(rg, e)
+        rg.onMove = (e) => e.pointerType !== 'touch' && onPointer(rg, e, g)
         rg.onLeave = () => {
           if (rg.target) rg.target.on = 0
           kick()
@@ -731,7 +814,16 @@ void main() {
     if (!g.r) return void (g.failed = true)
     // trình duyệt tự huỷ khung (quá số khung, GPU reset): về ảnh tĩnh, lần tới hiện lại thì dựng khung mới
     const cv = g.canvas
-    cv.addEventListener('webglcontextlost', () => g.canvas === cv && g.r && freeGroup(g), { once: true })
+    cv.addEventListener(
+      'webglcontextlost',
+      () => {
+        if (g.canvas === cv && g.r) {
+          g.lostAt = performance.now()
+          freeGroup(g)
+        }
+      },
+      { once: true },
+    )
     // Root nhóm: canvas nằm DƯỚI mọi lớp khác của root. Vùng lẻ: phủ trong chính nó.
     if (g.root.hasAttribute('data-field-root')) g.root.prepend(g.canvas)
     else g.root.appendChild(g.canvas)

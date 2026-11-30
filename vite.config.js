@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-function chandeStaticMpaPlugin() {
+function chandeStaticMpaPlugins() {
   const pageMap = {
     '/': 'index.html',
     '/index': 'index.html',
@@ -22,7 +22,6 @@ function chandeStaticMpaPlugin() {
       const [pathname, query = ''] = req.url.split('?');
       const qs = query ? `?${query}` : '';
 
-      // Normalize trailing slashes on /about/ and /gallery/ so relative assets/... resolve from /
       if (pathname === '/about/' || pathname === '/gallery/') {
         res.statusCode = 302;
         res.setHeader('Location', pathname.slice(0, -1) + qs);
@@ -54,36 +53,56 @@ function chandeStaticMpaPlugin() {
   const savedTags = new Map();
   let seq = 0;
 
-  return {
-    name: 'chande-static-mpa',
-    configureServer(server) {
-      attachCleanUrlMiddleware(server.middlewares, true);
-    },
-    configurePreviewServer(server) {
-      attachCleanUrlMiddleware(server.middlewares, false);
-    },
-    transformIndexHtml: {
-      order: 'pre',
-      handler(html) {
-        // Preserve static /public/assets stylesheet & script tags verbatim during vite build
-        return html.replace(
-          /<(?:link\b[^>]*href=["'](?:\.?\/)?assets\/[^"']+["'][^>]*|script\b[^>]*src=["'](?:\.?\/)?assets\/[^"']+["'][^>]*><\/script)>/gi,
-          (match) => {
-            const token = `<!--CHANDE_STATIC_${++seq}-->`;
-            savedTags.set(token, match);
-            return token;
-          }
-        );
+  const restoreTokens = (html) =>
+    html.replace(/<!--CHANDE_STATIC_(\d+)-->/g, (full) => savedTags.get(full) || full);
+
+  return [
+    {
+      name: 'chande-static-mpa-pre',
+      enforce: 'pre',
+      configureServer(server) {
+        attachCleanUrlMiddleware(server.middlewares, true);
+      },
+      configurePreviewServer(server) {
+        attachCleanUrlMiddleware(server.middlewares, false);
+      },
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          return html.replace(
+            /<(?:link\b[^>]*href=["'](?:\.?\/)?assets\/[^"']+["'][^>]*|script\b[^>]*src=["'](?:\.?\/)?assets\/[^"']+["'][^>]*><\/script)>/gi,
+            (match) => {
+              const token = `<!--CHANDE_STATIC_${++seq}-->`;
+              savedTags.set(token, match);
+              return token;
+            }
+          );
+        }
       }
     },
-    generateBundle(_, bundle) {
-      for (const item of Object.values(bundle)) {
-        if (item.type === 'asset' && typeof item.source === 'string' && item.fileName.endsWith('.html')) {
-          item.source = item.source.replace(/<!--CHANDE_STATIC_\d+-->/g, (tok) => savedTags.get(tok) || tok);
+    {
+      name: 'chande-static-mpa-post',
+      enforce: 'post',
+      generateBundle(_, bundle) {
+        for (const item of Object.values(bundle)) {
+          if (item.type === 'asset' && typeof item.source === 'string' && item.fileName.endsWith('.html')) {
+            item.source = restoreTokens(item.source);
+          }
+        }
+      },
+      writeBundle(options) {
+        const outDir = options.dir || path.resolve(__dirname, 'dist');
+        for (const htmlFile of ['index.html', 'about.html', 'gallery.html']) {
+          const fp = path.join(outDir, htmlFile);
+          if (!fs.existsSync(fp)) continue;
+          const cur = fs.readFileSync(fp, 'utf8');
+          if (cur.includes('<!--CHANDE_STATIC_')) {
+            fs.writeFileSync(fp, restoreTokens(cur), 'utf8');
+          }
         }
       }
     }
-  };
+  ];
 }
 
 export default defineConfig({
@@ -91,7 +110,7 @@ export default defineConfig({
   optimizeDeps: {
     entries: []
   },
-  plugins: [chandeStaticMpaPlugin()],
+  plugins: chandeStaticMpaPlugins(),
   build: {
     rollupOptions: {
       input: {
