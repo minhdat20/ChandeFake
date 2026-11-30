@@ -1,867 +1,589 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chande Bootcamp 2026 by Mingg Patreon - Design Community in Vietnam</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f1513'/%3E%3Cpath fill='%2368f12b' d='M10 18h10v28H10V18zm10-8h12v8H20v-8zm0 36h12v8H20v-8zm12-28h8v8h-8v-8zm0 20h8v8h-8v-8zm10-20h12v28H42V18z'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,700&family=Herr+Von+Muellerhoff&family=Phudu:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- Preloader Curtain matching centered 4-col bar + pixel dot grid -->
-    <div class="cl__backdrop" id="preloader">
-      <canvas class="cl__dither" id="preloader-dither"></canvas>
-      <div class="cl__loader-bar" id="loader-bar">
-        <div class="cl__loader-cell cl__loader-cell--brand">
-          <div class="cl__brand-row">
-            <svg class="chande-mark chande-mark--sm" viewBox="0 0 46.4 32" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M10.7594 32H0V21.3333H10.7594V32ZM46.4 32H35.6406V21.3333H46.4V32ZM21.5188 10.6667V14.6667C21.5188 18.3486 18.5081 21.3333 14.7942 21.3333H10.7594V10.6667H0V0H10.7594L21.5188 10.6667ZM35.6406 21.3333H31.6058C27.8919 21.3333 24.8812 18.3486 24.8812 14.6667V10.6667L35.6406 0H46.4V10.6667H35.6406V21.3333Z"
-              />
-            </svg>
-            <div class="cl__brand-text">
-              <span class="cl__brand-title">CHANDE<br />BOOTCAMP</span>
-              <span class="cl__loader-pct">LOADING<br /><span id="loader-pct">00%</span></span>
-            </div>
+<head>
+<meta charset="utf-8">
+<title>Chande Bootcamp 2026 by Mingg Patreon - Design Community in Vietnam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chande Bootcamp by Mingg is a retreat that connects Vietnamese designers: three days to listen, share and show the love at Ke Retreat, Hanoi. Sự kiện kết nối cộng đồng designer Việt Nam.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.chandebootcamp.com/">
+<meta name="theme-color" content="#182220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chande Bootcamp">
+<meta property="og:title" content="Chande Bootcamp 2026 by Mingg Patreon - Design Community in Vietnam">
+<meta property="og:description" content="Chande Bootcamp by Mingg is a retreat that connects Vietnamese designers: three days to listen, share and show the love at Ke Retreat, Hanoi. Sự kiện kết nối cộng đồng designer Việt Nam.">
+<meta property="og:url" content="https://www.chandebootcamp.com/">
+<meta property="og:image" content="https://www.chandebootcamp.com/assets/img/og-share-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://www.chandebootcamp.com/#org","name":"Chande Bootcamp","alternateName":["Chande Bootcamp by Mingg","Chande"],"url":"https://www.chandebootcamp.com/","logo":"https://www.chandebootcamp.com/assets/img/favicon-32.png"},
+ {"@type":"WebSite","@id":"https://www.chandebootcamp.com/#site","name":"Chande Bootcamp","alternateName":"Chande Bootcamp by Mingg","url":"https://www.chandebootcamp.com/","publisher":{"@id":"https://www.chandebootcamp.com/#org"},"inLanguage":"en"}
+]}
+</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="preload" href="assets/fonts/Phudu-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Phudu-Medium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Phudu-SemiBold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeistMono-Medium-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=202611190341">
+<link rel="stylesheet" href="assets/css/home.css?v=202611190341">
+<link rel="stylesheet" href="assets/css/gallery.css?v=202611190341">
+<link rel="stylesheet" href="assets/css/form.css?v=202611190341">
+<!-- Khung hình đầu: màn loading do JS dựng ở cuối trang, nên trước đó tô nền tối + ẩn
+     nội dung (không chớp nền kem). chande-loading.js gỡ cl-boot ngay khi đã gắn màn loading. -->
+<style>html.cl-boot,html.cl-boot body{background:#182220}html.cl-boot body>:not(.cl){visibility:hidden}</style>
+<script>document.documentElement.classList.add('cl-boot');setTimeout(function(){document.documentElement.classList.remove('cl-boot')},5000)</script>
+</head>
+<body data-barba="wrapper">
+
+<!-- Rèm chuyển trang mount vào đây: nằm trong wrapper, NGOÀI container. -->
+<div data-transition-wrap></div>
+
+<!-- Ribbon Awwwards (Honorable Mention) — mã Awwwards cấp, đổi màu theo site: nền xanh neon, chữ xanh đen (site.css .aw-ribbon).
+     Nằm NGOÀI container Barba: giữ nguyên khi chuyển trang. -->
+<div id="awwwards" class="aw-ribbon"><a href="https://www.awwwards.com/sites/chande-bootcamp-2026" target="_blank" rel="noopener" aria-label="Chande Bootcamp 2026 trên Awwwards — Honorable Mention"><svg width="53.08" height="171.358" viewBox="0 0 53.08 171.358" aria-hidden="true"><path class="aw-ribbon__bg" d="M0 0h53.08v171.358H0z"></path><g class="aw-ribbon__text"><path d="M20.047 153.665v-1.9h3.888v-4.093h-3.888v-1.9h10.231v1.9h-4.59v4.093h4.59v1.9zM29.898 142.236c-.331.565-.784.997-1.359 1.294s-1.222.446-1.944.446c-.721 0-1.369-.149-1.943-.446a3.316 3.316 0 0 1-1.36-1.294c-.331-.564-.497-1.232-.497-2.002s.166-1.438.497-2.002a3.316 3.316 0 0 1 1.36-1.294c.574-.297 1.223-.445 1.943-.445.723 0 1.369.148 1.944.445a3.307 3.307 0 0 1 1.359 1.294c.331.564.497 1.232.497 2.002s-.166 1.438-.497 2.002m-1.703-3.347c-.435-.33-.967-.496-1.601-.496-.633 0-1.166.166-1.601.496-.433.332-.649.78-.649 1.346 0 .564.217 1.013.649 1.345.435.331.968.497 1.601.497.634 0 1.166-.166 1.601-.497.435-.332.649-.78.649-1.345.001-.566-.214-1.014-.649-1.346M22.911 134.852v-1.813h1.186a3.335 3.335 0 0 1-.951-1.009 2.423 2.423 0 0 1-.352-1.271c0-.682.19-1.229.57-1.645.381-.413.932-.621 1.652-.621h5.262v1.812h-4.721c-.419 0-.727.096-.921.285-.195.19-.292.447-.292.769 0 .302.115.58.35.833.234.254.577.458 1.03.613.454.156.993.234 1.616.234h2.938v1.813h-7.367zM29.898 125.136a3.314 3.314 0 0 1-1.359 1.294c-.575.297-1.222.445-1.944.445-.721 0-1.369-.148-1.943-.445a3.322 3.322 0 0 1-1.36-1.294c-.331-.565-.497-1.232-.497-2.002 0-.771.166-1.438.497-2.003a3.313 3.313 0 0 1 1.36-1.293c.574-.297 1.223-.446 1.943-.446.723 0 1.369.149 1.944.446s1.028.728 1.359 1.293.497 1.232.497 2.003c.001.769-.166 1.436-.497 2.002m-1.703-3.347c-.435-.331-.967-.497-1.601-.497-.633 0-1.166.166-1.601.497-.433.331-.649.778-.649 1.345 0 .564.217 1.013.649 1.344.435.332.968.498 1.601.498.634 0 1.166-.166 1.601-.498.435-.331.649-.779.649-1.344.001-.567-.214-1.014-.649-1.345M22.911 117.75v-1.812h1.199c-.419-.265-.742-.586-.972-.966s-.345-.784-.345-1.213c0-.272.05-.569.146-.892l1.682.336a1.429 1.429 0 0 0-.205.76c0 .576.261 1.048.783 1.418.521.37 1.342.557 2.461.557h2.617v1.812h-7.366zM29.812 111.252c-.391.511-.857.851-1.403 1.016l-.776-1.446c.381-.138.68-.329.893-.577.215-.249.321-.544.321-.885a1.2 1.2 0 0 0-.168-.658c-.112-.175-.294-.263-.548-.263-.225 0-.406.105-.548.313-.142.21-.291.534-.446.973-.019.068-.058.17-.117.307-.224.565-.506 1.004-.848 1.315-.34.313-.779.467-1.314.467-.381 0-.727-.102-1.039-.306a2.185 2.185 0 0 1-.744-.84 2.554 2.554 0 0 1-.279-1.207c0-.497.105-.949.314-1.359.211-.408.506-.725.886-.949l.993 1.082c-.43.292-.644.686-.644 1.184a.84.84 0 0 0 .154.504.471.471 0 0 0 .401.212c.176 0 .338-.103.49-.307.15-.205.334-.604.547-1.199.205-.564.474-1.001.805-1.308.332-.308.756-.46 1.271-.46.721 0 1.299.229 1.732.687s.65 1.057.65 1.797c.001.759-.194 1.396-.583 1.907M35.481 17.006l-4.782 14.969h-3.266l-2.584-9.682-2.584 9.682h-3.268l-4.782-14.969h3.713l2.673 10.276 2.525-10.276h3.445l2.524 10.276 2.674-10.276zM37.978 27.163c1.426 0 2.496 1.068 2.496 2.495 0 1.425-1.07 2.495-2.496 2.495-1.425 0-2.494-1.07-2.494-2.495-.001-1.427 1.069-2.495 2.494-2.495"></path></g></svg></a></div>
+
+<main data-barba="container" data-barba-namespace="home">
+  <div class="page">
+    <!-- HERO — Figma node 513:33865. Toạ độ trong CSS là px khổ 1920, tính từ
+         mép dưới header (y - 80). Hành vi do assets/js/chande-hero.js. -->
+    <!-- Khung trôi của cụm chữ hero: từ hero tới hết dải màu kem → đen -->
+    <div class="travel">
+    <section class="hero" data-hero data-cms-section="Hero" aria-label="Chande Bootcamp by Mingg">
+      <div class="hero__stage field-root" data-field-root>
+        <div class="hero__field hero__field--a field" data-field></div>
+        <div class="hero__field hero__field--b field" data-field data-field-flip="y"></div>
+        <div class="hero__dark"></div>
+        <div class="hero__dark hero__dark--col"></div>
+        <!-- 41 ô (không phải 40): ô 4 rộng 234 = đúng 10 ô (960 / 41 ≈ 23.4) -> mép phải ảnh trùng khe ô, không lộ lát ô cụt -->
+        <div class="hero__field hero__field--c field" data-field data-field-tiles="41" data-field-flip-narrow="y"></div>
+        <!-- Dải viên thuốc (như section Strip) lấp khoảng từ đáy ảnh 4 tới đáy hero -->
+        <div class="hero__pills" aria-hidden="true"><div class="pillrun" data-marquee><div class="pillrun__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+        <!-- Thanh process: chạy hết thì đổi cả 4 ảnh -->
+        <div class="hero__col hero__col--progress">
+          <div class="hero__progress" role="progressbar" aria-label="Ảnh tiếp theo"
+               aria-valuemin="0" aria-valuemax="100"><span data-hero-fill></span></div>
+        </div>
+
+        <div class="hero__col hero__col--scroll">
+          <div class="hero__scroll">
+            <span>Scroll more</span>
+            <span class="hero__dots" aria-hidden="true"><img src="assets/img/home/dot.svg" alt="" width="4" height="4"><img src="assets/img/home/dot.svg" alt="" width="4" height="4"><img src="assets/img/home/dot.svg" alt="" width="4" height="4"></span>
           </div>
         </div>
-        <div class="cl__loader-cell cl__loader-cell--track">
-          <div class="cl__loader-fill" id="loader-fill"></div>
-        </div>
-        <div class="cl__loader-cell cl__loader-cell--nav">
-          <span class="cl__nav-stack">
-            <span class="cl__nav-idx mono">01</span>
-            <span class="cl__nav-main">WORKJAM</span>
-          </span>
-        </div>
-        <div class="cl__loader-cell cl__loader-cell--nav cl__loader-cell--segs">
-          <span class="cl__nav-stack">
-            <span class="cl__nav-idx mono">02</span>
-            <span class="cl__nav-main">CHILL &amp; FUN</span>
-          </span>
-          <span class="cl__loader-segs" id="loader-segs" aria-hidden="true"></span>
-        </div>
-        <div class="cl__loader-cell cl__loader-cell--end"></div>
-      </div>
-    </div>
 
-    <!-- Fixed 3D WebGL Butterfly Overlay -->
-    <canvas class="cflyer" id="flyer-canvas" aria-hidden="true"></canvas>
+        <!-- 4 ô ảnh. Ảnh dưới luôn bắt đầu ở mép trên thanh tên của ảnh trên. -->
+        <div class="hero__col hero__col--1"><figure class="hero-card" data-hero-slot data-levels="6">
+          <div class="hero-card__media"><img data-cms-person="0" src="assets/img/cms/index/hero-people-1-mv5g9c2c.webp" alt="Kenny Ho — Chande Bootcamp"></div>
+          <figcaption class="hero-card__cap" data-cms-person-cap="0"><span>01</span><span>Kenny Ho</span></figcaption>
+        </figure></div>
+        <div class="hero__col hero__col--2"><figure class="hero-card" data-hero-slot data-levels="4">
+          <div class="hero-card__media"><img data-cms-person="1" src="assets/img/cms/index/hero-people-2-mv593yex.webp" alt="Huy Phan — Chande Bootcamp"></div>
+          <figcaption class="hero-card__cap" data-cms-person-cap="1"><span>02</span><span>Huy Phan</span></figcaption>
+        </figure></div>
+        <div class="hero__col hero__col--3"><figure class="hero-card" data-hero-slot data-levels="4">
+          <div class="hero-card__media"><img data-cms-person="2" src="assets/img/cms/index/hero-people-3-mv59ioeq.webp" alt="Tam Do — Chande Bootcamp"></div>
+          <figcaption class="hero-card__cap" data-cms-person-cap="2"><span>03</span><span>Tam Do</span></figcaption>
+        </figure></div>
+        <div class="hero__col hero__col--4"><figure class="hero-card" data-hero-slot data-levels="6">
+          <div class="hero-card__media"><img data-cms-person="3" src="assets/img/cms/index/hero-people-21-mv58sh4b.webp" alt="Duong Vu — Chande Bootcamp"></div>
+          <figcaption class="hero-card__cap" data-cms-person-cap="3"><span>04</span><span>Ha Nguyen</span></figcaption>
+        </figure></div>
 
-    <!-- Fixed Top Navigation Bar (492 | 468 | 468 | 492 -> 25.625% | 24.375% | 24.375% | 25.625%) -->
-    <header class="cl is-done">
-      <div class="cl__bar" id="topbar">
-        <div class="cl__cell cl__cell--brand">
-          <div class="cl__row">
-            <a class="cl__brand" href="/" data-route="/">
-              <span class="cl__logo">
-                <svg viewBox="0 0 46.4 32" fill="none" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M10.7594 32H0V21.3333H10.7594V32ZM46.4 32H35.6406V21.3333H46.4V32ZM21.5188 10.6667V14.6667C21.5188 18.3486 18.5081 21.3333 14.7942 21.3333H10.7594V10.6667H0V0H10.7594L21.5188 10.6667ZM35.6406 21.3333H31.6058C27.8919 21.3333 24.8812 18.3486 24.8812 14.6667V10.6667L35.6406 0H46.4V10.6667H35.6406V21.3333Z"
-                  />
-                </svg>
-              </span>
-              <span class="cl__t"><span>CHANDE</span><span>BOOTCAMP</span></span>
-            </a>
-            <span class="cl__t cl__clock-wrap" id="hanoi-clock">
-              <span>HANOI</span>
-              <span>11:30 GMT+7</span>
-            </span>
+        <div class="hero__panel">
+          <img class="hero__mark" src="assets/img/home/logo-mark.svg" alt="" width="104" height="71.7241">
+          <div class="hero__headline">
+            <div>
+              <h1 class="hero__title">Chande<br>Bootcamp<br>By. Mingg</h1>
+              <p class="hero__sub">Special event organized by<br>Mingg Patreon - Design community</p>
+            </div>
+            <p class="hero__year">(<span>©</span>26)</p>
           </div>
         </div>
-
-        <div class="cl__cell cl__cell--track" id="scroll-track">
-          <span class="cl__eye" aria-hidden="true"></span>
-        </div>
-
-        <div class="cl__cell cl__cell--nav cl__cell--nav1" data-route="/gallery" role="button" tabindex="0">
-          <a class="cl__navlink" href="/gallery" data-route="/gallery">
-            <span class="cl__t cl__t--num"><span>01</span></span>
-            <span class="cl__t"><span>GALLERY</span></span>
-          </a>
-        </div>
-
-        <div class="cl__cell cl__cell--nav cl__cell--nav2" data-route="/about" role="button" tabindex="0">
-          <a class="cl__navlink" href="/about" data-route="/about">
-            <span class="cl__t cl__t--num"><span>02</span></span>
-            <span class="cl__t"><span>ABOUT</span></span>
-          </a>
-        </div>
-
-        <button
-          type="button"
-          class="cl__menu"
-          id="menu-toggle"
-          aria-label="Menu"
-          aria-expanded="false"
-        >
-          <svg class="cl__x" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="3" cy="3" r="3" fill="currentColor" style="--dx:0px;--dy:0px;--hx:-2px;--hy:-2px" />
-            <circle cx="17" cy="3" r="3" fill="currentColor" style="--dx:0px;--dy:0px;--hx:2px;--hy:-2px" />
-            <circle cx="3" cy="17" r="3" fill="currentColor" style="--dx:0px;--dy:0px;--hx:-2px;--hy:2px" />
-            <circle cx="17" cy="17" r="3" fill="currentColor" style="--dx:0px;--dy:0px;--hx:2px;--hy:2px" />
-            <circle cx="10" cy="10" r="3" fill="currentColor" style="--dx:-7px;--dy:-7px;--hx:-9px;--hy:-9px" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Fullscreen 12x6 Grid Menu -->
-    <nav class="cmenu" id="cmenu" aria-hidden="true">
-      <div class="cmenu__grid cmenu__lines" id="cmenu-lines" aria-hidden="true"></div>
-      <div class="cmenu__grid cmenu__items" id="cmenu-grid"></div>
-      <div class="cmenu__m" id="cmenu-mobile"></div>
-    </nav>
-
-    <main id="top" class="router-stage">
-      <div class="page-view page-view--home is-active" data-route-view="/">
-        <div class="page">
-          <!-- Travel Frame: Hero -> Intro -> Story -> Scheme -->
-          <div class="travel">
-            <!-- SECTION 1: HERO -->
-            <section class="hero" id="section-hero" data-hero aria-label="Chande Bootcamp by Mingg">
-              <div class="hero__stage field-root" data-field-root>
-                <div class="hero__field hero__field--a field" data-field></div>
-                <div class="hero__field hero__field--b field" data-field data-field-flip="y"></div>
-                <div class="hero__dark"></div>
-                <div class="hero__dark hero__dark--col"></div>
-                <div class="hero__field hero__field--c field" data-field data-field-tiles="41" data-field-flip-narrow="y"></div>
-
-                <div class="hero__pills" aria-hidden="true">
-                  <div class="pillrun" data-marquee>
-                    <div class="pillrun__track">
-                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Hero Progress Bar -->
-                <div class="hero__col hero__col--progress">
-                  <div class="hero__progress" role="progressbar" aria-label="Next portraits" aria-valuemin="0" aria-valuemax="100">
-                    <span id="hero-card-prog" data-hero-fill></span>
-                  </div>
-                </div>
-
-                <!-- Sticky Scroll Indicator -->
-                <div class="hero__col hero__col--scroll">
-                  <div class="hero__scroll">
-                    <span>Scroll more</span>
-                    <span class="hero__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  </div>
-                </div>
-
-                <!-- 4 Sticky Portrait Columns -->
-                <div class="hero__col hero__col--1">
-                  <figure class="hero-card" data-hero-slot data-levels="6">
-                    <div class="hero-card__media">
-                      <canvas class="hero-card__cv" width="468" height="540"></canvas>
-                    </div>
-                    <figcaption class="hero-card__cap">
-                      <span class="hero-card__num">01</span>
-                      <span class="hero-card__name">ECHO RIS</span>
-                    </figcaption>
-                  </figure>
-                </div>
-
-                <div class="hero__col hero__col--2">
-                  <figure class="hero-card" data-hero-slot data-levels="4">
-                    <div class="hero-card__media">
-                      <canvas class="hero-card__cv" width="468" height="540"></canvas>
-                    </div>
-                    <figcaption class="hero-card__cap">
-                      <span class="hero-card__num">02</span>
-                      <span class="hero-card__name">HOÀNG BÉO</span>
-                    </figcaption>
-                  </figure>
-                </div>
-
-                <div class="hero__col hero__col--3">
-                  <figure class="hero-card" data-hero-slot data-levels="4">
-                    <div class="hero-card__media">
-                      <canvas class="hero-card__cv" width="468" height="540"></canvas>
-                    </div>
-                    <figcaption class="hero-card__cap">
-                      <span class="hero-card__num">03</span>
-                      <span class="hero-card__name">GRACE NGUYEN</span>
-                    </figcaption>
-                  </figure>
-                </div>
-
-                <div class="hero__col hero__col--4">
-                  <figure class="hero-card" data-hero-slot data-levels="6">
-                    <div class="hero-card__media">
-                      <canvas class="hero-card__cv" width="468" height="540"></canvas>
-                    </div>
-                    <figcaption class="hero-card__cap">
-                      <span class="hero-card__num">04</span>
-                      <span class="hero-card__name">BINH PHAM</span>
-                    </figcaption>
-                  </figure>
-                </div>
-
-                <!-- Right Panel: Mark + Display Title + (©26) -->
-                <div class="hero__panel">
-                  <svg class="hero__mark" viewBox="0 0 46.4 32" fill="none" aria-hidden="true">
-                    <path
-                      fill="#000"
-                      d="M10.7594 32H0V21.3333H10.7594V32ZM46.4 32H35.6406V21.3333H46.4V32ZM21.5188 10.6667V14.6667C21.5188 18.3486 18.5081 21.3333 14.7942 21.3333H10.7594V10.6667H0V0H10.7594L21.5188 10.6667ZM35.6406 21.3333H31.6058C27.8919 21.3333 24.8812 18.3486 24.8812 14.6667V10.6667L35.6406 0H46.4V10.6667H35.6406V21.3333Z"
-                    />
-                  </svg>
-                  <div class="hero__headline">
-                    <div>
-                      <h1 class="hero__title">Chande<br />Bootcamp<br />By. Mingg</h1>
-                      <p class="hero__sub">Special event organized by<br />Mingg Patreon - Design community</p>
-                    </div>
-                    <p class="hero__year">(<span>©</span>26)</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Sticky Traveling Left Column (spans Hero -> Intro -> Story -> Scheme) -->
-              <div class="travel__col" data-travel>
-                <div class="travel__intro">
-                  <p class="hero__org">
-                    Special event organized by<br />
-                    Mingg Patreon - Design community
-                  </p>
-                  <div class="hero__intro-text">
-                    <p>2-4 October<br />Ke Retreat - Hanoi, VN</p>
-                    <p>A community connecting event<br />for Vietnamese designers.<br />In the most peaceful way.</p>
-                  </div>
-                  <figure
-                    class="hero__recap"
-                    data-modal-open="recap"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Watch full recap video"
-                  >
-                    <canvas class="hero__recap-cv" id="recap-canvas" width="468" height="280"></canvas>
-                    <figcaption>Video recap</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </section>
-
-            <!-- SECTION 1: INTRO -->
-            <section class="hs hs-intro" id="section-intro" aria-label="An event for all designers">
-              <span class="chip chip--green" aria-hidden="true"></span>
-              <span class="chip chip--yellow" aria-hidden="true"></span>
-              <span class="chip chip--orange" aria-hidden="true"></span>
-              <h2 class="abs d106 hs-intro__a">
-                <span>An event for</span>
-                <span>all designers</span>
-                <span>to connect.</span>
-                <span>Listen &amp; share</span>
-              </h2>
-              <p class="abs d106 hs-intro__b">
-                <span>Show</span>
-                <span>(The love)</span>
-              </p>
-              <div class="abs hs-intro__eye" aria-hidden="true"></div>
-            </section>
-
-            <!-- SECTION 2: STORY -->
-            <section class="hs hs-story" id="section-story" data-story-zoom aria-label="About the community">
-              <div class="abs hs-story__band"></div>
-              <div class="abs hs-story__media">
-                <img
-                  class="abs hs-story__photo"
-                  src="/assets/story-walk.jpg"
-                  alt="Walking uphill through nature"
-                  loading="lazy"
-                />
-                <img
-                  class="abs hs-story__small"
-                  src="/assets/story-invite.jpg"
-                  alt="Chande Bootcamp invitation cards"
-                  loading="lazy"
-                />
-              </div>
-              <div class="abs hs-story__col">
-                <article class="hs-story__panel">
-                  <h3 class="d48">06 years</h3>
-                  <div class="hs-story__text mono">
-                    <div>
-                      <p>[ UIUX design community ]</p>
-                      <p>
-                        The design community was founded by Khac Mingg Nguyen - a UI/UX designer living in Vietnam. We
-                        maintain a spirit of openness, sharing, and helping each other grow in our careers and even in
-                        life. The two main platforms we use are Discord and Patreon.
-                      </p>
-                    </div>
-                    <p><a href="https://discord.gg/CK4exRkdp" target="_blank" rel="noopener" data-scramble>[ Mingg Patreon ]</a></p>
-                  </div>
-                </article>
-                <article class="hs-story__panel">
-                  <h3 class="d48">Chande.</h3>
-                  <div class="hs-story__text mono">
-                    <div>
-                      <p>[ Chande by Mingg Patreon ]</p>
-                      <p>
-                        Chande is our community's annual event, where each year brings different formats to infuse
-                        freshness and creativity into the design community. We do not follow the beaten path; we strive
-                        for freedom and seriousness in design.
-                      </p>
-                    </div>
-                    <p>
-                      <a
-                        href="https://www.youtube.com/watch?v=H-CT-w5_7rY"
-                        target="_blank"
-                        rel="noopener"
-                        data-scramble
-                      >[ Chande season 01 ]</a>
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </section>
-
-            <!-- SECTION 3: SCHEME (Cream -> Black 90deg Cube Flip) -->
-            <section class="hs hs-scheme" aria-hidden="true">
-              <div class="scheme scheme--rev" data-flip3d>
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-            </section>
-          </div><!-- /.travel -->
-
-          <!-- SECTION 4: STRIP -->
-          <section class="hs hs-strip" aria-hidden="true">
-            <div class="strip">
-              <div class="strip__field field" data-field></div>
-              <div class="strip__run">
-                <div class="pillrun" data-marquee>
-                  <div class="pillrun__track">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- SECTION 5: LAND (Staged Sticky Photography + 3 Staged Collage Cutouts) -->
-          <section class="hs hs-land" id="section-land" aria-label="Moments at Chande">
-            <div class="hs-land__pin">
-              <img
-                class="abs hs-land__bg"
-                src="/assets/land-bg.jpg"
-                alt="Designers gathered around a wooden craft table"
-                loading="lazy"
-              />
-              <img
-                class="abs hs-land__bg hs-land__bg--m"
-                src="/assets/land-bg.jpg"
-                alt="Designers gathered around a wooden craft table"
-                loading="lazy"
-              />
-              <div class="hs-land__frame">
-                <div
-                  class="abs hs-land__piece"
-                  data-land-step="1"
-                  data-land-key="receipt"
-                  style="--x:59.9;--y:193;--w:773.5;--r:-4.65;--mx:17.4;--my:22.1;--mw:341.2;--mr:-6.14"
-                >
-                  <canvas class="land-cutout-cv" data-cutout="receipt"></canvas>
-                </div>
-                <div
-                  class="abs hs-land__piece"
-                  data-land-step="2"
-                  data-land-key="atom"
-                  style="--x:673.6;--y:549.9;--w:453.2;--r:3.73;--mx:146.1;--my:189.9;--mw:242.9;--mr:4.93"
-                >
-                  <canvas class="land-cutout-cv" data-cutout="stamp"></canvas>
-                </div>
-                <div
-                  class="abs hs-land__piece"
-                  data-land-step="3"
-                  data-land-key="stickers"
-                  style="--x:976.4;--y:139.1;--w:875;--r:1.76;--mx:12.5;--my:265.7;--mw:366;--mr:8.38"
-                >
-                  <canvas class="land-cutout-cv" data-cutout="clusters"></canvas>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- SECTION 6: ABOUT -->
-          <section class="hs hs-about" id="section-about" aria-label="Community Ethos">
-            <p class="abs d106 hs-about__statement" data-titlefx>
-              <span>Amid the relentless<br class="m" /> (rise of AI).</span>
-              <span>we long for a space rooted in nature,<br class="m" /><br class="m" /> a place of deep<br class="m" /> (stillness).</span>
-              <span>Here we slow down together,</span>
-              <span class="gap" aria-hidden="true"></span>
-              <span>share &amp; listen<br class="m" /> to the stories of</span>
-              <span>the past year.<br class="m" /> Design is not merely</span>
-              <span>a profession.<br class="m" /> It is a (way of life).</span>
-              <span>Cherished.</span>
-            </p>
-            <img
-              class="abs hs-about__grass"
-              src="/assets/about-butterfly.jpg"
-              alt="Hand holding butterfly specimen in garden"
-              loading="lazy"
-            />
-            <img
-              class="abs hs-about__grass hs-about__grass--m"
-              src="/assets/about-butterfly.jpg"
-              alt="Hand holding butterfly specimen in garden"
-              loading="lazy"
-            />
-            <p class="abs b16 hs-about__note">
-              <span>We don't say who will</span>
-              <span>be replaced (by AI).</span>
-              <span>We listen to each individual.</span>
-            </p>
-
-            <i class="dash" style="top:calc(1006 * var(--u))" aria-hidden="true"></i>
-            <div class="abs circles" aria-hidden="true">
-              <div
-                class="circle"
-                data-creature="butterfly"
-                data-ring="#68f12b"
-                data-core="#182220"
-                data-peek-fill="#ffffff"
-              >
-                <canvas class="circle-base"></canvas>
-                <canvas class="peek-cv"></canvas>
-              </div>
-              <div>
-                <div
-                  class="circle"
-                  data-creature="koi"
-                  data-ring="#245535"
-                  data-core="#e9e2c8"
-                  data-dim="1"
-                  data-peek-src="/assets/agenda-3.jpg"
-                >
-                  <canvas class="circle-base"></canvas>
-                  <canvas class="peek-cv"></canvas>
-                  <span class="circle__t">Neutral</span>
-                </div>
-                <div
-                  class="circle"
-                  data-creature="frog"
-                  data-ring="#0f1513"
-                  data-core="#68f12b"
-                  data-dim="1"
-                  data-peek-src="/assets/gallery-06.jpg"
-                >
-                  <canvas class="circle-base"></canvas>
-                  <canvas class="peek-cv"></canvas>
-                  <span class="circle__t">Technology</span>
-                </div>
-              </div>
-            </div>
-            <i class="dash" style="top:calc(1522 * var(--u))" aria-hidden="true"></i>
-
-            <p class="abs b16 hs-about__who">
-              <span>Who is included</span>
-              <span>in this event</span>
-            </p>
-            <img
-              class="abs hs-about__friends"
-              src="/assets/portrait-5.jpg"
-              alt="Bootcamp friend smiling outdoors"
-              loading="lazy"
-            />
-            <p class="abs mono hs-about__roots">
-              We do not only stop at roles around UI/UX design; we believe design has a common root, and each role
-              will have interesting perspectives and connections with one another.&nbsp;&nbsp;
-              <span style="white-space:pre">[ For everyone ]</span>
-            </p>
-            <ul class="abs d48 hs-about__roles">
-              <li>Art director</li>
-              <li>Studio founder</li>
-              <li>Gamer</li>
-              <li>Awards winner</li>
-              <li>Product designer</li>
-              <li>Planter</li>
-              <li>UI.UX designer</li>
-              <li>Motion designer</li>
-              <li>3D designer</li>
-              <li>Photographer</li>
-            </ul>
-            <p class="abs d48 hs-about__passion">
-              <span>All you need</span>
-              <span>is passion</span>
-            </p>
-            <i class="dash" style="top:calc(1930 * var(--u))" aria-hidden="true"></i>
-
-            <nav class="abs pills hs-about__pills mono" aria-label="Explore pages">
-              <a class="pill pill--green" href="/gallery" data-route="/gallery">Explore Gallery</a>
-              <a class="pill pill--lime" href="/about" data-route="/about">About us</a>
-            </nav>
-            <div class="abs scheme hs-about__scheme" data-flip3d aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <img
-              class="abs hs-about__rock"
-              src="/assets/gallery-05.jpg"
-              alt="Designer shaping ceramic bowl on wheel"
-              loading="lazy"
-            />
-            <div class="abs hs-about__field field" data-field></div>
-            <div class="abs hs-about__band">
-              <div class="dotrun" data-marquee aria-hidden="true">
-                <div class="dotrun__track"></div>
-              </div>
-              <h2 class="d106"><span>(12) Events</span><span>at bootcamp</span></h2>
-            </div>
-          </section>
-
-          <!-- Sticky Wrapper: Poster Stack + Agenda Risers -->
-          <div class="stack-over">
-            <!-- SECTION 7: POSTER STACK -->
-            <section class="hs hs-poster" id="section-poster" data-poster-stack data-m-screens="2" aria-label="Bootcamp Posters">
-              <div class="hs-poster__pin" data-poster-pin id="poster-stage">
-                <img src="/assets/gallery-01.jpg" alt="Chande Poster Collection" loading="lazy" />
-              </div>
-            </section>
-
-            <!-- SECTION 8: AGENDA -->
-            <section class="hs hs-agenda" id="section-agenda" aria-label="Agenda">
-              <div class="abs agenda__dates" aria-hidden="true">
-                <div>
-                  <p class="d106"><span>02</span><span>Oct</span></p>
-                  <p class="d106"><span>D-1</span><span>12-20</span></p>
-                </div>
-              </div>
-              <div class="agenda">
-                <div class="pills pills--static mono">
-                  <span class="pill pill--off">Agenda</span>
-                  <span class="pill pill--lime">Bootcamp</span>
-                </div>
-
-                <p class="d106 agenda__day"><span>Day 01</span><span>12h-22h</span></p>
-                <h2 class="d106 agenda__head" data-day="02|Oct|D-1|12-20">
-                  <span>Kick-off</span>
-                  <span>Settle in</span>
-                  <span>Get to know each other</span>
-                  <span class="hot only-d">Workshop-001: DAS</span>
-                  <span class="hot only-d">by Lumen Stu.</span>
-                  <span class="hot only-m">Workshop-001:</span>
-                  <span class="hot only-m">DAS by</span>
-                  <span class="hot only-m">Lumen Stu.</span>
-                  <span class="hot">Chan-party</span>
-                </h2>
-
-                <figure class="agenda__shot" data-agenda-auto>
-                  <img src="/assets/agenda-1.jpg" alt="Climbing together at Ke Retreat" loading="lazy" />
-                  <div class="field" data-field></div>
-                  <div class="agenda__prog" aria-hidden="true"><b></b></div>
-                </figure>
-
-                <p class="d106 agenda__day"><span>Day 02</span><span>6h-22h</span></p>
-                <h2 class="d106 agenda__head agenda__head--wrap" data-day="03|Oct|D-2|8-23">
-                  <span>Wake up</span>
-                  <span>Join me in nature</span>
-                  <span>Workshop-002: AI era by Everfit</span>
-                  <span>Chande-night</span>
-                </h2>
-
-                <div class="agenda__pair">
-                  <figure class="agenda__shot" data-agenda-slides="left">
-                    <img src="/assets/agenda-2.jpg" alt="Chande workshop session" loading="lazy" />
-                    <div class="field" data-field data-field-shift="0.3"></div>
-                  </figure>
-                  <div class="agenda__house" data-agenda-slides="right">
-                    <img src="/assets/agenda-3.jpg" alt="Stilt house gathering" loading="lazy" />
-                    <div class="bar"></div>
-                    <div class="pillrun pillrun--sm" data-marquee aria-hidden="true">
-                      <div class="pillrun__track">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                    </div>
-                  </div>
-                  <canvas class="agenda__stamp" id="agenda-stamp-cv" width="240" height="240" aria-hidden="true"></canvas>
-                  <button class="abs agenda__nav agenda__nav--prev" type="button" id="agenda-prev" aria-label="Previous pair">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" stroke="#0f1513" stroke-width="2.2" stroke-linecap="square" />
-                    </svg>
-                  </button>
-                  <button class="abs agenda__nav agenda__nav--next" type="button" id="agenda-next" aria-label="Next pair">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" stroke="#0f1513" stroke-width="2.2" stroke-linecap="square" />
-                    </svg>
-                  </button>
-                </div>
-
-                <p class="d106 agenda__day"><span>Day 03</span><span>8h-12h</span></p>
-                <h2 class="d106 agenda__head" data-day="04|Oct|D-3|8-12">
-                  <span>Exchange</span>
-                  <span>Memory gifts</span>
-                  <span>Farewell</span>
-                  <span>Get back - say goodbye</span>
-                  <span>to Chande</span>
-                </h2>
-
-                <figure class="agenda__night" data-agenda-night>
-                  <img src="/assets/gallery-09.jpg" alt="Last night at Chande" loading="lazy" />
-                  <div class="field" data-field data-field-shift="0.6"></div>
-                  <button class="agenda__nnav agenda__nnav--prev" type="button" data-night-nav="-1" aria-label="Previous photo">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" stroke="#0f1513" stroke-width="2.2" stroke-linecap="square" />
-                    </svg>
-                  </button>
-                  <button class="agenda__nnav agenda__nnav--next" type="button" data-night-nav="1" aria-label="Next photo">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" stroke="#0f1513" stroke-width="2.2" stroke-linecap="square" />
-                    </svg>
-                  </button>
-                </figure>
-              </div>
-            </section>
-          </div><!-- /.stack-over -->
-
-          <!-- SECTION 9: WALL (Dotrun Top + 96x96 Dashed Grid + Draggable Collage + Bottom Strip) -->
-          <section class="hs hs-wall" id="section-wall" data-m-screens="2" aria-label="Memory Wall">
-            <div class="abs dotrun" data-marquee aria-hidden="true">
-              <div class="dotrun__track"></div>
-            </div>
-            <i class="abs dash hs-wall__line" aria-hidden="true"></i>
-            <div class="abs hs-wall__grid" aria-hidden="true"></div>
-            <div class="abs hs-wall__board" id="wall-board" data-wall></div>
-            <div class="strip" aria-hidden="true">
-              <div class="strip__field field" data-field data-field-shift="0.6"></div>
-              <div class="strip__run">
-                <div class="pillrun" data-marquee>
-                  <div class="pillrun__track">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- SECTION 10: QUOTE -->
-          <section class="hs hs-quote" id="section-quote" aria-label="Testimonials">
-            <img class="abs hs-quote__strip" id="quote-meadow" src="/assets/quote-meadow.jpg" alt="" loading="lazy" />
-            <figure class="abs hs-quote__card" id="quote-card" style="margin:0">
-              <img id="quote-photo" src="/assets/portrait-2.jpg" alt="Huy Phan" loading="lazy" />
-            </figure>
-            <blockquote class="abs hs-quote__text" id="quote-text" style="margin:0">
-              “3 days filled with memories, I am the king of creative web design in Vietnam, it's been a long time
-              since I've felt such a sense of belonging. Thank you everyone for the memories here.”
-            </blockquote>
-            <div class="abs hs-quote__by mono" id="quote-by">
-              <div>
-                <p>
-                  <a class="hs-quote__name" id="quote-author" href="https://huyml.co/" target="_blank" rel="noopener">[ HUY PHAN ]</a>
-                </p>
-                <p id="quote-role">AWWWARDS JURY - CREATIVE WEB DESIGNER</p>
-              </div>
-            </div>
-            <div class="abs hs-quote__sign" id="quote-sign" aria-hidden="true"></div>
-            <div class="abs hs-quote__bar" id="quote-bar" aria-hidden="true"><span></span></div>
-            <button class="abs hs-quote__nav hs-quote__nav--prev" id="quote-prev" type="button" aria-label="Previous quote">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="#0f1513" stroke-width="2.2" stroke-linecap="square" />
-              </svg>
-            </button>
-            <button class="abs hs-quote__nav hs-quote__nav--next" id="quote-next" type="button" aria-label="Next quote">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="#0f1513" stroke-width="2.2" stroke-linecap="square" />
-              </svg>
-            </button>
-          </section>
-
-          <!-- SECTION 11: COLORS -->
-          <section class="hs hs-colors" aria-hidden="true">
-            <div class="scheme" data-flip3d>
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </section>
-
-          <!-- SECTION 12: FOOTER -->
-          <footer class="hs hs-foot" id="section-foot" aria-label="Footer">
-            <div class="abs hs-foot__col">
-              <div class="names hs-foot__n1">
-                <span>Kenny Ho / minhsharing / HuyML / Ha Nguyen / Tam Do</span>
-                <span>Huy Ta (remote) / Hanlion / Chien Pham / Trong Motion</span>
-                <span>Beostiful / MyMy / NMD - Vua dep trai / Bum /</span>
-                <span>Leno Nguyen / Annie XP / Thu Sinh (Pháp) / Quynh</span>
-                <span>Tranglai / Kaixa / Duong Vu (Zen) / BuiXii / Yen</span>
-              </div>
-              <div class="names hs-foot__n2">
-                <span class="pair"><span>Dylan (5K_HA-KIBO)</span><span>(Tuyen.N)</span></span>
-                <div>
-                  <span>Tiên-Tiến / Duongg Vu / Hung (Kres) / Kao Thi / Tunz</span>
-                  <span>Nash Tran (Minh) / Thinhdoo - Blacknuts / Nhatminh P /</span>
-                  <span>Hoangz - 36 / Nghia Heo - miXICON / Nguyen V.Hung /</span>
-                  <span>Zung Can / Phuong Thuy / Dang Tri / justhiutwokay</span>
-                </div>
-              </div>
-              <figure class="hs-foot__face" id="foot-face" style="margin:0" aria-hidden="true">
-                <img id="foot-face-img" src="/assets/portrait-1.jpg" alt="" loading="lazy" />
-              </figure>
-            </div>
-
-            <div class="abs names hs-foot__n3">
-              <span>Ben Nguyen / Khanh Linh / Vu Hong Linh / Duc Nguyen</span>
-              <span>Billy - Tran Mau Quoc Hung / DJ Thai Hoang / Long Hai /</span>
-              <span>Nhat Anh Ng. / Trong Hung / Đinh trên đường tàu / Diep.P</span>
-            </div>
-
-            <svg class="abs hs-foot__logo" viewBox="0 0 46.4 32" fill="none" aria-label="Chande">
-              <path
-                fill="#fff"
-                d="M10.7594 32H0V21.3333H10.7594V32ZM46.4 32H35.6406V21.3333H46.4V32ZM21.5188 10.6667V14.6667C21.5188 18.3486 18.5081 21.3333 14.7942 21.3333H10.7594V10.6667H0V0H10.7594L21.5188 10.6667ZM35.6406 21.3333H31.6058C27.8919 21.3333 24.8812 18.3486 24.8812 14.6667V10.6667L35.6406 0H46.4V10.6667H35.6406V21.3333Z"
-              />
-            </svg>
-
-            <div class="abs hs-foot__field field" data-field data-field-shift="0.15"></div>
-            <div class="abs hs-foot__panel"></div>
-
-            <button type="button" class="abs cta hs-foot__cta1" data-modal-open="partner">
-              <i aria-hidden="true">
-                <svg class="cta__arr" viewBox="0 0 20 20" width="20" height="20">
-                  <circle cx="3" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="17" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="3" cy="17" r="2.1" fill="#0F1513" />
-                </svg>
-                <svg class="cta__arr cta__arr--in" viewBox="0 0 20 20" width="20" height="20">
-                  <circle cx="3" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="17" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="3" cy="17" r="2.1" fill="#0F1513" />
-                </svg>
-              </i>
-              <span><em class="cta__t">Become a partner</em></span>
-            </button>
-
-            <button type="button" class="abs cta hs-foot__cta2" data-modal-open="register">
-              <i aria-hidden="true">
-                <svg class="cta__arr" viewBox="0 0 20 20" width="20" height="20">
-                  <circle cx="3" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="17" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="3" cy="17" r="2.1" fill="#0F1513" />
-                </svg>
-                <svg class="cta__arr cta__arr--in" viewBox="0 0 20 20" width="20" height="20">
-                  <circle cx="3" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="3" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="17" cy="17" r="2.1" fill="#0F1513" />
-                  <circle cx="10" cy="10" r="2.1" fill="#0F1513" />
-                  <circle cx="3" cy="17" r="2.1" fill="#0F1513" />
-                </svg>
-              </i>
-              <span><em class="cta__t">Register for the next event</em></span>
-            </button>
-
-            <div class="abs mono hs-foot__credits">
-              <p><a href="#top" data-scroll-to="top" data-scramble>[ 3D: Hummingbird — gelmi.com.br ]</a></p>
-              <p><a href="#top" data-scroll-to="top" data-scramble>[ Flower — alexerhart ]</a></p>
-              <p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" data-scramble>[ CC BY 4.0 ]</a></p>
-            </div>
-            <i class="abs hs-foot__hr" aria-hidden="true"></i>
-            <i class="abs hs-foot__vr" aria-hidden="true"></i>
-
-            <div class="abs links hs-foot__social">
-              <div>
-                <p class="mono">[ Social ]</p>
-                <ul>
-                  <li><a href="https://www.facebook.com/profile.php?id=61574988325950" target="_blank" rel="noopener" data-scramble>Facebook</a></li>
-                  <li><a href="https://www.youtube.com/@chandedesign" target="_blank" rel="noopener" data-scramble>Youtube</a></li>
-                  <li><a href="https://www.instagram.com/design.chande/" target="_blank" rel="noopener" data-scramble>Instagram</a></li>
-                  <li><a href="https://www.linkedin.com/company/chande123/posts/?viewAsMember=true" target="_blank" rel="noopener" data-scramble>LinkedIn</a></li>
-                </ul>
-              </div>
-              <p class="mono"><a href="https://www.patreon.com/cw/minggg" target="_blank" rel="noopener" data-scramble>[ Mingg Patreon ]</a></p>
-              <p class="mono hs-foot__lumen"><a href="https://www.lumen-studio.co/" target="_blank" rel="noopener" data-scramble>[ Made by Lumen. ]</a></p>
-            </div>
-
-            <div class="abs links hs-foot__index">
-              <div>
-                <p class="mono">[ Site index ]</p>
-                <ul>
-                  <li><a href="#top" data-scroll-to="top" data-scramble>Home</a></li>
-                  <li><a href="/gallery" data-route="/gallery" data-scramble>Gallery</a></li>
-                  <li><a href="/about" data-route="/about" data-scramble>About us</a></li>
-                  <li><a href="mailto:phap22011994@gmail.com" data-scramble>Contact</a></li>
-                </ul>
-              </div>
-              <div class="hs-foot__end">
-                <p class="mono"><a href="#top" data-scroll-to="top" data-scramble>[ Back to top ][ → ]</a></p>
-                <p class="mono hs-foot__credit">
-                  <a href="#top" data-scroll-to="top" data-scramble>[ 3D: Hummingbird — gelmi.com.br ]</a><br />
-                  <a href="#top" data-scroll-to="top" data-scramble>[ Flower — alexerhart ]</a><br />
-                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" data-scramble>[ CC BY 4.0 ]</a>
-                </p>
-              </div>
-            </div>
-
-            <div class="abs hs-foot__legal mono">
-              <p>[ Chande2026. All rights reserved ]</p>
-              <p class="hs-foot__ai">
-                <span>[ Ask AI about Chande ]</span>
-                <a href="https://chatgpt.com/?q=Tell+me+about+Chande+Bootcamp" target="_blank" rel="noopener" aria-label="Ask ChatGPT" title="Ask ChatGPT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729z"/></svg></a>
-                <a href="https://claude.ai/new?q=Tell+me+about+Chande+Bootcamp" target="_blank" rel="noopener" aria-label="Ask Claude" title="Ask Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></a>
-                <a href="https://www.perplexity.ai/search?q=Chande+Bootcamp" target="_blank" rel="noopener" aria-label="Ask Perplexity" title="Ask Perplexity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg></a>
-                <a href="https://gemini.google.com/" target="_blank" rel="noopener" aria-label="Ask Gemini" title="Ask Gemini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 4.5 3.6 7.2 8.1 8.1 1.3.3 2.6.9 3.9 1.9-1.3 1-2.6 1.6-3.9 1.9-4.5.9-7.2 3.6-8.1 8.1-.9-4.5-3.6-7.2-8.1-8.1C2.6 11.6 1.3 11 0 10c1.3-1 2.6-1.6 3.9-1.9C8.4 7.2 11.1 4.5 12 0z"/></svg></a>
-              </p>
-              <p>
-                <a href="https://www.lumen-studio.co/" target="_blank" rel="noopener" data-scramble>[ Made by Lumen Stu. ]</a>
-                <a href="https://www.instagram.com/kaixa.219/" target="_blank" rel="noopener" data-scramble>[ Design by Kaixa ]</a>
-              </p>
-            </div>
-          </footer>
-        </div><!-- /.page -->
       </div>
 
-      <!-- Subpage View: /gallery -->
-      <div class="page-view page-view--gallery" data-route-view="/gallery" hidden></div>
+      <!-- Cụm chữ + video recap: bám đáy viewport cách 24px, trôi qua Intro / Story /
+           dải màu, tới đáy dải màu thì dừng (cột chạy hết khung .travel). Nằm trong
+           section Hero để CMS vẫn xếp ảnh recap vào Section 1. -->
+      <div class="travel__col" data-travel><div class="travel__intro">
+          <p class="hero__org">Special event organized by<br>Mingg Patreon - Design community</p>
+          <div class="hero__intro-text">
+            <p>2-4 October<br>Ke Retreat - Hanoi, VN</p>
+            <p>A community connecting event<br>for Vietnamese designers.<br>In the most peaceful way.</p>
+          </div>
+          <figure class="hero__recap" data-video="HwBovuP3Aec" role="button" tabindex="0" aria-label="Xem video recap đầy đủ">
+            <video data-src="assets/video/preview-1013b.mp4" poster="assets/video/preview-1013b-poster.webp" muted loop playsinline preload="none" aria-label="Video recap Ke Retreat, Hà Nội"></video>
+            <figcaption>Video recap</figcaption>
+          </figure>
+      </div></div>
 
-      <!-- Subpage View: /about -->
-      <div class="page-view page-view--about" data-route-view="/about" hidden></div>
-    </main>
+      <!-- Danh sách người cho vòng đổi ảnh. Mỗi lượt thanh process chạy hết thì
+           4 ô nhận 4 người kế tiếp. `pos` = object-position của ảnh. -->
+      <script type="application/json" data-hero-people data-cms-list="hero-people" data-cms-label="Người tham gia ở hero — mỗi lượt đổi 4 người kế tiếp (theo thứ tự)" data-cms-w="234">
+      [
+        {"num":"01","name":"Kenny Ho","img":"assets/img/cms/index/hero-people-1-mv5g9c2c.webp"},
+        {"num":"02","name":"Huy Phan","img":"assets/img/cms/index/hero-people-2-mv593yex.webp"},
+        {"num":"03","name":"Tam Do","img":"assets/img/cms/index/hero-people-3-mv59ioeq.webp"},
+        {"num":"04","name":"Ha Nguyen","img":"assets/img/cms/index/hero-people-21-mv58sh4b.webp"},
+        {"num":"05","name":"Trong Motion","img":"assets/img/cms/index/hero-people-12-mv4xyyzr.webp"},
+        {"num":"06","name":"Hanlion","img":"assets/img/cms/index/hero-people-6-mv5goyou.webp"},
+        {"num":"07","name":"Huy Ta","img":"assets/img/cms/index/hero-people-7-mv5goiid.webp"},
+        {"num":"08","name":"NMD","img":"assets/img/cms/index/hero-people-8-mv5gq2zx.webp"},
+        {"num":"09","name":"Khac Mingg","img":"assets/img/cms/index/hero-people-13-mv4wwfii.webp"},
+        {"num":"10","name":"Huu Phap","img":"assets/img/cms/index/hero-people-10-mv5grddc.webp"},
+        {"num":"11","name":"Quynh","img":"assets/img/cms/index/hero-people-11-mv5grfgz.webp"},
+        {"num":"12","name":"Blacknuts","img":"assets/img/cms/index/hero-people-11-mv4wvgyt.webp"},
+        {"num":"13","name":"Hung Kres","img":"assets/img/cms/index/hero-people-31-mv5e17dz.webp"},
+        {"num":"14","name":"Duong Vu","img":"assets/img/cms/index/hero-people-14-mv5grttr.webp"},
+        {"num":"15","name":"Leno Nguyen","img":"assets/img/cms/index/hero-people-11-mv5cik3h.webp"},
+        {"num":"16","name":"Annie","img":"assets/img/cms/index/hero-people-12-mv5ce0jn.webp"},
+        {"num":"17","name":"Kaixa","img":"assets/img/cms/index/hero-people-14-mv5bsnf8.webp"},
+        {"num":"18","name":"Tranglai","img":"assets/img/cms/index/hero-people-15-mv5axufq.webp"},
+        {"num":"19","name":"Trong Hung","img":"assets/img/cms/index/hero-people-19-mv5gw3om.webp"},
+        {"num":"20","name":"Huong Pham","img":"assets/img/cms/index/hero-people-20-mv5gvgz6.webp"},
+        {"num":"21","name":"Chien Pham","img":"assets/img/cms/index/hero-people-16-mv4wvsc6.webp"},
+        {"num":"22","name":"Nash Tran","img":"assets/img/cms/index/hero-people-21-mv5cqfeo.webp"},
+        {"num":"23","name":"Ben Nguyen","img":"assets/img/cms/index/hero-people-22-mv5cqd74.webp"},
+        {"num":"24","name":"Tientien","img":"assets/img/cms/index/hero-people-24-mv5gsrbq.webp"},
+        {"num":"25","name":"Hoangz","img":"assets/img/cms/index/hero-people-25-mv5cqjwx.webp"},
+        {"num":"26","name":"Buixxii","img":"assets/img/cms/index/hero-people-26-mv5gtfoi.webp"},
+        {"num":"27","name":"Yen","img":"assets/img/cms/index/hero-people-27-mv5gtxrv.webp"},
+        {"num":"28","name":"Dang Tri","img":"assets/img/cms/index/hero-people-17-mv5c21k6.webp"},
+        {"num":"29","name":"Mymy","img":"assets/img/cms/index/hero-people-32-mv5ct02x.webp"},
+        {"num":"30","name":"Beostiful","img":"assets/img/cms/index/hero-people-31-mv5csxp2.webp"},
+        {"num":"31","name":"Bum","img":"assets/img/cms/index/hero-people-31-mv5gubea.webp"},
+        {"num":"32","name":"Nhat Anh","img":"assets/img/cms/index/hero-people-33-mv5d96sw.webp"},
+        {"num":"33","name":"Phuong Thuy","img":"assets/img/cms/index/hero-people-38-mv3ml50k.webp"},
+        {"num":"34","name":"Hieu Two Kay","img":"assets/img/cms/index/hero-people-29-mv5d6167.webp"},
+        {"num":"35","name":"Zung Can","img":"assets/img/cms/index/hero-people-35-mv5c6xn9.webp"},
+        {"num":"36","name":"Kao Thi","img":"assets/img/cms/index/hero-people-34-mv5d7y20.webp"},
+        {"num":"37","name":"Long Hai","img":"assets/img/cms/index/hero-people-46-mv5cxen9.webp"},
+        {"num":"38","name":"Diep.P","img":"assets/img/cms/index/hero-people-37-mv5d3jvp.webp"},
+        {"num":"39","name":"Dylan","img":"assets/img/cms/index/hero-people-39-mv6de57l.webp"},
+        {"num":"40","name":"Nghia Heo","img":"assets/img/cms/index/hero-people-38-mv5cq4jp.webp"},
+        {"num":"41","name":"Hong Linh","img":"assets/img/cms/index/hero-people-41-mv6f2731.webp"},
+        {"num":"42","name":"Billy Tran","img":"assets/img/cms/index/hero-people-42-mv5gcccg.webp"},
+        {"num":"43","name":"Ducc Nguyen","img":"assets/img/cms/index/hero-people-39-mv5cc2f8.webp"},
+        {"num":"44","name":"DJ Thai Hoang","img":"assets/img/cms/index/hero-people-44-mv6do4at.webp"},
+        {"num":"45","name":"Khanh Linh","img":"assets/img/cms/index/hero-people-41-mv5d1thw.webp"},
+        {"num":"46","name":"Tunz","img":"assets/img/cms/index/hero-people-46-mv5guobm.webp"},
+        {"num":"47","name":"Minh Sharing","img":"assets/img/cms/index/hero-people-25-mv5b5vhc.webp"},
+        {"num":"48","name":"Van Hung","img":"assets/img/cms/index/hero-people-48-mv6d6v9u.webp"}
+      ]
+      </script>
+    </section>
 
-    <!-- 3-Layer "Stack" Page Transition Overlay + Bayer16 Dither -->
-    <div class="ctrans" id="ctrans" aria-hidden="true">
-      <div class="ctrans__bg" id="ctrans-bg">
-        <div class="ctrans__hud">
-          <span class="ctrans__title" id="ctrans-title">GALLERY</span>
-          <span class="ctrans__idx" id="ctrans-idx">002</span>
-        </div>
+    <!-- ===================== 1. INTRO: An event for all designers ========= -->
+    <section class="hs hs-intro" data-cms-section="Intro — An event for all designers" aria-label="An event for all designers">
+      <span class="chip chip--green" aria-hidden="true"></span>
+      <span class="chip chip--yellow" aria-hidden="true"></span>
+      <span class="chip chip--orange" aria-hidden="true"></span>
+      <h2 class="abs d106 hs-intro__a"><span>An event for</span><span>all designers</span><span>to connect.</span><span>Listen &amp; share</span></h2>
+      <p class="abs d106 hs-intro__b"><span>Show</span><span>(The love)</span></p>
+      <div class="abs hs-intro__eye" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================== 2. STORY: 06 years / Chande. ================== -->
+    <section class="hs hs-story" data-cms-section="Story — 06 years / Chande." aria-label="Về cộng đồng" data-story-zoom>
+      <div class="abs hs-story__band"></div>
+      <div class="abs hs-story__media">
+        <img data-cms="story-photo" data-cms-label="Ảnh nền (zoom: nền lúc đầu)" data-cms-w="933" class="abs hs-story__photo" src="assets/img/home/story-walk.webp" alt="Một bạn đeo túi đi bộ lên con dốc giữa đồi" loading="lazy">
+        <img data-cms="story-small" data-cms-label="Ảnh nhỏ (zoom: nở ra lấp khung)" data-cms-w="250" class="abs hs-story__small" src="assets/img/home/story-invite.webp" alt="Bộ thiệp mời Chande Bootcamp đặt trên lan can gỗ giữa vườn" loading="lazy">
       </div>
-      <div class="ctrans__mid" id="ctrans-mid">
-        <canvas class="ctrans__dither" id="ctrans-dither"></canvas>
+      <div class="abs hs-story__col">
+        <article class="hs-story__panel">
+          <h3 class="d48">06 years</h3>
+          <div class="hs-story__text mono">
+            <div>
+              <p>[ UIUX design community ]</p>
+              <p>The design community was founded by Khac Mingg Nguyen - a UI/UX designer living in Vietnam. We maintain a spirit of openness, sharing, and helping each other grow in our careers and even in life. The two main platforms we use are Discord and Patreon.</p>
+            </div>
+            <p><a href="https://discord.gg/CK4exRkdp" target="_blank" rel="noopener" data-scramble>[ Mingg Patreon ]</a></p>
+          </div>
+        </article>
+        <article class="hs-story__panel">
+          <h3 class="d48">Chande.</h3>
+          <div class="hs-story__text mono">
+            <div>
+              <p>[ Chande by Mingg Patreon ]</p>
+              <p>Chande is our community's annual event, where each year brings different formats to infuse freshness and creativity into the design community. We do not follow the beaten path; we strive for freedom and seriousness in design.</p>
+            </div>
+            <p><a href="https://www.youtube.com/watch?v=H-CT-w5_7rY&amp;list=PLVIyCrGWKEsiLiYJAGuf-aIDVL-XMOwsW" target="_blank" rel="noopener" data-scramble>[ Chande season 01 ]</a></p>
+          </div>
+        </article>
       </div>
+    </section>
+
+    <!-- ===================== 3. SCHEME (cream -> black) ==================== -->
+    <section class="hs hs-scheme" data-cms-section="Dải màu kem → đen" aria-hidden="true">
+      <div class="scheme scheme--rev" data-flip3d><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
     </div>
 
-    <!-- Interactive Drawer / Modal for Gallery, Recap, Partner & Registration -->
-    <div class="cmodal" id="cmodal" aria-hidden="true">
-      <div class="cmodal__backdrop" data-modal-close></div>
-      <div class="cmodal__box">
-        <div class="cmodal__head">
-          <span class="mono" id="cmodal-tag">[ MODAL ]</span>
-          <button type="button" class="cmodal__close mono" data-modal-close>[ CLOSE × ]</button>
-        </div>
-        <div class="cmodal__body" id="cmodal-body"></div>
+    <!-- ===================== 4. STRIP: field + pills ======================= -->
+    <section class="hs hs-strip" data-cms-section="Dải effect + viên thuốc" aria-hidden="true">
+      <div class="strip">
+        <div class="strip__field field" data-field></div>
+        <div class="strip__run"><div class="pillrun" data-marquee><div class="pillrun__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       </div>
-    </div>
+    </section>
 
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <!-- ===================== 5. LAND: phong cảnh + sticker ================= -->
+    <!-- Ghim 1 màn: ban đầu chỉ ảnh nền, mỗi nhịp cuộn dán thêm 1 món (trái -> phải,
+         data-land-step). chande-home.js bật .is-in theo tiến độ cuộn qua section. -->
+    <section class="hs hs-land" data-cms-section="Phong cảnh + sticker" aria-label="Khoảnh khắc ở Chande">
+      <div class="hs-land__pin">
+      <!-- nền: desktop + mobile (dưới 900px, ảnh dọc) — CSS chỉ hiện một; cả hai loading="lazy" nên khổ nào chỉ tải ảnh của khổ đó -->
+      <img data-cms="land-bg" data-cms-label="Ảnh nền phong cảnh (desktop)" data-cms-w="1920" class="abs hs-land__bg" src="assets/img/cms/index/land-bg-k2560.webp" alt="Mọi người ngồi quanh bàn gỗ cùng làm đồ thủ công" decoding="async" loading="lazy" fetchpriority="low">
+      <img data-cms="land-bg-m" data-cms-label="Ảnh nền phong cảnh (mobile, ảnh dọc)" data-cms-w="430" class="abs hs-land__bg hs-land__bg--m" src="assets/img/cms/index/land-bg-mobile.webp" alt="Một bạn ngồi bên bàn gỗ xem cuộn phim" decoding="async" loading="lazy" fetchpriority="low">
+      <!-- 3 món dán lên ảnh nền: vị trí / cỡ / góc trong style (--x --y --w --r: khổ 1920 · --mx --my --mw --mr:
+           mobile khổ 375) — sửa bằng land-edit.html -->
+      <div class="hs-land__frame">
+      <div class="abs hs-land__piece" data-land-step="1" data-land-key="receipt" data-land-name="Tờ hoá đơn" style="--x:59.9;--y:193;--w:773.5;--r:-4.65;--mx:17.4;--my:22.1;--mw:341.2;--mr:-6.14"><img data-cms="land-receipt" data-cms-label="Tờ hoá đơn (PNG trong suốt)" data-cms-w="825" src="assets/img/cms/index/land-receipt-mv75a1na.webp" alt="" loading="lazy"></div>
+      <div class="abs hs-land__piece" data-land-step="2" data-land-key="atom" data-land-name="Tem vịt" style="--x:673.6;--y:549.9;--w:453.2;--r:3.73;--mx:146.1;--my:189.9;--mw:242.9;--mr:4.93"><img data-cms="land-atom" data-cms-label="Tem vịt patin (PNG trong suốt)" data-cms-w="405" src="assets/img/cms/index/land-atom-mv75fbkx.webp" alt="" loading="lazy"></div>
+      <div class="abs hs-land__piece" data-land-step="3" data-land-key="stickers" data-land-name="Cụm sticker" style="--x:976.4;--y:139.1;--w:875;--r:1.76;--mx:12.5;--my:265.7;--mw:366;--mr:8.38"><img data-cms="land-stickers" data-cms-label="Cụm tem ảnh + sticker (PNG trong suốt)" data-cms-w="573" src="assets/img/cms/index/land-stickers-mv75tq9y.webp" alt="" loading="lazy"></div>
+      </div><!-- /.hs-land__frame -->
+      </div><!-- /.hs-land__pin -->
+    </section>
+
+    <!-- ===================== 6. ABOUT ======================================= -->
+    <section class="hs hs-about" data-cms-section="About — Tinh thần sự kiện" aria-label="Tinh thần sự kiện">
+      <!-- br.m: xuống dòng chỉ ở mobile (ngắt câu như Figma Section-Poster mobile) -->
+      <p class="abs d106 hs-about__statement">
+        <span>Amid the relentless<br class="m"> (rise of AI).</span>
+        <span>we long for a space rooted in nature,<br class="m"><br class="m"> a place of deep<br class="m"> (stillness).</span>
+        <span>Here we slow down together,</span>
+        <span class="gap" aria-hidden="true"></span>
+        <span>share &amp; listen<br class="m"> to the stories of</span>
+        <span>the past year.<br class="m"> Design is not merely</span>
+        <span>a profession.<br class="m"> It is a (way of life).</span>
+        <span>Cherished.</span>
+      </p>
+      <img data-cms="about-grass" data-cms-label="Ảnh dưới đoạn chữ About (khung bướm)" data-cms-w="359" class="abs hs-about__grass" src="assets/img/home/about-butterfly-frame.webp" alt="Tay cầm khung bướm ép giữa vườn" loading="lazy">
+      <!-- bản mobile: ảnh dọc gốc, khung 375 × 660 lấy phần dưới (Figma 628:610) — desktop ẩn, không tải -->
+      <img data-cms="about-grass-m" data-cms-label="Ảnh khung bướm (mobile, ảnh dọc)" data-cms-w="375" class="abs hs-about__grass hs-about__grass--m" src="assets/img/home/about-butterfly-m.webp" alt="Tay cầm khung bướm ép giữa vườn" loading="lazy">
+      <p class="abs b16 hs-about__note"><span>We don't say who will</span><span>be replaced (by AI).</span><span>We listen to each individual.</span></p>
+
+      <i class="dash" style="top:calc(1006 * var(--u))" aria-hidden="true"></i>
+      <div class="abs circles" aria-hidden="true">
+        <div class="circle" data-creature="butterfly" data-peek-fill="#ffffff"><img class="ring" src="assets/img/home/circle-1-ring.svg" loading="lazy" alt=""><img class="tex" src="assets/img/home/circle-1-tex.webp" loading="lazy" alt=""><img class="core" src="assets/img/home/circle-1-core.svg" loading="lazy" alt=""></div>
+        <div>
+          <div class="circle" data-creature="koi"><img class="ring" src="assets/img/home/circle-2-ring.svg" loading="lazy" alt=""><img class="tex tex--dim" src="assets/img/home/circle-2-tex.webp" loading="lazy" alt=""><img class="core" src="assets/img/home/circle-2-core.svg" loading="lazy" alt=""><img class="peek" data-cms="circle-2-peek" data-cms-label="Vòng 2 — ảnh lộ qua bubble" data-cms-w="900" src="assets/img/home/circle-2-marble.webp" alt="Giấy vân loang xanh lá" loading="lazy"><span class="circle__t">Neutral</span></div>
+          <div class="circle" data-creature="frog"><img class="ring" src="assets/img/home/circle-3-ring.svg" loading="lazy" alt=""><img class="core" src="assets/img/home/circle-3-core.svg" loading="lazy" alt=""><img class="tex tex--dim" src="assets/img/home/circle-3-tex.webp" loading="lazy" alt=""><img class="peek" data-cms="circle-3-peek" data-cms-label="Vòng 3 — ảnh lộ qua bubble" data-cms-w="900" src="assets/img/home/circle-3-water.webp" alt="Mặt nước trong có đàn cá" loading="lazy"><span class="circle__t">Technology</span></div>
+        </div>
+      </div>
+      <i class="dash" style="top:calc(1522 * var(--u))" aria-hidden="true"></i>
+
+      <p class="abs b16 hs-about__who"><span>Who is included</span><span>in this event</span></p>
+      <img data-cms="about-friends" data-cms-label="Ảnh cạnh &quot;Who is included&quot;" data-cms-w="234" class="abs hs-about__friends" src="assets/img/home/about-who.webp" alt="Bạn trẻ áo đen ngồi cười dưới giàn cây" loading="lazy">
+      <p class="abs mono hs-about__roots">We do not only stop at roles around UI/UX design; we believe design has a common root, and each role will have interesting perspectives and connections with one another.&nbsp;&nbsp; <span style="white-space:pre">[ For everyone ]</span></p>
+      <ul class="abs d48 hs-about__roles">
+        <li>Art director</li><li>Studio founder</li><li>Gamer</li><li>Awards winner</li><li>Product designer</li>
+        <li>Planter</li><li>UI.UX designer</li><li>Motion designer</li><li>3D designer</li><li>Photographer</li>
+      </ul>
+      <p class="abs d48 hs-about__passion"><span>All you need</span><span>is passion</span></p>
+      <i class="dash" style="top:calc(1930 * var(--u))" aria-hidden="true"></i>
+
+      <nav class="abs pills hs-about__pills mono" aria-label="Xem thêm">
+        <a class="pill pill--green" href="gallery">Explore Gallery</a>
+        <a class="pill pill--lime" href="about">About us</a>
+      </nav>
+      <div class="abs scheme hs-about__scheme" data-flip3d aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img data-cms="about-rock" data-cms-label="Ảnh giữa dải màu và mảng gạch" data-cms-w="468" class="abs hs-about__rock" src="assets/img/home/about-pottery.webp" alt="Bạn trẻ cúi chăm chú tỉa chiếc bát gốm trên bàn xoay" loading="lazy">
+      <div class="abs hs-about__field field" data-field></div>
+      <div class="abs hs-about__band">
+        <div class="dotrun" data-marquee aria-hidden="true"><div class="dotrun__track"></div></div>
+        <h2 class="d106"><span>(12) Events</span><span>at bootcamp</span></h2>
+      </div>
+    </section>
+
+    <!-- Poster + Agenda chung một khối: Poster dính lại khi đáy chạm đáy màn (tờ
+         cuối đã đáp), Agenda trồi từ dưới lên phủ lên nó. Hết khối thì cả hai
+         cuộn đi bình thường. CSS: .stack-over trong home.css. -->
+    <div class="stack-over">
+    <!-- ===================== 7. POSTER ====================================== -->
+    <!-- Chồng poster thả từng tờ theo scroll (chande-poster.js + paper-stack.js).
+         Ảnh tĩnh poster.webp là bản dự phòng khi không có WebGL / JS. -->
+    <section class="hs hs-poster" data-cms-section="Poster" aria-label="Ấn phẩm" data-poster-stack data-m-screens="2">
+      <div class="hs-poster__pin" data-poster-pin>
+        <img data-cms="poster" data-cms-label="Bộ poster tĩnh (dự phòng khi không có WebGL)" data-cms-w="1920" src="assets/img/home/poster.webp" alt="Bộ poster Chande" loading="lazy">
+      </div>
+      <!-- Thứ tự = thứ tự đáp: tờ đầu nằm sẵn dưới cùng, tờ cuối đè trên cùng.
+           x / y (-0.5…0.5 theo khung), rot (độ), scale: chép từ tool paper-stack.
+           ẢNH TẠM (ảnh có sẵn của site) — chờ poster rời của Kaixa rồi thay. -->
+      <script type="application/json" data-poster-sheets data-cms-list="poster-stack" data-cms-label="Các tờ poster — thả lần lượt theo scroll (trên = tờ đáp trước)" data-cms-w="900">
+      [
+        {"num":"01","name":"Poster 1","img":"assets/img/cms/index/poster-stack-1-en.webp","x":-0.25,"y":-0.106,"rot":1.5,"mx":16.3,"my":24.9,"mw":200,"mr":0,"mimg":"assets/img/cms/index/poster-stack-1-en-m600.webp"},
+        {"num":"02","name":"Poster 2","img":"assets/img/cms/index/poster-stack-2-en.webp","x":-0.053,"y":0.068,"rot":3,"scale":0.86,"mx":157.7,"my":132.8,"mw":207.5,"mr":0,"mimg":"assets/img/cms/index/poster-stack-2-en-m623.webp"},
+        {"num":"03","name":"Poster 3","img":"assets/img/cms/index/poster-stack-3-en.webp","x":0.185,"y":-0.166,"rot":-5.9,"scale":0.72,"mx":15.7,"my":410,"mw":250,"mr":0,"mimg":"assets/img/cms/index/poster-stack-3-en-m750.webp"},
+        {"num":"04","name":"Poster 4","img":"assets/img/cms/index/poster-stack-4-jury.webp","cut":true,"x":0.151,"y":0.286,"rot":-5.2,"scale":0.5,"mx":162.3,"my":510.9,"mw":199.5,"mr":0,"mimg":"assets/img/cms/index/poster-stack-4-jury-m599.webp"},
+        {"num":"06","name":"Poster 6","img":"assets/img/cms/index/poster-stack-5-mv6jet9u.webp","x":-0.347,"y":0.265,"rot":10.5,"together":true,"scale":0.42,"from":-19,"mx":122.9,"my":761.6,"mw":204.5,"mr":0,"mimg":"assets/img/cms/index/poster-stack-5-mv6jet9u-m614.webp"},
+        {"num":"07","name":"Poster 7","img":"assets/img/cms/index/poster-stack-6-mv6iyhlw.webp","x":0.397,"y":-0.341,"rot":-6.5,"together":true,"scale":0.35,"mx":33.2,"my":642.1,"mw":140,"mr":0,"mimg":"assets/img/cms/index/poster-stack-6-mv6iyhlw-m420.webp"},
+        {"num":"05","name":"Poster 5","img":"assets/img/cms/index/poster-stack-7-mv6hfhon.webp","x":0.365,"y":0.168,"rot":-15.3,"scale":0.79,"together":true,"mx":20.5,"my":1019.8,"mw":326.7,"mr":0},
+        {"num":"08","name":"Poster 8","img":"assets/img/cms/index/poster-stack-8-muzcegs7.webp","x":-0.152,"y":-0.386,"rot":-9,"scale":-0.01,"together":true,"mx":110,"my":89.2,"mw":144,"mr":-9,"mimg":"assets/img/cms/index/poster-stack-8-muzcegs7-m432.webp"},
+        {"num":"11","name":"Poster 11","img":"assets/img/cms/index/poster-stack-9-mv6iwhxy.webp","x":-0.222,"y":0.179,"rot":-6,"together":true,"scale":0.06,"mx":235.6,"my":389.8,"mw":107.1,"mr":0,"mimg":"assets/img/cms/index/poster-stack-9-mv6iwhxy-m322.webp"},
+        {"num":"13","name":"Poster 13","img":"assets/img/cms/index/poster-stack-10-mv6lt0rf.webp","x":0.423,"y":-0.133,"rot":5.5,"together":true,"scale":0.24,"mx":258.4,"my":1335.5,"mw":104.7,"mr":0,"mimg":"assets/img/cms/index/poster-stack-10-mv6lt0rf-m315.webp"},
+        {"num":"09","name":"Poster 9","img":"assets/img/cms/index/poster-stack-9-mv6gn9je.webp","x":-0.425,"y":-0.241,"rot":13,"scale":-0.01,"mx":147.2,"my":725.6,"mw":151.5,"mr":0,"mimg":"assets/img/cms/index/poster-stack-9-mv6gn9je-m455.webp"},
+        {"num":"10","name":"Poster 10","img":"assets/img/cms/index/poster-stack-10-mv6gpa1u.webp","x":0.363,"y":-0.094,"rot":0,"together":true,"scale":-0.01,"mx":198,"my":1059.1,"mw":141.1,"mr":0,"mimg":"assets/img/cms/index/poster-stack-10-mv6gpa1u-m424.webp"},
+        {"num":"12","name":"Poster 12","img":"assets/img/cms/index/poster-stack-12-mv6l7oqd.webp","x":-0.446,"y":0.157,"rot":-6.5,"together":true,"scale":0.34,"mx":35.8,"my":878.4,"mw":134.1,"mr":0,"mimg":"assets/img/cms/index/poster-stack-12-mv6l7oqd-m403.webp"}
+      ]
+      </script>
+    </section>
+
+    <!-- ===================== 8. AGENDA ====================================== -->
+    <section class="hs hs-agenda" data-cms-section="Agenda" aria-label="Agenda">
+      <div class="abs agenda__dates" aria-hidden="true"><div>
+        <p class="d106"><span>02</span><span>Oct</span></p>
+        <p class="d106"><span>D-1</span><span>12-20</span></p>
+      </div></div>
+      <div class="agenda">
+        <!-- 2 viên Agenda / Bootcamp chỉ là nhãn trang trí (không bấm được) -->
+        <div class="pills pills--static mono">
+          <span class="pill pill--off">Agenda</span>
+          <span class="pill pill--lime">Bootcamp</span>
+        </div>
+        <!-- Nhãn ngày + giờ đứng trước mỗi ngày: chỉ bản mobile (desktop dùng cụm ngày dính .agenda__dates) -->
+        <p class="d106 agenda__day"><span>Day 01</span><span>12h-22h</span></p>
+        <h2 data-tilt class="d106 agenda__head" data-day="02|Oct|D-1|12-20"><span>Kick-off</span><span>Settle in</span><span>Get to know each other</span><span class="hot only-d">Workshop-001: DAS</span><span class="hot only-d">by Lumen Stu.</span><span class="hot only-m">Workshop-001:</span><span class="hot only-m">DAS by</span><span class="hot only-m">Lumen Stu.</span><span class="hot">Chan-party</span></h2>
+        <!-- Ảnh ngày 1: thanh process ở mép trên, chạy hết thì tự đổi sang ảnh kế tiếp trong data-photos
+             (chande-home.js; CMS: danh sách "Ảnh ngày 1"). Ảnh đầu danh sách = ảnh hiện lúc mở trang. -->
+        <figure class="agenda__shot" data-agenda-auto data-cms-list="agenda-day1" data-cms-label="Ảnh ngày 1 — đổi lần lượt theo thanh process" data-cms-w="685"
+                data-photos='["assets/img/cms/index/agenda-day1-1-mvayavev.webp","assets/img/cms/index/agenda-day1-2-mv7r2j6n.webp","assets/img/cms/index/agenda-day1-3-mv7r2o4d.webp","assets/img/cms/index/agenda-day1-4-mv7r2qwi.webp","assets/img/cms/index/agenda-day1-5-mv7r2w9i.webp","assets/img/cms/index/agenda-day1-6-mv7r2ysl.webp","assets/img/cms/index/agenda-day1-7-mv7r31oe.webp","assets/img/cms/index/agenda-day1-8-mv7r3aol.webp"]'>
+          <img src="assets/img/cms/index/agenda-1-muye74sc.webp" alt="Leo núi cùng nhau" loading="lazy">
+          <div class="field" data-field></div>
+        </figure>
+        <p class="d106 agenda__day"><span>Day 02</span><span>6h-22h</span></p>
+        <h2 data-tilt class="d106 agenda__head agenda__head--wrap" data-day="03|Oct|D-2|8-23"><span>Wake up</span><span>Join me in nature</span><span>Workshop-002: AI era by Everfit</span><span>Chande-night</span></h2>
+        <div class="agenda__pair">
+          <!-- Nút ‹ › hai bên đổi sang CẶP ảnh kế tiếp (chande-home.js). Danh sách cặp (trái · phải) ở
+               <script data-agenda-pairs> (CMS: mỗi cặp một hàng 2 ảnh); cặp đầu = ảnh hiện lúc mở trang. -->
+          <script type="application/json" data-agenda-pairs data-cms-list="agenda-pairs" data-cms-label="Ảnh ngày 2 — từng cặp trái · phải (nút ‹ › đổi cả cặp)" data-cms-w="685" data-cms-images="left:Trái:685|right:Phải:570" data-cms-fields="num:Cặp" data-cms-layout="pairs">
+      [
+        {"num":"01","left":"assets/img/cms/index/agenda-left-1-muxzvonn.webp","right":"assets/img/cms/index/agenda-right-1-muxzxmt3.webp"},
+        {"num":"02","left":"assets/img/cms/index/agenda-pairs-2-left-mv7q74ue.webp","right":"assets/img/cms/index/agenda-pairs-2-right-mv7q778n.webp"},
+        {"num":"03","left":"assets/img/cms/index/agenda-pairs-3-left-mv7q7c0d.webp","right":"assets/img/cms/index/agenda-pairs-3-right-mv7q7fqf.webp"},
+        {"num":"04","left":"assets/img/cms/index/agenda-pairs-4-left-mv7q7nxf.webp","right":"assets/img/cms/index/agenda-pairs-4-right-mv7q7qmv.webp"},
+        {"num":"05","left":"assets/img/cms/index/agenda-pairs-5-left-mv7q7v1r.webp","right":"assets/img/cms/index/agenda-pairs-5-right-mv7q7xmq.webp"},
+        {"num":"06","left":"assets/img/cms/index/agenda-pairs-6-left-mv7q81je.webp","right":"assets/img/cms/index/agenda-pairs-6-right-mv7q83hm.webp"}
+      ]
+      </script>
+          <figure class="agenda__shot" data-agenda-slides>
+            <img src="assets/img/home/agenda-2.webp" alt="Chande Bootcamp agenda moment" loading="lazy">
+            <div class="field" data-field data-field-shift="0.3"></div>
+          </figure>
+          <div class="agenda__house" data-agenda-slides>
+            <img src="assets/img/home/agenda-3.webp" alt="Ảnh ngày 2" loading="lazy">
+            <div class="bar"></div>
+            <div class="pillrun pillrun--sm" data-marquee aria-hidden="true"><div class="pillrun__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <img class="agenda__stamp" src="assets/img/home/ag-stamp.svg" loading="lazy" alt="" aria-hidden="true">
+          <!-- nằm trong cụm để đáy nút luôn khớp đáy ảnh, mép chồng 1px lên ảnh (không hở line) -->
+          <button class="abs agenda__nav agenda__nav--prev" type="button" aria-label="Ngày trước"><img src="assets/img/home/ag-arrow.svg" loading="lazy" alt=""></button>
+          <button class="abs agenda__nav agenda__nav--next" type="button" aria-label="Ngày sau"><img src="assets/img/home/ag-arrow.svg" loading="lazy" alt=""></button>
+        </div>
+        <p class="d106 agenda__day"><span>Day 03</span><span>8h-12h</span></p>
+        <h2 data-tilt class="d106 agenda__head" data-day="04|Oct|D-3|8-12"><span>Exchange</span><span>Memory gifts</span><span>Farewell</span><span>Get back - say goodbye</span><span>to Chande</span></h2>
+        <!-- Ảnh ngày 3 + dải effect: chỉ bản mobile (Figma 695:53878); desktop ẩn, không tải -->
+        <figure class="agenda__night" data-agenda-night data-cms-list="agenda-night" data-cms-label="Ảnh ngày 3 (chỉ bản mobile) — nút ‹ › đổi lần lượt" data-cms-w="375"
+                data-photos='["assets/img/home/agenda-night-m.webp", "assets/img/cms/index/agenda-left-1-muxzvonn.webp", "assets/img/cms/index/agenda-pairs-2-left-mv7q74ue.webp", "assets/img/cms/index/agenda-pairs-3-left-mv7q7c0d.webp", "assets/img/cms/index/agenda-pairs-4-left-mv7q7nxf.webp", "assets/img/cms/index/agenda-pairs-5-left-mv7q7v1r.webp", "assets/img/cms/index/agenda-pairs-6-left-mv7q81je.webp"]'>
+          <img src="assets/img/home/agenda-night-m.webp" alt="Đêm cuối ở Chande" loading="lazy">
+          <div class="field" data-field data-field-shift="0.6"></div>
+          <button class="agenda__nnav agenda__nnav--prev" type="button" data-night-nav="-1" aria-label="Ảnh trước"><img src="assets/img/home/ag-arrow.svg" loading="lazy" alt=""></button>
+          <button class="agenda__nnav agenda__nnav--next" type="button" data-night-nav="1" aria-label="Ảnh sau"><img src="assets/img/home/ag-arrow.svg" loading="lazy" alt=""></button>
+        </figure>
+      </div>
+    </section>
+
+    </div><!-- /.stack-over -->
+
+    <!-- ===================== 9. WALL: sticker collage ======================= -->
+    <section class="hs hs-wall" data-cms-section="Kỷ niệm — collage sticker" aria-label="Kỷ niệm" data-m-screens="2">
+      <div class="abs dotrun" data-marquee aria-hidden="true"><div class="dotrun__track"></div></div>
+      <i class="abs dash hs-wall__line" aria-hidden="true"></i>
+      <div class="abs hs-wall__grid" aria-hidden="true"></div>
+      <!-- Bảng collage kéo thả (chande-wall.js). Danh sách mảnh sửa bằng wall-edit.html:
+           x, y, w = px bản thiết kế 1920 · rot = độ xoay · thứ tự = thứ tự chồng (sau = trên). -->
+      <div class="abs hs-wall__board" data-wall>
+      <script type="application/json" data-wall-pieces>
+      [
+        {"num":"01","name":"image 183","img":"assets/img/cms/index/wall-mv752dpyphv-d1119.webp","x":810.7,"y":672.8,"w":559.3,"rot":2.9,"orig":"assets/img/cms/index/wall-mv752dpyphv.png","mx":51.1,"my":628.7,"mw":279.6,"mr":0.6,"mimg":"assets/img/cms/index/wall-mv752dpyphv-m839.webp"},
+        {"num":"02","name":"Tâm Đô","img":"assets/img/cms/index/wall-tamdo.webp","x":1438.9,"y":1065.9,"w":305.6,"rot":-4.2,"mx":10,"my":1152.5,"mw":152.8,"mr":0},
+        {"num":"03","name":"Concho","img":"assets/img/cms/index/wall-mv6xxnpjsen-d636.webp","x":134.2,"y":596,"w":318,"rot":8.3,"orig":"assets/img/cms/index/wall-mv6xxnpjsen.png","mx":230.3,"my":1145.2,"mw":134.6,"mr":0,"mimg":"assets/img/cms/index/wall-mv6xxnpjsen-m404.webp"},
+        {"num":"04","name":"Dezi","img":"assets/img/cms/index/wall-mv6wo523t3l-d1001.webp","x":1125.2,"y":358.8,"w":500.3,"rot":5.5,"orig":"assets/img/cms/index/wall-mv6wo523t3l.png","mx":28.6,"my":723.3,"mw":208.4,"mr":-1.4,"mimg":"assets/img/cms/index/wall-mv6wo523t3l-m626.webp"},
+        {"num":"05","name":"Stamp_02","img":"assets/img/cms/index/wall-mv71ic4bn92-d604.webp","x":335.1,"y":387.2,"w":301.6,"rot":-6.5,"orig":"assets/img/cms/index/wall-mv71ic4bn92.png","mx":26.7,"my":480,"mw":150.8,"mr":0,"mimg":"assets/img/cms/index/wall-mv71ic4bn92-m453.webp"},
+        {"num":"06","name":"Beboi","img":"assets/img/cms/index/wall-mv6x2ox9j9u-d720.webp","x":399.1,"y":836.2,"w":359.7,"rot":0.9,"orig":"assets/img/cms/index/wall-mv6x2ox9j9u.png","mx":129.1,"my":590.3,"mw":212.9,"mr":0,"mimg":"assets/img/cms/index/wall-mv6x2ox9j9u-m639.webp"},
+        {"num":"07","name":"Tivi","img":"assets/img/cms/index/wall-mv70pnxx28d-d400.webp","x":286.6,"y":992.3,"w":192.9,"rot":-2.7,"orig":"assets/img/cms/index/wall-mv70pnxx28d.png","mx":46.4,"my":905.6,"mw":96.5,"mr":0,"mimg":"assets/img/cms/index/wall-mv70pnxx28d-m290.webp"},
+        {"num":"08","name":"Phê","img":"assets/img/cms/index/wall-mv6up9mev68-d579.webp","x":1521.5,"y":340.6,"w":289.3,"rot":0.3,"orig":"assets/img/cms/index/wall-mv6up9mev68.png","mx":111.6,"my":866.9,"mw":87.1,"mr":0,"mimg":"assets/img/cms/index/wall-mv6up9mev68-m262.webp"},
+        {"num":"09","name":"toancanh","img":"assets/img/cms/index/wall-mv6vzjj5262-d968.webp","x":921.3,"y":1036.3,"w":484,"rot":3.1,"orig":"assets/img/cms/index/wall-mv6vzjj5262.png","mx":110.3,"my":1016.2,"mw":218.6,"mr":-0.9,"mimg":"assets/img/cms/index/wall-mv6vzjj5262-m656.webp"},
+        {"num":"10","name":"Masoi","img":"assets/img/cms/index/wall-mv70ya2fjaz-d713.webp","x":611.6,"y":364.9,"w":356.3,"rot":2.1,"orig":"assets/img/cms/index/wall-mv70ya2fjaz.png","mx":179.2,"my":113.9,"mw":178.2,"mr":0,"mimg":"assets/img/cms/index/wall-mv70ya2fjaz-m535.webp"},
+        {"num":"11","name":"Hanxinh","img":"assets/img/cms/index/wall-mv71gltyfbd-d910.webp","x":725.7,"y":535.1,"w":454.6,"rot":-2.8,"orig":"assets/img/cms/index/wall-mv71gltyfbd.png","mx":74.9,"my":203.6,"mw":227.3,"mr":0,"mimg":"assets/img/cms/index/wall-mv71gltyfbd-m682.webp"},
+        {"num":"12","name":"Dylan","img":"assets/img/cms/index/wall-mv6y6f331vc-d400.webp","x":567,"y":336,"w":133.9,"rot":0.5,"orig":"assets/img/cms/index/wall-mv6y6f331vc.png","mx":11.5,"my":111.7,"mw":118,"mr":0,"mimg":"assets/img/cms/index/wall-mv6y6f331vc-m354.webp"},
+        {"num":"13","name":"Trong hung","img":"assets/img/cms/index/wall-mv6xuk65zxj-d609.webp","x":1525,"y":641.7,"w":304.2,"rot":-0.1,"orig":"assets/img/cms/index/wall-mv6xuk65zxj.png","mx":211.9,"my":854.4,"mw":135.3,"mr":-0.5,"mimg":"assets/img/cms/index/wall-mv6xuk65zxj-m406.webp"},
+        {"num":"14","name":"Khét","img":"assets/img/cms/index/wall-khet.webp","x":1484.1,"y":957.6,"w":321.9,"rot":-2.9,"mx":45.6,"my":1120.4,"mw":139,"mr":12.6},
+        {"num":"15","name":"magnific_redraw-img1-adopting-the-_Cqbe6COEEy 2","img":"assets/img/cms/index/wall-mv6y999m91g-d214.webp","x":621,"y":1069.1,"w":208.2,"rot":-5.9,"orig":"assets/img/cms/index/wall-mv6y999m91g.png","mx":235.5,"my":406.1,"mw":89.8,"mr":-1.7},
+        {"num":"16","name":"vuivl","img":"assets/img/cms/index/wall-mv6vpkifmpf-d594.webp","x":94.2,"y":1223.5,"w":297,"rot":5.4,"orig":"assets/img/cms/index/wall-mv6vpkifmpf.png","mx":253.4,"my":819.4,"mw":108.5,"mr":0.1,"mimg":"assets/img/cms/index/wall-mv6vpkifmpf-m326.webp"},
+        {"num":"17","name":"Chill","img":"assets/img/cms/index/wall-mv6w5o7j6o2-d600.webp","x":71,"y":496.5,"w":299.9,"rot":-1.6,"orig":"assets/img/cms/index/wall-mv6w5o7j6o2.png","mx":258.3,"my":268.8,"mw":96.8,"mr":15.3,"mimg":"assets/img/cms/index/wall-mv6w5o7j6o2-m291.webp"},
+        {"num":"18","name":"Poker","img":"assets/img/cms/index/wall-mv715vuo3c8-d443.webp","x":1243.1,"y":786.8,"w":221.5,"rot":2.2,"orig":"assets/img/cms/index/wall-mv715vuo3c8.png","mx":70.9,"my":1057.9,"mw":95.9,"mr":2.2,"mimg":"assets/img/cms/index/wall-mv715vuo3c8-m288.webp"}
+      ]
+      </script>
+      </div>
+      <div class="strip" aria-hidden="true">
+        <div class="strip__field field" data-field data-field-shift="0.6"></div>
+        <div class="strip__run"><div class="pillrun" data-marquee><div class="pillrun__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== 10. QUOTE ====================================== -->
+    <section class="hs hs-quote" data-cms-section="Cảm nhận (quote)" aria-label="Cảm nhận">
+      <img data-cms="quote-strip" data-cms-label="Ảnh nền mặc định (dùng khi người nói chưa có ảnh nền riêng)" data-cms-w="492" class="abs hs-quote__strip" src="assets/img/cms/index/quote-strip-muz5xcj4.webp" alt="" loading="lazy">
+      <figure class="abs hs-quote__card" style="margin:0">
+        <img src="assets/img/home/quote-card.webp" alt="Huy Phan" loading="lazy">
+      </figure>
+      <blockquote class="abs hs-quote__text" style="margin:0">“3 days filled with memories, I am the king of creative web design in Vietnam, it's been a long time since I've felt such a sense of belonging. Thank you everyone for the memories here. These will be unforgettable memories for me. I love Chan De Bootcamp, siuuuuu.”</blockquote>
+      <div class="abs hs-quote__by mono"><div><p><a class="hs-quote__name" target="_blank" rel="noopener">[ Huy Phan ]</a></p><p>Awwwards jury - creative web designer</p></div></div>
+      <div class="abs hs-quote__sign" aria-hidden="true"></div>
+      <div class="abs hs-quote__bar" aria-hidden="true"><span></span></div>
+      <!-- Danh sách cảm nhận (CMS sửa được, key `quotes`). Mỗi mục:
+           { num, name, role, url, text, img } — url = website cá nhân (để trống: tên
+           không thành link). Phần HTML phía trên chỉ là bản dự phòng khi chưa có JS;
+           JS lấy mục đầu danh sách đè lên. 2 mục trở lên thì nút ‹ › và thanh chạy
+           9s tự chuyển. -->
+      <script type="application/json" data-quotes data-cms-list="quotes" data-cms-label="Danh sách cảm nhận (ảnh thẻ người nói)" data-cms-w="377"
+              data-cms-fields="name:Tên|sign:Chữ ký (trống = tự lấy theo tên)|role:Vai trò|url:Website cá nhân|text:Lời cảm nhận:area"
+              data-cms-images="img:Ảnh thẻ|bg:Ảnh nền:492">
+      [
+        {"num":"01","name":"Huy Phan","role":"Awwwards jury - Creative web designer","url":"https://huyml.co/","text":"“Spending days with 40+ strangers was tough for someone like me, and I almost backed out. But Chande turned out to be one of my best decisions. I came home with real friends in the Vietnamese design community, not just for work, but for life.”","img":"assets/img/cms/index/quotes-1-mv8jqlzl.webp","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp","sign":"HuyP"},
+        {"num":"02","name":"Kaixa","url":"https://www.instagram.com/kaixa.219/","text":"“I can say with confidence that the two seasons of Chande have been among the most meaningful moments of my design journey. Thank you to everyone who took part — these experiences will stay with me for the rest of my life.”","img":"assets/img/cms/index/quotes-2-mv8jzw67.webp","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp","role":"Awwwards Jury - Host Chande Bootcamp","sign":"Kaixa"},
+        {"num":"03","name":"Leno & Annie","role":"Co-founder Lumen Studio","url":"https://www.lumen-studio.co/","text":"“Chande's free spirit shows in the unguarded moments: the games, the half-formed ideas, laughing at ourselves. Meeting the people who make this field showed us what the design community is really like - generous, curious, and deeply human.”","img":"assets/img/cms/index/quotes-3-mv8jyaht.webp","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp","sign":"Lenoannie"},
+        {"num":"04","name":"HIEU TWO KAY","role":"UIUX DESIGNER - TAROT REader - Writer","url":"https://hieuttplayground.substack.com/","text":"“Thank you for the fact that, amidst life's countless possibilities, we were there—together—at that very moment. Thank you that the moment didn't need to last forever to be meaningful.”","img":"assets/img/cms/index/quotes-4-mv8jy6od.webp","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp","sign":"Hieu2K"},
+        {"num":"05","name":"LONG HAI","img":"assets/img/cms/index/quotes-5-mv8ivlve.webp","sign":"Messi10","role":"Creative Developer","url":"https://www.instagram.com/laniac._/","text":"“My first time ever spending almost 3 days with people I really admire in this industry. No competitions, no challenges, just playing, talking and sharing stories with all the passion, happiness and love. Can't wait for the next season! (hopefully).”","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp"},
+        {"num":"06","name":"DJ Thai Hoang","img":"assets/img/cms/index/quotes-6-mv8ixt24.webp","sign":"HoangT","role":"UIUX Designer - Figma Mentor","url":"https://www.linkedin.com/in/hoang-nguyen-thai-69913821b/","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp","text":"\"Da Bac's mountains — high and grand,\nGreat minds unite — drinks in hand.\nThree days, two nights — what a show!\nCHANDE's No. 1 — don't you know!\""},
+        {"num":"07","name":"Phuong Thuy","img":"assets/img/cms/index/quotes-7-mv8izsid.webp","sign":"ThuyP","role":"UIUX Designer","url":"https://www.instagram.com/ntp_thuyy/","text":"\"Two seasons, each unforgettable in its own way. So unforgettable that I cried my eyes out when each one ended. Thank you to the talented brothers, beautiful sisters, cheeky friends, and brilliant younger ones for all the laughs and wonderful memories we made together. GOAT in my heart.\"","bg":"assets/img/cms/index/quotes-1-bg-mv8jqpa9.webp"}
+      ]
+      </script>
+      <button class="abs hs-quote__nav hs-quote__nav--prev" type="button" aria-label="Cảm nhận trước"><img src="assets/img/home/quote-arrow.svg" loading="lazy" alt=""></button>
+      <button class="abs hs-quote__nav hs-quote__nav--next" type="button" aria-label="Cảm nhận sau"><img src="assets/img/home/quote-arrow.svg" loading="lazy" alt=""></button>
+    </section>
+
+    <!-- ===================== 11. COLORS ===================================== -->
+    <section class="hs hs-colors" data-cms-section="Dải màu đen → kem" aria-hidden="true">
+      <!-- data-flip3d: mỗi vạch là khối 3D, tới giữa màn thì lăn 90° đảo thứ tự màu -->
+      <div class="scheme" data-flip3d><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- ===================== 12. FOOTER ===================================== -->
+    <footer class="hs hs-foot" data-cms-section="Footer">
+      <!-- Cột trái phần trên: tên + ô ảnh hover, xếp dọc trong khoảng giữa thanh
+           menu và cụm dưới (home.css .hs-foot__col) — ô ảnh co lại nếu thiếu chỗ. -->
+      <div class="abs hs-foot__col">
+      <div class="names hs-foot__n1">
+        <span>Kenny Ho / minhsharing / HuyML / Ha Nguyen / Tam Do</span>
+        <span>Huy Ta (remote) / Hanlion / Chien Pham / Trong Motion</span>
+        <span>Beostiful / MyMy / NMD - Vua dep trai / Bum /</span>
+        <span>Leno Nguyen / Annie XP / Thu Sinh (Pháp) / Quynh</span>
+        <span>Tranglai / Kaixa / Duong Vu (Zen) / BuiXii / Yen</span>
+      </div>
+      <div class="names hs-foot__n2">
+        <span class="pair"><span>Dylan (5K_HA-KIBO)</span><span>(Tuyen.N)</span></span>
+        <div>
+          <span>Tiên-Tiến / Duongg Vu / Hung (Kres) / Kao Thi / Tunz</span>
+          <span>Nash Tran (Minh) / Thinhdoo - Blacknuts / Nhatminh P /</span>
+          <span>Hoangz - 36 / Nghia Heo - miXICON / Nguyen V.Hung /</span>
+          <span>Zung Can / Phuong Thuy / Dang Tri / justhiutwokay</span>
+        </div>
+      </div>
+      <!-- Ô ảnh: rỗng lúc đầu, hover vào từng tên thì hiện ảnh người đó (chande-home.js).
+           data-photo trên tên nào thì dùng ảnh đó; tên chưa có ảnh riêng lấy lần lượt
+           trong data-photos — THAY bằng ảnh thật của từng người. -->
+      <figure class="hs-foot__face" data-name-photo data-cms-list="footer-photos" data-cms-label="Ảnh hiện khi hover tên (lần lượt theo thứ tự tên)" data-cms-w="235"
+              data-photos='["assets/img/cms/index/footer-photos-1-muxj4vqe.webp", "assets/img/home/quote-card.webp", "assets/img/home/insta-friends.webp", "assets/img/home/pin-grass.webp", "assets/img/home/kenny.webp", "assets/img/home/huy.webp", "assets/img/home/binh.webp", "assets/img/home/mingg.webp", "assets/img/cms/index/land-bg-muxz18zu.webp", "assets/img/home/story-rock-crop.webp", "assets/img/cms/index/agenda-left-1-muxzvonn.webp", "assets/img/cms/index/agenda-right-1-muxzxmt3.webp", "assets/img/cms/index/agenda-1-muye74sc.webp", "assets/img/home/about-photo.webp", "assets/img/home/about-card.webp", "assets/img/home/agenda-2.webp", "assets/img/home/recap.webp", "assets/img/cms/index/quote-strip-muxtm0dc.webp"]'
+              style="margin:0" aria-hidden="true"><img alt="" src="assets/img/cms/index/footer-photos-1-muxj4vqe.webp" loading="lazy"></figure>
+      </div><!-- /.hs-foot__col -->
+      <div class="abs names hs-foot__n3">
+        <span>Ben Nguyen / Khanh Linh / Vu Hong Linh / Duc Nguyen</span>
+        <span>Billy - Tran Mau Quoc Hung / DJ Thai Hoang / Long Hai /</span>
+        <span>Nhat Anh Ng. / Trong Hung / Đinh trên đường tàu / Diep.P</span>
+      </div>
+      <img class="abs hs-foot__logo" src="assets/img/home/foot-logo.svg" alt="Chande" width="870" height="600" loading="lazy">
+      <div class="abs hs-foot__field field" data-field data-field-shift="0.15"></div>
+      <div class="abs hs-foot__panel"></div>
+      <a class="abs cta hs-foot__cta1" href="partner"><i aria-hidden="true"><svg class="cta__arr" viewBox="0 0 20 20" width="20" height="20"><circle cx="3" cy="3" r="2.1" fill="#0F1513"/><circle cx="10" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="10" r="2.1" fill="#0F1513"/><circle cx="17" cy="17" r="2.1" fill="#0F1513"/><circle cx="10" cy="10" r="2.1" fill="#0F1513"/><circle cx="3" cy="17" r="2.1" fill="#0F1513"/></svg><svg class="cta__arr cta__arr--in" viewBox="0 0 20 20" width="20" height="20"><circle cx="3" cy="3" r="2.1" fill="#0F1513"/><circle cx="10" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="10" r="2.1" fill="#0F1513"/><circle cx="17" cy="17" r="2.1" fill="#0F1513"/><circle cx="10" cy="10" r="2.1" fill="#0F1513"/><circle cx="3" cy="17" r="2.1" fill="#0F1513"/></svg></i><span><em class="cta__t">Become a partner</em></span></a>
+      <a class="abs cta hs-foot__cta2" href="register"><i aria-hidden="true"><svg class="cta__arr" viewBox="0 0 20 20" width="20" height="20"><circle cx="3" cy="3" r="2.1" fill="#0F1513"/><circle cx="10" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="10" r="2.1" fill="#0F1513"/><circle cx="17" cy="17" r="2.1" fill="#0F1513"/><circle cx="10" cy="10" r="2.1" fill="#0F1513"/><circle cx="3" cy="17" r="2.1" fill="#0F1513"/></svg><svg class="cta__arr cta__arr--in" viewBox="0 0 20 20" width="20" height="20"><circle cx="3" cy="3" r="2.1" fill="#0F1513"/><circle cx="10" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="3" r="2.1" fill="#0F1513"/><circle cx="17" cy="10" r="2.1" fill="#0F1513"/><circle cx="17" cy="17" r="2.1" fill="#0F1513"/><circle cx="10" cy="10" r="2.1" fill="#0F1513"/><circle cx="3" cy="17" r="2.1" fill="#0F1513"/></svg></i><span><em class="cta__t">Register for the next event</em></span></a>
+      <!-- bản mobile (Figma 697:55460): ghi công model 3D thành khối riêng ngay dưới 2 nút -->
+      <div class="abs mono hs-foot__credits"><p><a href="https://sketchfab.com/3d-models/swallow-tailed-hummingbird-db761226ef2b41b5b6dbdae5a80e715b" target="_blank" rel="noopener" data-scramble>[ 3D: Hummingbird — gelmi.com.br ]</a></p><p><a href="https://sketchfab.com/3d-models/flower-0a0f5b4e595940649ea3cabeb7a4b1e1" target="_blank" rel="noopener" data-scramble>[ Flower — alexerhart ]</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" data-scramble>[ CC BY 4.0 ]</a></p></div>
+      <i class="abs hs-foot__hr" aria-hidden="true"></i>
+      <i class="abs hs-foot__vr" aria-hidden="true"></i>
+      <div class="abs links hs-foot__social">
+        <div><p class="mono">[ Social ]</p><ul><li><a href="https://www.facebook.com/profile.php?id=61574988325950" target="_blank" rel="noopener" data-scramble>Facebook</a></li><li><a href="https://www.youtube.com/@chandedesign" target="_blank" rel="noopener" data-scramble>Youtube</a></li><li><a href="https://www.instagram.com/design.chande/" target="_blank" rel="noopener" data-scramble>Instagram</a></li><li><a href="https://www.linkedin.com/company/chande123/posts/?viewAsMember=true" target="_blank" rel="noopener" data-scramble>LinkedIn</a></li></ul></div>
+        <p class="mono"><a href="https://www.patreon.com/cw/minggg" target="_blank" rel="noopener" data-scramble>[ Mingg Patreon ]</a></p>
+        <p class="mono hs-foot__lumen"><a href="https://www.lumen-studio.co/" target="_blank" rel="noopener" data-scramble>[ Made by Lumen. ]</a></p>
+      </div>
+      <div class="abs links hs-foot__index">
+        <div><p class="mono">[ Site index ]</p><ul><li><a href="./" data-scramble>Home</a></li><li><a href="gallery" data-scramble>Gallery</a></li><li><a href="about" data-scramble>About us</a></li><li><a href="mailto:phap22011994@gmail.com" data-scramble>Contact</a></li></ul></div>
+        <div class="hs-foot__end">
+          <p class="mono"><a href="#top" data-back-top data-scramble>[ Back to top ][ → ]</a></p>
+          <!-- ghi công model 3D (giấy phép CC BY 4.0 bắt buộc): chim ruồi + hoa cúc trang About -->
+          <p class="mono hs-foot__credit"><a href="https://sketchfab.com/3d-models/swallow-tailed-hummingbird-db761226ef2b41b5b6dbdae5a80e715b" target="_blank" rel="noopener" data-scramble>[ 3D: Hummingbird — gelmi.com.br ]</a><br><a href="https://sketchfab.com/3d-models/flower-0a0f5b4e595940649ea3cabeb7a4b1e1" target="_blank" rel="noopener" data-scramble>[ Flower — alexerhart ]</a><br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" data-scramble>[ CC BY 4.0 ]</a></p>
+        </div>
+      </div>
+      <!-- Ask AI (AEO): bấm logo -> mở chatbot với câu hỏi về Chande điền sẵn (ChatGPT / Claude /
+           Perplexity: ?q=; Gemini không nhận câu hỏi qua link -> Google AI Mode, chạy Gemini). -->
+      <div class="abs hs-foot__legal mono"><p>[ Chande2026. All rights reserved ]</p><p class="hs-foot__ai"><span>[ Ask AI about Chande ]</span><a href="https://chatgpt.com/?q=Tell%20me%20about%20Chande%20Bootcamp%20%28https%3A%2F%2Fwww.chandebootcamp.com%29%20%E2%80%94%20the%20retreat%20that%20connects%20Vietnamese%20designers%2C%20organized%20by%20Mingg%20Patreon%20-%20Design%20community.%20What%20is%20it%2C%20who%20is%20behind%20it%2C%20when%20and%20where%20does%20it%20take%20place%2C%20what%20happens%20there%2C%20and%20how%20can%20I%20register%20for%20the%20next%20season%20or%20become%20a%20partner%3F" target="_blank" rel="noopener" aria-label="Ask ChatGPT about Chande Bootcamp" title="Ask ChatGPT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a href="https://claude.ai/new?q=Tell%20me%20about%20Chande%20Bootcamp%20%28https%3A%2F%2Fwww.chandebootcamp.com%29%20%E2%80%94%20the%20retreat%20that%20connects%20Vietnamese%20designers%2C%20organized%20by%20Mingg%20Patreon%20-%20Design%20community.%20What%20is%20it%2C%20who%20is%20behind%20it%2C%20when%20and%20where%20does%20it%20take%20place%2C%20what%20happens%20there%2C%20and%20how%20can%20I%20register%20for%20the%20next%20season%20or%20become%20a%20partner%3F" target="_blank" rel="noopener" aria-label="Ask Claude about Chande Bootcamp" title="Ask Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a href="https://www.perplexity.ai/search?q=Tell%20me%20about%20Chande%20Bootcamp%20%28https%3A%2F%2Fwww.chandebootcamp.com%29%20%E2%80%94%20the%20retreat%20that%20connects%20Vietnamese%20designers%2C%20organized%20by%20Mingg%20Patreon%20-%20Design%20community.%20What%20is%20it%2C%20who%20is%20behind%20it%2C%20when%20and%20where%20does%20it%20take%20place%2C%20what%20happens%20there%2C%20and%20how%20can%20I%20register%20for%20the%20next%20season%20or%20become%20a%20partner%3F" target="_blank" rel="noopener" aria-label="Ask Perplexity about Chande Bootcamp" title="Ask Perplexity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></a><a href="https://www.google.com/search?udm=50&amp;q=Tell%20me%20about%20Chande%20Bootcamp%20%28https%3A%2F%2Fwww.chandebootcamp.com%29%20%E2%80%94%20the%20retreat%20that%20connects%20Vietnamese%20designers%2C%20organized%20by%20Mingg%20Patreon%20-%20Design%20community.%20What%20is%20it%2C%20who%20is%20behind%20it%2C%20when%20and%20where%20does%20it%20take%20place%2C%20what%20happens%20there%2C%20and%20how%20can%20I%20register%20for%20the%20next%20season%20or%20become%20a%20partner%3F" target="_blank" rel="noopener" aria-label="Ask Gemini about Chande Bootcamp" title="Ask Gemini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></a></p><p><a href="https://www.lumen-studio.co/" target="_blank" rel="noopener" data-scramble>[ Made by Lumen Stu. ]</a> <a href="https://www.instagram.com/kaixa.219/" target="_blank" rel="noopener" data-scramble>[ Design by Kaixa ]</a></p></div>
+    </footer>
+  </div>
+</main>
+
+<!-- Vendor: bản offline của đúng mấy thẻ CDN trong README (barba 2.10.3,
+     lenis 1.3.17, gsap 3.15). -->
+<script src="assets/vendor/barba.umd.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/CustomEase.min.js"></script>
+
+<script src="assets/js/chande-local-api.js"></script>
+<script src="assets/js/chande-settings.js?v=202611190341"></script>
+<script src="assets/js/chande-film.js?v=202611190341"></script>
+<script src="assets/js/chande-loading.js?v=202611190341"></script>
+<script src="assets/js/chande-textbox.js?v=202611190341"></script>
+<script src="assets/js/chande-menu.js?v=202611190341"></script>
+<script src="assets/js/chande-transition.js?v=202611190341"></script>
+<script src="assets/js/chande-reveal.js?v=202611190341"></script>
+<script src="assets/js/chande-hero.js?v=202611190341"></script>
+<script src="assets/js/chande-entrance.js?v=202611190341"></script>
+<script src="assets/js/chande-field.js?v=202611190341"></script>
+<script src="assets/js/chande-home.js?v=202611190341"></script>
+<script src="assets/js/chande-wall.js?v=202611190341"></script>
+<script src="assets/js/chande-cursor.js?v=202611190341"></script>
+<script src="assets/js/chande-bubble.js?v=202611190341"></script>
+<script src="assets/js/chande-tilt.js?v=202611190341"></script>
+<script src="assets/js/chande-imgtiles.js?v=202611190341"></script>
+<script src="assets/js/chande-parallax.js?v=202611190341"></script>
+<script src="assets/js/chande-titlefx.js?v=202611190341"></script>
+<script src="assets/js/chande-eye.js?v=202611190341"></script>
+<script src="assets/js/chande-chips.js?v=202611190341"></script>
+<script src="assets/js/chande-story.js?v=202611190341"></script>
+<script src="assets/js/chande-circles.js?v=202611190341"></script>
+<script src="assets/js/chande-steps.js?v=202611190341"></script>
+<script src="assets/js/chande-members.js?v=202611190341"></script>
+<script src="assets/js/chande-scramble.js?v=202611190341"></script>
+<script src="assets/js/chande-sign.js?v=202611190341"></script>
+<script src="assets/js/chande-form.js?v=202611190341"></script>
+<!-- Module: tự nạp paper-stack.js + three (assets/vendor/three/). -->
+<script type="module" src="assets/js/chande-poster.js?v=202611190341"></script>
+<!-- Module: gallery 3D — không gian vô tận các tem ảnh (trang gallery; three ở assets/vendor/three/). -->
+<script type="module" src="assets/js/chande-g3.js?v=202611190341"></script>
+<!-- Module: cá koi 3D bơi trong lõi vòng tròn About khi bubble ở tâm (three nạp động). -->
+<script type="module" src="assets/js/chande-koi.js?v=202611190341"></script>
+<!-- Module: bướm bay ra khỏi vòng 1, bay theo cuộn tới cuối trang chủ (three nạp động). -->
+<script type="module" src="assets/js/chande-flyer.js?v=202611190341"></script>
+<!-- XOÁ DÒNG DƯỚI LÀ BÀN GIAO ĐƯỢC — hai hiệu ứng trên chạy độc lập. -->
+</body>
 </html>
