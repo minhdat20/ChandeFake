@@ -1,593 +1,439 @@
-import * as THREE from 'three';
-import { ROSTER } from '../data/bootcamp.js';
+import gsap from 'gsap';
+import { playShapeReveal } from '../engines/revealFx.js';
 
-const MEMORABLE_EVENTS = [
-  { year: '2025', title: 'CHANDE', tag: 'DSG', img: '/assets/story-walk.jpg' },
-  { year: '2024', title: 'MINGG AT TDC', tag: 'TALK', img: '/assets/agenda-2.jpg' },
-  { year: '2023', title: 'CHANDE MEETUP', tag: 'JAM', img: '/assets/agenda-3.jpg' }
-];
-
-const ACHIEVEMENTS = [
-  { name: 'UI VISUAL PATREON', year: '2019' },
-  { name: 'AMAZING RACE', year: '2020' },
-  { name: 'MINGG DESIGN CHALLENGE', year: '2022' },
-  { name: '30DAYS LAYOUT PRACTICE', year: '2023' },
-  { name: 'OHVL - DESIGN BATTLE', year: '2024' },
-  { name: 'CHANDE SS1: DESIGN CHALLENGE', year: '2025' },
-  { name: 'CHANDE SS2: BOOTCAMP', year: '2026' }
+const EVENTS = [
+  { title: 'UI visual Patreon', year: '2019', label: 'UI visual Patreon', img: '/assets/gallery-04.jpg' },
+  { title: 'Amazing race', year: '2020', label: 'Amazing race', img: '/assets/gallery-07.jpg' },
+  { title: 'Mingg Design Challenge', year: '2022', label: 'Mingg Design Challenge', img: '/assets/story-walk.jpg' },
+  { title: '30days layout practice', year: '2023', label: '30days layout practice', img: '/assets/gallery-08.jpg' },
+  { title: 'DHVL - Design battle', year: '2024', label: 'DHVL - Design battle', img: '/assets/agenda-2.jpg' },
+  { title: 'Chande SS1: Design challenge', year: '2025', label: 'Chande season 01', img: '/assets/agenda-1.jpg' },
+  { title: 'Chande SS2: Bootcamp', year: '2026', label: 'Chande Bootcamp 06', img: '/assets/gallery-12.jpg' }
 ];
 
 const KEY_MEMBERS = [
-  { name: '[ HUU PHAP ]', tag: '[ 1993 - HANOI ]', img: '/assets/portrait-3.jpg' },
-  { name: '[ DUONGG VU ]', tag: '[ 2003 - LAOCAI ]', img: '/assets/portrait-2.jpg' },
-  { name: '[ KAIXA ]', tag: '[ CREATIVE DIRECTOR ]', img: '/assets/portrait-1.jpg' },
-  { name: '[ HANLION ]', tag: '[ 3D ILLUSTRATOR ]', img: '/assets/portrait-4.jpg' }
+  { name: 'Huu Phap', role: 'Co-host', meta: '1993 - Hanoi', img: '/assets/portrait-1.jpg', peek: '/assets/agenda-1.jpg' },
+  { name: 'Kaixa', role: 'Co-host', meta: '1995 - Hanoi', img: '/assets/portrait-2.jpg', peek: '/assets/gallery-02.jpg' },
+  { name: 'Blacknuts', role: 'Co-host', meta: '1997 - Namdinh', img: '/assets/portrait-3.jpg', peek: '/assets/story-walk.jpg' },
+  { name: 'Duongg Vu', role: 'The player', meta: '2002 - Longbien', img: '/assets/portrait-4.jpg', peek: '/assets/agenda-2.jpg' },
+  { name: 'Leno Nguyen', role: 'The joker', meta: '1997 - Caobang', img: '/assets/portrait-5.jpg', peek: '/assets/gallery-05.jpg' },
+  { name: 'Chien Pham', role: 'Smartypants', meta: '2000 - HaTinh', img: '/assets/portrait-6.jpg', peek: '/assets/agenda-3.jpg' },
+  { name: 'Hai Motion', role: 'Mèn mén', meta: '2003 - Laocai', img: '/assets/portrait-7.jpg', peek: '/assets/gallery-09.jpg' }
 ];
 
-function createDigit2Shape() {
-  const s = new THREE.Shape();
-  s.moveTo(-0.85, 0.48);
-  s.bezierCurveTo(-0.85, 1.15, 0.85, 1.15, 0.85, 0.42);
-  s.bezierCurveTo(0.85, -0.05, 0.35, -0.32, -0.22, -0.62);
-  s.lineTo(0.85, -0.62);
-  s.lineTo(0.85, -1.02);
-  s.lineTo(-0.88, -1.02);
-  s.lineTo(-0.88, -0.58);
-  s.bezierCurveTo(-0.35, -0.18, 0.38, 0.08, 0.38, 0.42);
-  s.bezierCurveTo(0.38, 0.68, -0.38, 0.68, -0.38, 0.36);
-  s.lineTo(-0.85, 0.48);
-  return s;
+const JOURNEY_IMAGES = Array.from({ length: 12 }, (_, i) => `/assets/gallery-${String(i + 1).padStart(2, '0')}.jpg`);
+
+function makeStampDataUrl() {
+  const w = 218;
+  const h = 254;
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext('2d');
+
+  ctx.fillStyle = '#fffef8';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.globalCompositeOperation = 'destination-out';
+  const r = 6;
+  const step = 18;
+  for (let x = 0; x <= w; x += step) {
+    ctx.beginPath();
+    ctx.arc(x, 0, r, 0, Math.PI * 2);
+    ctx.arc(x, h, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (let y = 0; y <= h; y += step) {
+    ctx.beginPath();
+    ctx.arc(0, y, r, 0, Math.PI * 2);
+    ctx.arc(w, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  ctx.fillStyle = '#182220';
+  ctx.fillRect(18, 18, w - 36, h - 72);
+
+  ctx.fillStyle = '#68f12b';
+  ctx.beginPath();
+  ctx.arc(w / 2, 102, 54, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#0f1513';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 28px "Phudu", sans-serif';
+  ctx.fillText('CHANDE', w / 2, 92);
+  ctx.font = '600 13px "Geist Mono", monospace';
+  ctx.fillText('VN • 2026', w / 2, 122);
+
+  ctx.fillStyle = '#182220';
+  ctx.font = '700 18px "Geist Mono", monospace';
+  ctx.fillText('[ ARCHIVE 06 ]', w / 2, h - 28);
+
+  return cv.toDataURL('image/png');
 }
 
-function createDigit6Shape() {
-  const s = new THREE.Shape();
-  s.moveTo(0.68, 0.68);
-  s.bezierCurveTo(0.25, 1.14, -0.82, 0.98, -0.85, 0.02);
-  s.bezierCurveTo(-0.88, -0.88, -0.22, -1.08, 0.12, -1.06);
-  s.bezierCurveTo(0.74, -1.02, 0.88, -0.52, 0.86, -0.16);
-  s.bezierCurveTo(0.84, 0.25, 0.42, 0.46, -0.28, 0.32);
-  s.bezierCurveTo(-0.32, 0.62, 0.12, 0.72, 0.44, 0.46);
-  s.lineTo(0.68, 0.68);
-
-  const hole = new THREE.Path();
-  hole.absellipse(0.02, -0.34, 0.36, 0.34, 0, Math.PI * 2, true, 0);
-  s.holes.push(hole);
-  return s;
+function makePillRunMarkup(count = 16) {
+  return `<div class="pillrun pillrun--sm" data-marquee><div class="pillrun__track">${'<i></i>'.repeat(count)}</div></div>`;
 }
 
-function initGlassMark3D(canvas) {
-  if (!canvas) return () => {};
+export function mountAboutView(root, onOpenModal) {
+  if (!root) return () => {};
+  const openModal = typeof onOpenModal === 'function' ? onOpenModal : onOpenModal?.openModal;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  const trackImgs = [...JOURNEY_IMAGES, ...JOURNEY_IMAGES]
+    .map((src, idx) => `<img src="${src}" alt="Chande 2020-2026 journey moment ${idx + 1}" loading="lazy" />`)
+    .join('');
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1.5, 0.1, 30);
-  camera.position.set(0, 0, 6.2);
-
-  // Load meadow backdrop inside the WebGL scene so MeshPhysicalMaterial refracts real grass & flowers
-  const loader = new THREE.TextureLoader();
-  let bgTex = null;
-  const updateBgAspect = () => {
-    if (!bgTex || !bgTex.image) return;
-    const imgAspect = bgTex.image.width / Math.max(1, bgTex.image.height);
-    const viewAspect = camera.aspect || 1.5;
-    if (viewAspect > imgAspect) {
-      bgTex.repeat.set(1, imgAspect / viewAspect);
-      bgTex.offset.set(0, (1 - bgTex.repeat.y) * 0.5);
-    } else {
-      bgTex.repeat.set(viewAspect / imgAspect, 1);
-      bgTex.offset.set((1 - bgTex.repeat.x) * 0.5, 0);
-    }
-  };
-  loader.load('/assets/quote-meadow.jpg', (tex) => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    bgTex = tex;
-    scene.background = tex;
-    updateBgAspect();
-  });
-
-  const resize = () => {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / r.height;
-    camera.updateProjectionMatrix();
-    updateBgAspect();
-  };
-
-  scene.add(new THREE.AmbientLight(0xffffff, 1.45));
-  const key = new THREE.DirectionalLight(0xffffff, 2.8);
-  key.position.set(4, 6, 7);
-  const rim = new THREE.DirectionalLight(0xd4ffbc, 1.8);
-  rim.position.set(-5, -3, 4);
-  scene.add(key, rim);
-
-  const extrudeOpts = {
-    depth: 0.58,
-    bevelEnabled: true,
-    bevelThickness: 0.16,
-    bevelSize: 0.11,
-    bevelSegments: 5,
-    curveSegments: 24
-  };
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    transmission: 0.96,
-    opacity: 1,
-    transparent: true,
-    roughness: 0.05,
-    metalness: 0,
-    ior: 1.48,
-    thickness: 1.9,
-    specularIntensity: 1,
-    clearcoat: 1,
-    clearcoatRoughness: 0.04,
-    attenuationColor: new THREE.Color(0xeaf8ee),
-    attenuationDistance: 4.5
-  });
-
-  const group = new THREE.Group();
-  const geo2 = new THREE.ExtrudeGeometry(createDigit2Shape(), extrudeOpts);
-  geo2.center();
-  const mesh2 = new THREE.Mesh(geo2, glassMat);
-  mesh2.position.set(-1.12, 0, 0);
-
-  const geo6 = new THREE.ExtrudeGeometry(createDigit6Shape(), extrudeOpts);
-  geo6.center();
-  const mesh6 = new THREE.Mesh(geo6, glassMat);
-  mesh6.position.set(1.12, 0, 0);
-
-  group.add(mesh2, mesh6);
-  group.scale.setScalar(1.08);
-  scene.add(group);
-
-  let mx = 0;
-  let my = 0;
-  const onMove = (e) => {
-    mx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.42;
-    my = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.32;
-  };
-  window.addEventListener('pointermove', onMove, { passive: true });
-  resize();
-  window.addEventListener('resize', resize);
-
-  let raf = 0;
-  const start = performance.now();
-  const tick = (now) => {
-    const t = Math.max(0, (now - start) * 0.001);
-    group.rotation.y += (mx + Math.sin(t * 0.85) * 0.16 - group.rotation.y) * 0.06;
-    group.rotation.x += (-my + Math.cos(t * 0.7) * 0.08 - group.rotation.x) * 0.06;
-    renderer.render(scene, camera);
-    raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-
-  return () => {
-    cancelAnimationFrame(raf);
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('resize', resize);
-    renderer.dispose();
-  };
-}
-
-export function mountAboutView(container, { onSubContentReady }) {
-  if (!container) return () => {};
-
-  const groups = [ROSTER.slice(0, 24), ROSTER.slice(24, 36), ROSTER.slice(36, 48)];
-
-  container.innerHTML = `
-    <div class="about-page">
-      <!-- 1. Split 50/50 Hero with 3D Glass Mark -->
-      <section class="ab-hero">
-        <div class="ab-hero__left">
-          <div class="ab-hero__media">
-            <img src="/assets/quote-meadow.jpg" alt="Chande wildflower meadow" />
-            <canvas class="ab-hero__glass-canvas" id="about-glass-mark" width="380" height="280"></canvas>
+  root.innerHTML = `
+    <div class="page page--about">
+      <!-- HERO ABOUT -->
+      <section class="ab-hero" aria-label="About Chande Bootcamp">
+        <div class="ab-hero__stage field-root" data-field-root>
+          <div class="ab-hero__photo">
+            <img src="/assets/about-hero-glass.jpg" alt="Chande glass logo standing in wildflower meadow" />
           </div>
-          <div class="ab-hero__marquee">
-            <div class="pillrun__track">
-              <span class="pillrun__pill is-cream"></span>
-              <span class="pillrun__pill is-lime"></span>
-              <span class="pillrun__pill is-cream"></span>
-              <span class="pillrun__pill is-lime"></span>
-              <span class="pillrun__pill is-cream"></span>
-              <span class="pillrun__pill is-lime"></span>
+          <div class="ab-hero__dark">
+            <div class="ab-hero__intro">
+              <p>Mingg Patreon<br />Established in 2020</p>
+              <p>A community connecting event<br />for Vietnamese designers.<br />In the most peaceful way.</p>
             </div>
+            <p class="ab-hero__years">2020 – 2026</p>
           </div>
           <div class="ab-hero__cream">
-            <h1 class="d106">A DESIGN COMMUNITY THAT STANDS APART</h1>
-            <span class="hero__year">(©26)</span>
+            <div class="ab-hero__bar" aria-hidden="true">${makePillRunMarkup(16)}</div>
+            <h1 class="ab-hero__title">A design<br />community<br class="m" /> that<br class="d" /> stands<br class="m" /> apart</h1>
+            <p class="ab-hero__year" aria-hidden="true">(<span>©</span>26)</p>
           </div>
-        </div>
-
-        <div class="ab-hero__right">
-          <div class="ab-hero__dark">
-            <div class="ab-hero__top-meta mono">
-              <span>MINGG PATREON<br />ESTABLISHED IN 2020</span>
-            </div>
-            <div class="ab-hero__years">
-              <span class="mono">A COMMUNITY CONNECTING EVENT<br />FOR VIETNAMESE DESIGNERS.<br />IN THE MOST PEACEFUL WAY.</span>
-              <span class="mono">2020 — 2026</span>
-            </div>
-          </div>
-          <div class="ab-hero__gl">
-            <canvas class="field__gl" data-field="ab-hero" aria-hidden="true"></canvas>
-          </div>
+          <div class="ab-hero__field field" data-field></div>
         </div>
       </section>
 
-      <!-- 2. Giant Lime Dotrun + Cream Founder Story -> Dark Community Transition -->
-      <section class="ab-story">
-        <div class="dotrun dotrun--about" aria-hidden="true">
-          <div class="dotrun__track">
-            <i class="is-dark"></i><i class="is-light"></i>
-            <i class="is-dark"></i><i class="is-light"></i>
-            <i class="is-dark"></i><i class="is-light"></i>
-            <i class="is-dark"></i><i class="is-light"></i>
-          </div>
-        </div>
+      <!-- STORY -->
+      <section class="hs ab-story" aria-label="Mingg Patreon Story">
+        <div class="dotrun" data-marquee aria-hidden="true"><div class="dotrun__track"></div></div>
+        <p class="abs ab-say ab-say--1">
+          <span>Mingg Patreon was founded</span>
+          <span class="ab-say__in">by Khac Minh Nguyen (Mingg).</span>
+          <span class="ab-say__gap" aria-hidden="true"></span>
+          <span>as a place to share what he knows about UI/UX design with anyone eager to learn.</span>
+        </p>
+        <p class="abs ab-say ab-say--2">
+          <span>Over time,</span>
+          <span class="ab-say__gap" aria-hidden="true"></span>
+          <span>the group grew into a close-knit community, one that now reaches well beyond design.</span>
+        </p>
 
-        <!-- Cream Light Band (Video 01:14) -->
-        <div class="ab-story__cream">
-          <h2 class="d106 ab-story__statement">
-            MINGG PATREON WAS FOUNDED BY KHAC MINH NGUYEN (MINGG).<br />
-            <span class="pill pill--yellow" aria-hidden="true">
-              <span class="pill__dots">
-                <span class="is-dot"></span>
-                <span class="is-dot"></span>
-                <span class="is-diamond"></span>
-                <span class="is-dot"></span>
-                <span class="is-dot"></span>
-              </span>
-            </span>
-            AS A PLACE TO SHARE WHAT HE KNOWS ABOUT UI/UX DESIGN WITH ANYONE EAGER TO LEARN.
-          </h2>
-        </div>
-
-        <!-- Dark Band with Founder Portrait + 2 Clean Rings (Video 01:15) -->
-        <div class="ab-story__dark">
-          <div class="ab-story__top-row">
-            <div class="ab-story__portrait">
-              <img src="/assets/portrait-3.jpg" alt="Founder portrait" />
-            </div>
-            <h2 class="d106 ab-story__statement">
-              THE GROUP GREW INTO A CLOSE-KNIT COMMUNITY, ONE THAT NOW REACHES WELL BEYOND DESIGN.
-              <span class="pill pill--orange" aria-hidden="true">
-                <svg viewBox="0 0 80 46" class="hs-intro__eye">
-                  <path d="M6 23C16 8 28 5 40 5s24 3 34 18c-10 15-22 18-34 18S16 38 6 23Z" fill="#fffef8" stroke="#0f1513" stroke-width="3" />
-                  <circle cx="40" cy="23" r="10" fill="#0f1513" class="eye-pupil" />
-                </svg>
-              </span>
-            </h2>
-          </div>
-
-          <div class="ab-story__rings-row">
-            <div class="ab-story__rings">
-              <canvas class="peek-cv" width="928" height="928" data-outer="#68f12b" data-inner="#0f1513" data-label="CONNECT"></canvas>
-              <canvas class="peek-cv" width="928" height="928" data-outer="#245535" data-inner="#0f1513" data-label="GROW"></canvas>
-            </div>
-            <div class="ab-story__aside mono">
-              <span>A JOURNEY OF DESIGNERS,<br />FRIENDS, AND CREATORS</span>
-              <span>[ TALENT ]</span>
-            </div>
-          </div>
-
-          <div class="ab-stagger">
-            <div class="ab-panel ab-panel--left">
-              <span class="mono">[ FOCUS ON BUILDING THE VISUAL FOUNDATION ]</span>
-              <p class="mono">WITH THE ADVICE ON PATREON, ALONG WITH THE HELP OF KEY MEMBERS AND GUIDES, WE FOCUS ON VISUAL CRAFT, TYPOGRAPHY &amp; REAL FRIENDSHIPS.</p>
-            </div>
-            <div class="ab-panel ab-panel--right">
-              <h3 class="d48">SHARING &amp; LEARNING</h3>
-              <span class="mono">[ A COMMUNITY OF LEARNING ]</span>
-              <p class="mono">REGARDLESS OF AGE OR LEVEL, WE HOPE TO DISCOVER AND HELP OUT NEW MEMBERS WHO WANT TO DEVELOP TOGETHER IN DESIGN AND ALL ASPECTS OF LIFE.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Wide Group Photo + 9-Band Scheme + X Mark / 3D Cube Transition (Video 01:16-01:17) -->
-      <section class="ab-wide">
-        <img src="/assets/agenda-3.jpg" alt="Community picnic gathering" />
-      </section>
-
-      <section class="ab-scheme-full">
-        <div class="scheme is-3d" data-scheme="ab-mid">
-          <div class="scheme__bar" style="--cb: #f5f0e3; --cf: #000000"></div>
-          <div class="scheme__bar" style="--cb: #e9e2c8; --cf: #0d1712"></div>
-          <div class="scheme__bar" style="--cb: #dad0a7; --cf: #1c2e22"></div>
-          <div class="scheme__bar" style="--cb: #97a180; --cf: #2e4a39"></div>
-          <div class="scheme__bar" style="--cb: #3f6b4c; --cf: #f5f0e3"></div>
-          <div class="scheme__bar" style="--cb: #2e4a39; --cf: #e9e2c8"></div>
-          <div class="scheme__bar" style="--cb: #1c2e22; --cf: #dad0a7"></div>
-          <div class="scheme__bar" style="--cb: #0d1712; --cf: #97a180"></div>
-          <div class="scheme__bar" style="--cb: #000000; --cf: #f5f0e3"></div>
-        </div>
-      </section>
-
-      <section class="ab-mark-split">
-        <div class="ab-mark-split__left">
-          <svg class="chande-mark chande-mark--xl" viewBox="0 0 64 44" aria-hidden="true">
-            <path fill="currentColor" d="M0 10h12v24H0V10zm12-10h14v10H12V0zm0 34h14v10H12V34zm14-24h10v8H26v-8zm0 16h10v8H26v-8zm12-16h12v24H38V10zm12-10h14v10H50V0zm0 34h14v10H50V34z"/>
-          </svg>
-        </div>
-        <div class="ab-mark-split__gl">
-          <canvas class="field__gl" data-field="ab-mark-gl" aria-hidden="true"></canvas>
-        </div>
-      </section>
-
-      <!-- 4. Memorable Events + Achievements + Key Members Spinning Ring (Video 01:18-01:21) -->
-      <section class="ab-events">
-        <div class="ab-events__body">
-          <div class="ab-events__left">
-            <div class="ab-events__meta mono">
-              <span id="ab-ev-year">[ ${MEMORABLE_EVENTS[0].year} ]</span>
-              <span id="ab-ev-title">${MEMORABLE_EVENTS[0].title}</span>
-              <span id="ab-ev-tag">[ ${MEMORABLE_EVENTS[0].tag} ]</span>
-            </div>
-            <div class="ab-events__photo-box">
-              <img src="${MEMORABLE_EVENTS[0].img}" alt="${MEMORABLE_EVENTS[0].title}" id="ab-ev-img" />
-            </div>
-            <div class="ab-events__tabs">
-              ${MEMORABLE_EVENTS.map(
-                (ev, i) => `
-                <button type="button" class="pill-cta ${i === 0 ? 'pill-cta--lime' : 'pill-cta--forest'}" data-ab-ev="${i}">
-                  [${ev.year}] ${ev.title}
-                </button>`
-              ).join('')}
-            </div>
-          </div>
-
-          <div class="ab-events__right">
-            <h3 class="mono ab-ach__kicker">[ WHAT WE HAVE ACHIEVED ]</h3>
-            <ul class="ab-ach__list">
-              ${ACHIEVEMENTS.map((a) => `<li class="d48 ab-ach__row"><span>${a.name}</span><span class="mono">${a.year}</span></li>`).join('')}
-            </ul>
-
-            <!-- Giant Spinning Lime Ring Spotlight for Key Members (Horizontal < portrait >) -->
-            <div class="ab-key-ring">
-              <canvas class="peek-cv ab-key-cv" width="928" height="928" data-outer="#68f12b" data-inner="#182220"></canvas>
-              <div class="ab-key-overlay">
-                <span class="mono ab-key-tag ab-key-tag--top">[ KEY MEMBERS ]</span>
-                <div class="ab-key-mid">
-                  <button type="button" class="agenda__btn" id="ab-key-prev" aria-label="Previous member">&lt;</button>
-                  <img src="${KEY_MEMBERS[0].img}" alt="${KEY_MEMBERS[0].name}" id="ab-key-img" />
-                  <button type="button" class="agenda__btn" id="ab-key-next" aria-label="Next member">&gt;</button>
-                </div>
-                <div class="ab-key-foot mono">
-                  <span id="ab-key-name">${KEY_MEMBERS[0].name}</span>
-                  <span id="ab-key-sub">${KEY_MEMBERS[0].tag}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. Vision & Mission (Full Portrait Left + Large Display Copy Right, Video 01:19-01:20) -->
-      <section class="ab-vision">
-        <div class="ab-vision__photo">
-          <img src="/assets/portrait-5.jpg" alt="Community member" />
-        </div>
-        <div class="ab-vision__copy">
-          <div class="ab-vision__block">
-            <div class="ab-vision__head">
-              <p class="d48">THROUGH COUNTLESS EVENTS AND THE DEDICATION OF ITS CORE MEMBERS, THE MINGG PATREON DISCORD HAS BECOME A PLACE THAT BRINGS PEOPLE TOGETHER: TO TALK DESIGN, &amp; TO SHARE EVERY OTHER PART OF LIFE TOO.</p>
-              <span class="mono">(VISION)</span>
-            </div>
-          </div>
-          <div class="ab-vision__block">
-            <div class="ab-vision__head">
-              <p class="d48">WE'RE BUILDING A COMMUNITY WHERE EVERYONE CAN SHARE, CONNECT AND LEARN, WHATEVER THEIR LEVEL. ALL IT TAKES IS A POSITIVE SPIRIT AND A WILLINGNESS TO GROW, AND MEMBERS WILL ALWAYS BE THERE TO HELP YOU GET BETTER.</p>
-              <span class="mono">(OUR MISSION)</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Journey Strip ABOVE Hard Road + Pride Statement (Video 01:22) -->
-      <section class="ab-journey-band">
-        <div class="ab-journey-meta mono">
-          <span>[ 2020 — 2026 ]</span>
-          <span>[ AN EXCITING JOURNEY ]</span>
-        </div>
-        <div class="ab-journey-strip">
-          <div class="ab-journey-track">
-            <img src="/assets/story-walk.jpg" alt="" />
-            <img src="/assets/agenda-1.jpg" alt="" />
-            <img src="/assets/agenda-2.jpg" alt="" />
-            <img src="/assets/agenda-3.jpg" alt="" />
-            <img src="/assets/story-invite.jpg" alt="" />
-            <img src="/assets/land-bg.jpg" alt="" />
-            <img src="/assets/story-walk.jpg" alt="" />
-            <img src="/assets/agenda-1.jpg" alt="" />
-            <img src="/assets/agenda-2.jpg" alt="" />
-            <img src="/assets/agenda-3.jpg" alt="" />
-          </div>
-        </div>
-
-        <div class="ab-hardroad">
-          <h2 class="d106 tfx-on">
-            WE AIM TO TAKE VIETNAMESE <span class="is-lime-txt">PRIDE</span> GLOBAL, PROVEN BY <span class="is-lime-txt">QUALITY</span>, PROFESSIONALISM, AND THE RESPECT OF <span class="is-lime-txt">LEADING</span> DESIGNERS.<br />
-            A <span class="is-lime-txt">HARD</span> ROAD, BUT WORTH IT.
-          </h2>
-        </div>
-      </section>
-
-      <!-- 7. Scheme + Photo + Interactive Starburst 3D Cube + Dotrun + ALWAYS A COMMUNITY (Video 01:23-01:26) -->
-      <section class="ab-comm-split">
-        <div class="ab-comm-split__left">
-          <div class="scheme is-3d" data-scheme="ab-comm">
-            <div class="scheme__bar" style="--cb: #f5f0e3; --cf: #000000"></div>
-            <div class="scheme__bar" style="--cb: #dad0a7; --cf: #1c2e22"></div>
-            <div class="scheme__bar" style="--cb: #97a180; --cf: #2e4a39"></div>
-            <div class="scheme__bar" style="--cb: #3f6b4c; --cf: #f5f0e3"></div>
-            <div class="scheme__bar" style="--cb: #1c2e22; --cf: #dad0a7"></div>
-            <div class="scheme__bar" style="--cb: #000000; --cf: #f5f0e3"></div>
-          </div>
-          <img src="/assets/portrait-6.jpg" alt="Community leaders" class="ab-comm-split__img" />
-        </div>
-        <div class="ab-comm-split__right">
-          <canvas class="field__gl" data-field="ab-starburst" aria-hidden="true"></canvas>
-        </div>
-      </section>
-
-      <section class="ab-always">
-        <div class="dotrun dotrun--about" aria-hidden="true">
-          <div class="dotrun__track">
-            <i class="is-dark"></i><i class="is-light"></i>
-            <i class="is-dark"></i><i class="is-light"></i>
-            <i class="is-dark"></i><i class="is-light"></i>
-            <i class="is-dark"></i><i class="is-light"></i>
-          </div>
-        </div>
-        <div class="ab-always__head">
-          <h2 class="d106">ALWAYS A<br />COMMUNITY.</h2>
-        </div>
-      </section>
-
-      <section class="ab-duo">
-        <img src="/assets/agenda-2.jpg" alt="Evening campfire circle" />
-        <img src="/assets/agenda-1.jpg" alt="Daytime cabin gathering" />
-      </section>
-
-      <section class="ab-scheme-full">
-        <div class="scheme is-3d" data-scheme="ab-foot">
-          <div class="scheme__bar" style="--cb: #f5f0e3; --cf: #000000"></div>
-          <div class="scheme__bar" style="--cb: #e9e2c8; --cf: #0d1712"></div>
-          <div class="scheme__bar" style="--cb: #dad0a7; --cf: #1c2e22"></div>
-          <div class="scheme__bar" style="--cb: #97a180; --cf: #2e4a39"></div>
-          <div class="scheme__bar" style="--cb: #3f6b4c; --cf: #f5f0e3"></div>
-          <div class="scheme__bar" style="--cb: #2e4a39; --cf: #e9e2c8"></div>
-          <div class="scheme__bar" style="--cb: #1c2e22; --cf: #dad0a7"></div>
-          <div class="scheme__bar" style="--cb: #0d1712; --cf: #97a180"></div>
-          <div class="scheme__bar" style="--cb: #000000; --cf: #f5f0e3"></div>
-        </div>
-      </section>
-
-      <!-- 8. Full Black Footer matching Video 01:27-01:28 -->
-      <footer class="hs-foot">
-        <div class="hs-foot__top">
-          <div class="hs-foot__credits">
-            ${groups.map((grp) => `<p class="hs-foot__names-group">${grp.map((r) => r.name).join(' · ')}</p>`).join('')}
-          </div>
-          <div class="hs-foot__logo">
-            <svg class="chande-mark chande-mark--xl" viewBox="0 0 64 44" aria-hidden="true">
-              <path fill="currentColor" d="M0 10h12v24H0V10zm12-10h14v10H12V0zm0 34h14v10H12V34zm14-24h10v8H26v-8zm0 16h10v8H26v-8zm12-16h12v24H38V10zm12-10h14v10H50V0zm0 34h14v10H50V34z"/>
+        <i class="abs ab-pill ab-pill--1" aria-hidden="true"></i>
+        <i class="abs ab-pill ab-pill--2" aria-hidden="true"></i>
+        <i class="abs ab-pill ab-pill--3" aria-hidden="true">
+          <span class="ab-eye" id="ab-eye-box">
+            <svg viewBox="0 0 70 42" width="100%" height="100%" aria-hidden="true">
+              <path d="M2 21 Q35 -6 68 21 Q35 48 2 21 Z" fill="#fffef8" stroke="#0f1513" stroke-width="2" />
+              <circle cx="35" cy="21" r="10.5" fill="#0f1513" />
+              <circle cx="38" cy="18" r="2.6" fill="#fff" />
             </svg>
+          </span>
+        </i>
+
+        <div class="abs ab-founder__pin">
+          <img class="ab-founder" src="/assets/portrait-8.jpg" alt="Khac Minh Nguyen (Mingg)" loading="lazy" />
+        </div>
+
+        <div class="abs ab-circles" aria-hidden="true">
+          <div class="circle" data-creature="bird" data-ring="#68f12b" data-core="#182220" data-peek-src="/assets/gallery-02.jpg">
+            <canvas class="circle-base"></canvas>
+            <canvas class="peek-cv"></canvas>
+            <span class="circle__t">Visual</span>
+          </div>
+          <div class="circle" data-creature="flower" data-ring="#245535" data-core="#e9e2c8" data-dim="1" data-peek-src="/assets/gallery-10.jpg">
+            <canvas class="circle-base"></canvas>
+            <canvas class="peek-cv"></canvas>
+            <span class="circle__t">Effort</span>
           </div>
         </div>
 
-        <div class="hs-foot__bottom">
-          <div class="hs-foot__gl">
-            <canvas class="field__gl" data-field="ab-footer" aria-hidden="true"></canvas>
+        <div class="abs ab-note">
+          <p>A journey of diligent<br />effort then<br /><span class="ab-note__in">suddenly showing</span></p>
+          <span>(Talent)</span>
+        </div>
+
+        <div class="abs ab-cols">
+          <div class="ab-col">
+            <div class="ab-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <article class="ab-panel ab-panel--a">
+              <h3 class="ab-panel__t"><span class="only-d">Visual focus</span><span class="only-m">06 years</span></h3>
+              <div class="ab-panel__text mono">
+                <p><span class="only-d">[ Focus on building the visual foundation ]</span><span class="only-m">[ Focus on visual foundation ]</span></p>
+                <p>With the videos on Patreon, along with the help of key members who have knowledge in UI visual design. The group focuses on building aesthetic sense, while not neglecting logical thinking to produce high-quality standard products.</p>
+              </div>
+            </article>
+            <div class="ab-field field" data-field></div>
           </div>
 
-          <div class="hs-foot__right">
-            <div class="hs-foot__ctas">
-              <button type="button" class="hs-foot__cta hs-foot__cta--1" data-modal-open="partner">
-                <span class="dots4 is-lime"><i></i><i></i><i></i><i></i></span>
-                <span>BECOME A PARTNER</span>
-                <span class="hs-foot__arrow" aria-hidden="true">↗</span>
-              </button>
-              <button type="button" class="hs-foot__cta hs-foot__cta--2" data-modal-open="register">
-                <span class="dots4 is-lime"><i></i><i></i><i></i><i></i></span>
-                <span>REGISTER FOR THE NEXT EVENT</span>
-                <span class="hs-foot__arrow" aria-hidden="true">↗</span>
-              </button>
-            </div>
+          <div class="ab-col">
+            <div class="ab-run" aria-hidden="true">${makePillRunMarkup(16)}</div>
+            <div class="ab-field field" data-field data-field-shift="0.3"></div>
+            <article class="ab-panel ab-panel--b">
+              <h3 class="ab-panel__t">Sharing<br class="m" /> &amp; learning</h3>
+              <div class="ab-panel__text mono">
+                <p>[ A community of learning ]</p>
+                <p>Regardless of age or level, we hope to discover passion and enthusiasm in every individual. This group does not follow a teacher-student model - we aim for a spirit of mutual learning, growing together in design and all aspects of life.</p>
+              </div>
+            </article>
+          </div>
+        </div>
 
-            <div class="hs-foot__links">
-              <div class="hs-foot__col">
-                <span class="mono hs-foot__col-h">[ SOCIAL ]</span>
-                <a href="#top" data-scroll-to="top">FACEBOOK</a>
-                <a href="#top" data-scroll-to="top">YOUTUBE</a>
-                <a href="#top" data-scroll-to="top">INSTAGRAM</a>
-                <a href="#top" data-scroll-to="top">LINKEDIN</a>
-              </div>
-              <div class="hs-foot__col">
-                <span class="mono hs-foot__col-h">[ MINGG PATREON ]</span>
-                <a href="#top" data-scroll-to="top">PATREON</a>
-                <a href="#top" data-scroll-to="top">DISCORD</a>
-                <a href="#top" data-scroll-to="top">BEHANCE</a>
-              </div>
-              <div class="hs-foot__col">
-                <span class="mono hs-foot__col-h">[ SITE INDEX ]</span>
-                <a href="/" data-route="/">HOME</a>
-                <a href="/gallery" data-route="/gallery">GALLERY</a>
-                <a href="/about" data-route="/about">ABOUT</a>
-              </div>
-              <div class="hs-foot__col">
-                <span class="mono hs-foot__col-h">[ BACK TO TOP ]</span>
-                <a href="#top" data-scroll-to="top">↑ TOP</a>
-                <a href="#top" data-scroll-to="top">IG: @CHANDE.CAMP</a>
-                <a href="#top" data-scroll-to="top">CONTACT BY EMAIL</a>
-              </div>
-            </div>
+        <img class="abs ab-group" src="/assets/agenda-3.jpg" alt="Chande group gathering among pine trees" loading="lazy" />
+        <div class="abs ab-scheme">
+          <div class="scheme" data-flip3d aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </section>
 
-            <div class="hs-foot__bar mono">
-              <span>[ CHANDE2026. ALL RIGHTS RESERVED ]</span>
-              <span>[ ASK AI ABOUT CHANDE ]</span>
-              <span>[ MADE BY LUMEN STU. · DESIGN BY KAIXA ]</span>
+      <!-- EVENTS (07) + KEY MEMBERS + VISION + JOURNEY -->
+      <section class="hs ab-events" id="ab-events-sec" aria-label="Memorable Events">
+        <div class="abs ab-events__dark">
+          <svg class="ab-events__logo" viewBox="0 0 46.4 32" fill="none" aria-hidden="true">
+            <path fill="#fff" d="M10.7594 32H0V21.3333H10.7594V32ZM46.4 32H35.6406V21.3333H46.4V32ZM21.5188 10.6667V14.6667C21.5188 18.3486 18.5081 21.3333 14.7942 21.3333H10.7594V10.6667H0V0H10.7594L21.5188 10.6667ZM35.6406 21.3333H31.6058C27.8919 21.3333 24.8812 18.3486 24.8812 14.6667V10.6667L35.6406 0H46.4V10.6667H35.6406V21.3333Z" />
+          </svg>
+          <h2 class="ab-events__t"><span>Memorable</span><span>Events&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>(07)</em></span></h2>
+        </div>
+
+        <div class="abs ab-events__field field" data-field></div>
+
+        <div class="abs ab-events__notepin">
+          <div class="mono ab-events__note">
+            <p>Every year,</p>
+            <p>Mingg Patreon community holds a major event in the group to maintain connection and strengthen the bonds among its members.</p>
+            <span class="ab-events__chande">(Chande)</span>
+          </div>
+        </div>
+
+        <div class="abs ab-events__pin" data-steps>
+          <div class="ab-events__stick" data-steps-stick>
+            <p class="mono ab-events__cap" aria-live="polite">
+              <span id="ab-step-year">[ 2019 ]</span>
+              <span id="ab-step-name">[ UI visual Patreon ]</span>
+            </p>
+            <div class="ab-events__img" id="ab-steps-media">
+              <img class="is-on" src="${EVENTS[0].img}" alt="${EVENTS[0].label}" />
             </div>
           </div>
         </div>
-      </footer>
+
+        <h2 class="abs d48 ab-events__ach">What we have<br />achieved&nbsp;&nbsp;(together)</h2>
+        <div class="abs ab-events__listbox">
+          <ul class="ab-events__list" id="ab-events-list">
+            ${EVENTS.map((ev, i) => `<li class="${i === 0 ? 'is-active' : ''}" data-ev-idx="${i}">${ev.title} <span>${ev.year}</span></li>`).join('')}
+          </ul>
+          <div class="ab-stripes ab-stripes--thin" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <!-- Giant Key Members Ring -->
+        <div class="abs ab-member" data-creature="frog" data-ring="#68f12b" data-core="#21392a" data-peek-tint="#21392a" data-peek-src="${KEY_MEMBERS[0].peek}" id="ab-member-ring">
+          <canvas class="circle-base"></canvas>
+          <canvas class="peek-cv"></canvas>
+          <div class="ab-member__core">
+            <p class="mono ab-member__t">[ Key members ]</p>
+            <div class="ab-member__row">
+              <p class="mono" id="ab-member-name">[ ${KEY_MEMBERS[0].name} ]</p>
+              <div class="ab-member__face" id="ab-member-face">
+                <img class="core" id="ab-member-img" src="${KEY_MEMBERS[0].img}" alt="${KEY_MEMBERS[0].name} — ${KEY_MEMBERS[0].role}" loading="lazy" />
+                <svg class="ab-member__arc" viewBox="0 0 216 216" aria-hidden="true">
+                  <circle cx="108" cy="108" r="107" pathLength="100" id="ab-member-bar" />
+                </svg>
+              </div>
+              <p class="mono" id="ab-member-role">[ ${KEY_MEMBERS[0].role} ]</p>
+            </div>
+            <p class="mono ab-member__t" id="ab-member-meta">[ ${KEY_MEMBERS[0].meta} ]</p>
+          </div>
+        </div>
+
+        <div class="abs ab-vision">
+          <div class="ab-stripes ab-stripes--thin ab-stripes--rev" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="ab-vision__title">(Vision &amp; Mission)</p>
+          <div class="d48 ab-vision__box">
+            <div class="ab-vision__text">
+              <p>Through countless events and the dedication of its core members, the Mingg Patreon Discord has become a place that brings people together: to talk design, &amp; to share every other part of life too.</p>
+              <p>We&rsquo;re building a community where anyone can share, connect, and learn, whatever their level. All it takes is a positive spirit and a willingness to grow, and our members will always be there to help you get better.</p>
+            </div>
+            <span class="ab-vision__tag ab-vision__tag--v">(Vision)</span>
+            <span class="ab-vision__tag ab-vision__tag--m">(Our mission)</span>
+          </div>
+          <div class="ab-vision__m">
+            <p>Through countless events and the dedication of its core members, the Mingg Patreon Discord has become a place that brings people together: to talk design, &amp; to share every other part of life too. We&rsquo;re building a community where anyone can share, connect, &amp; learn, whatever their level.</p>
+            <p style="margin-top:16px">All it takes is a positive spirit and a willingness to grow, and our members will always be there to (help you) get better.</p>
+          </div>
+        </div>
+
+        <i class="abs ab-events__hr" aria-hidden="true"></i>
+
+        <div class="abs ab-journey">
+          <p class="mono ab-journey__cap">
+            <span class="only-d" data-scramble>[ 2020-2026 ]</span>
+            <span class="only-d" data-scramble>[ An exciting journey ]</span>
+            <span class="only-m" data-scramble>[ 2020-2026 - An exciting journey ]</span>
+          </p>
+          <div class="ab-journey__run">
+            <div class="ab-journey__track">${trackImgs}</div>
+          </div>
+        </div>
+
+        <div class="abs ab-aim" data-titlefx>
+          <p>We aim to take Vietnamese pride global, proven by quality, professionalism, and the respect of leading designers.</p>
+          <p>A hard road, but worth it.</p>
+        </div>
+
+        <img class="abs ab-stamp" id="ab-stamp-img" src="${makeStampDataUrl()}" alt="" width="218" height="254" loading="lazy" />
+        <nav class="abs pills mono ab-events__cta" aria-label="Contact">
+          <button type="button" class="pill pill--green" id="ab-partner-btn">Become a partner</button>
+          <a class="pill pill--lime" href="mailto:phap22011994@gmail.com">Contact</a>
+        </nav>
+      </section>
+
+      <!-- ALWAYS A COMMUNITY -->
+      <section class="hs ab-comm" aria-label="Always a community">
+        <div class="abs scheme ab-comm__scheme" data-flip3d aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <img class="abs ab-comm__img" src="/assets/story-invite.jpg" alt="Chande Bootcamp cards resting outdoors" loading="lazy" />
+        <div class="abs ab-comm__field field" data-field></div>
+        <div class="abs ab-comm__band">
+          <div class="dotrun" data-marquee aria-hidden="true"><div class="dotrun__track"></div></div>
+          <h2 class="d106">Always a community.</h2>
+        </div>
+      </section>
+
+      <!-- TWO LARGE PHOTOS -->
+      <section class="hs ab-pics" aria-label="Community photography">
+        <img class="abs ab-pics__l" src="/assets/gallery-09.jpg" alt="Evening lights at Chande cabin" loading="lazy" />
+        <div class="abs ab-pics__field field" data-field data-field-shift="0.4"></div>
+        <img class="abs ab-pics__r" src="/assets/about-butterfly.jpg" alt="Butterfly resting on hand in garden" loading="lazy" />
+      </section>
+
+      <!-- SCHEME -->
+      <section class="hs hs-colors" aria-hidden="true">
+        <div class="scheme" data-flip3d>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </section>
     </div>
   `;
 
-  const evImg = container.querySelector('#ab-ev-img');
-  const evYear = container.querySelector('#ab-ev-year');
-  const evTitle = container.querySelector('#ab-ev-title');
-  const evTag = container.querySelector('#ab-ev-tag');
-  container.querySelectorAll('[data-ab-ev]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.abEv || 0);
-      const ev = MEMORABLE_EVENTS[idx];
-      if (ev && evImg) {
-        evImg.src = ev.img;
-        evImg.alt = ev.title;
-        if (evYear) evYear.textContent = `[ ${ev.year} ]`;
-        if (evTitle) evTitle.textContent = ev.title;
-        if (evTag) evTag.textContent = `[ ${ev.tag} ]`;
-      }
-      container.querySelectorAll('[data-ab-ev]').forEach((b, i) => {
-        b.classList.toggle('pill-cta--lime', i === idx);
-        b.classList.toggle('pill-cta--forest', i !== idx);
-      });
-    });
-  });
-
-  // Key Members Ring Switcher
-  let keyIdx = 0;
-  const keyImg = container.querySelector('#ab-key-img');
-  const keyName = container.querySelector('#ab-key-name');
-  const keySub = container.querySelector('#ab-key-sub');
-  const setKeyMember = (next) => {
-    keyIdx = (next + KEY_MEMBERS.length) % KEY_MEMBERS.length;
-    const m = KEY_MEMBERS[keyIdx];
-    if (keyImg) keyImg.src = m.img;
-    if (keyName) keyName.textContent = m.name;
-    if (keySub) keySub.textContent = m.tag;
+  // 1. Dynamic --vx offset on .ab-events
+  const evSec = root.querySelector('#ab-events-sec');
+  const syncVx = () => {
+    if (!evSec) return;
+    if (window.innerWidth <= 899) {
+      evSec.style.setProperty('--vx', '0px');
+      return;
+    }
+    const bar = document.getElementById('topbar')?.offsetHeight || 72;
+    const u = (root.querySelector('.page--about')?.clientWidth || window.innerWidth) / 1920;
+    const vx = Math.max(0, window.innerHeight - bar - 1000 * u);
+    evSec.style.setProperty('--vx', `${vx.toFixed(1)}px`);
   };
-  container.querySelector('#ab-key-prev')?.addEventListener('click', () => setKeyMember(keyIdx - 1));
-  container.querySelector('#ab-key-next')?.addEventListener('click', () => setKeyMember(keyIdx + 1));
+  syncVx();
+  window.addEventListener('resize', syncVx, { passive: true });
 
-  // Re-bind dynamic scroll-to and modal buttons inside mounted /about view
-  container.querySelectorAll('[data-modal-open]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetBtn = document.querySelector(`.hs-foot [data-modal-open="${btn.dataset.modalOpen}"]`);
-      if (targetBtn && targetBtn !== btn) targetBtn.click();
-    });
+  // 2. Partner button
+  root.querySelector('#ab-partner-btn')?.addEventListener('click', () => {
+    if (openModal) openModal('partner');
   });
 
-  const stopGlass3D = initGlassMark3D(container.querySelector('#about-glass-mark'));
-  onSubContentReady?.();
+  // 3. Memorable Events (07) Interactive Switcher
+  const stepYear = root.querySelector('#ab-step-year');
+  const stepName = root.querySelector('#ab-step-name');
+  const stepMedia = root.querySelector('#ab-steps-media');
+  const stepImg = stepMedia?.querySelector('img');
+  const evLis = Array.from(root.querySelectorAll('#ab-events-list li'));
+  let curEv = 0;
+
+  const setEvent = (idx) => {
+    if (idx === curEv || !EVENTS[idx]) return;
+    curEv = idx;
+    evLis.forEach((li, i) => li.classList.toggle('is-active', i === idx));
+    if (stepYear) stepYear.textContent = `[ ${EVENTS[idx].year} ]`;
+    if (stepName) stepName.textContent = `[ ${EVENTS[idx].label} ]`;
+    if (stepMedia && stepImg) {
+      playShapeReveal(stepMedia, { from: stepImg, to: EVENTS[idx].img, levels: 0, plain: true, smooth: true });
+    }
+  };
+
+  evLis.forEach((li, i) => {
+    li.addEventListener('pointerenter', () => setEvent(i));
+    li.addEventListener('click', () => setEvent(i));
+  });
+
+  // Auto-cycle slowly through events on scroll progress through .ab-events__pin
+  const pinBox = root.querySelector('.ab-events__pin');
+  const onScrollEvents = () => {
+    if (!pinBox || window.innerWidth <= 899) return;
+    const r = pinBox.getBoundingClientRect();
+    const total = Math.max(1, pinBox.offsetHeight - window.innerHeight * 0.65);
+    if (r.top < window.innerHeight * 0.45 && r.bottom > window.innerHeight * 0.25) {
+      const p = Math.max(0, Math.min(0.999, (window.innerHeight * 0.45 - r.top) / total));
+      const idx = Math.floor(p * EVENTS.length);
+      if (idx !== curEv) setEvent(idx);
+    }
+  };
+  window.addEventListener('scroll', onScrollEvents, { passive: true });
+
+  // 4. Key Members Ring 6-Second Arc Timer + Radial Reveal
+  const mRing = root.querySelector('#ab-member-ring');
+  const mFace = root.querySelector('#ab-member-face');
+  const mImg = root.querySelector('#ab-member-img');
+  const mBar = root.querySelector('#ab-member-bar');
+  const mName = root.querySelector('#ab-member-name');
+  const mRole = root.querySelector('#ab-member-role');
+  const mMeta = root.querySelector('#ab-member-meta');
+
+  let mIdx = 0;
+  let mTween = null;
+  let mVisible = false;
+
+  const advanceMember = () => {
+    if (!mRing || !mFace || !mImg || !mBar) return;
+    mTween?.kill();
+    mBar.style.strokeDashoffset = '100';
+    mTween = gsap.to(mBar, {
+      strokeDashoffset: 0,
+      duration: 6,
+      ease: 'none',
+      onComplete: () => {
+        mIdx = (mIdx + 1) % KEY_MEMBERS.length;
+        const m = KEY_MEMBERS[mIdx];
+        mRing.dataset.peekSrc = m.peek;
+        if (mName) mName.textContent = `[ ${m.name} ]`;
+        if (mRole) mRole.textContent = `[ ${m.role} ]`;
+        if (mMeta) mMeta.textContent = `[ ${m.meta} ]`;
+        playShapeReveal(mFace, { from: mImg, to: m.img, levels: 0, plain: true, smooth: true }).finished.then(() => {
+          if (mVisible) advanceMember();
+        });
+      }
+    });
+  };
+
+  let mObserver = null;
+  if (mRing) {
+    mObserver = new IntersectionObserver(
+      (entries) => {
+        mVisible = Boolean(entries[0]?.isIntersecting);
+        if (mVisible) advanceMember();
+        else mTween?.pause();
+      },
+      { threshold: 0.2 }
+    );
+    mObserver.observe(mRing);
+  }
 
   return () => {
-    stopGlass3D();
+    window.removeEventListener('resize', syncVx);
+    window.removeEventListener('scroll', onScrollEvents);
+    mObserver?.disconnect();
+    mTween?.kill();
   };
 }

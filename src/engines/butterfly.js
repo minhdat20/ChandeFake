@@ -111,7 +111,7 @@ const WAYPOINTS = [
   { selector: '#section-scheme', x: 0.82, y: 0.28 },
   { selector: '.hs-strip', x: 0.22, y: 0.65 },
   { selector: '#section-land', x: 0.78, y: 0.36 },
-  { selector: '#section-about', x: 0.56, y: 0.28 },
+  { selector: '#section-about', x: 0.53, y: 0.26 },
   { selector: '#section-poster', x: 0.38, y: 0.26 },
   { selector: '#section-agenda', x: 0.22, y: 0.24 },
   { selector: '#section-wall', x: 0.76, y: 0.35 },
@@ -228,11 +228,14 @@ export function initButterfly() {
 
   const shouldShow = () => {
     if (currentRoute === '/gallery') return true;
-    if (currentRoute === '/about') return window.scrollY > 120;
+    if (currentRoute === '/about') return window.scrollY > window.innerHeight * 0.42;
+    const aboutEl = document.getElementById('section-about');
+    if (aboutEl) {
+      return aboutEl.getBoundingClientRect().top < window.innerHeight * 0.72;
+    }
     const heroEl = document.getElementById('section-hero');
     const heroH = heroEl ? heroEl.offsetHeight : 760;
-    // Reference video never shows butterfly over the top Hero white panel
-    return window.scrollY > heroH * 0.42;
+    return window.scrollY > heroH * 2.2;
   };
 
   const resolveAnchor = () => {
@@ -256,21 +259,54 @@ export function initButterfly() {
   const halfW = () => (canvas.offsetWidth || 512) * 0.5;
   const halfH = () => (canvas.offsetHeight || 512) * 0.5;
 
-  let curX = window.innerWidth * 0.74 - halfW();
-  let curY = window.innerHeight * 0.28 - halfH();
+  let curX = window.innerWidth * 0.14;
+  let curY = window.innerHeight * 0.46;
   let pokeVx = 0;
   let pokeVy = 0;
+  let wasVisible = false;
+  let spawnStart = 0;
+  let spawnedFromCircle = false;
   const start = performance.now();
+
+  const getLeftCirclePos = (hw, hh) => {
+    const portal =
+      document.querySelector('.hs-about .circle[data-creature="butterfly"]') ||
+      document.querySelector('.hs-about .circle') ||
+      document.querySelector('.ab-circles .circle');
+    if (portal && portal.getClientRects().length) {
+      const r = portal.getBoundingClientRect();
+      return { x: r.left + r.width * 0.5 - hw, y: r.top + r.height * 0.5 - hh };
+    }
+    return { x: window.innerWidth * 0.14 - hw, y: window.innerHeight * 0.46 - hh };
+  };
 
   function tick(now) {
     const visible = shouldShow();
+    const hw = halfW();
+    const hh = halfH();
+
+    if (visible && !wasVisible) {
+      if (currentRoute === '/' && !spawnedFromCircle) {
+        const org = getLeftCirclePos(hw, hh);
+        curX = org.x;
+        curY = org.y;
+        spawnStart = now;
+        spawnedFromCircle = true;
+      } else {
+        curX = window.innerWidth + 120;
+        curY = window.innerHeight * 0.16;
+      }
+    }
+    wasVisible = visible;
     canvas.classList.toggle('is-visible', visible);
 
     if (visible) {
       const t = Math.max(0, (now - start) * 0.001);
       const wp = resolveAnchor();
-      const hw = halfW();
-      const hh = halfH();
+
+      const spawnElapsed = spawnStart ? Math.min(1, (now - spawnStart) / 950) : 1;
+      const spawnEase = 1 - Math.pow(1 - spawnElapsed, 3);
+      root.scale.setScalar(spawnStart ? 0.16 + 0.84 * spawnEase : 1);
 
       const wanderScale = window.innerWidth <= 900 ? 0.45 : 1;
       const wanderX = (Math.sin(t * 0.95) * 64 + Math.cos(t * 0.55) * 32) * wanderScale;
@@ -289,15 +325,17 @@ export function initButterfly() {
       pokeVx *= 0.92;
       pokeVy *= 0.92;
 
+      const arcLift = spawnStart && spawnElapsed < 1 ? Math.sin(spawnElapsed * Math.PI) * -90 : 0;
       const destX = window.innerWidth * wp.x - hw + wanderX + pokeVx;
-      const destY = window.innerHeight * wp.y - hh + wanderY + pokeVy;
+      const destY = window.innerHeight * wp.y - hh + wanderY + pokeVy + arcLift;
 
+      const lerpRate = spawnStart && spawnElapsed < 1 ? 0.068 : 0.05;
       const dx = destX - curX;
       const dy = destY - curY;
-      curX += dx * 0.05;
-      curY += dy * 0.05;
+      curX += dx * lerpRate;
+      curY += dy * lerpRate;
 
-      const speedBoost = 1 + Math.min(1.6, Math.hypot(pokeVx, pokeVy) * 0.045);
+      const speedBoost = 1 + Math.min(1.6, Math.hypot(pokeVx, pokeVy) * 0.045) + (spawnStart && spawnElapsed < 1 ? 0.45 : 0);
       const flap = Math.sin(t * 11.2 * speedBoost) * 0.78 + 0.16;
       rightPivot.rotation.z = flap;
       leftPivot.rotation.z = -flap;

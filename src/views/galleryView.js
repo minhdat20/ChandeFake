@@ -1,392 +1,386 @@
-import { PORTRAITS, ROSTER } from '../data/bootcamp.js';
-
-const BASE_MEDIA = [
-  { img: '/assets/gallery-01.jpg', title: 'MISTY LAKE PIER', ratio: '1.33' },
-  { img: '/assets/gallery-02.jpg', title: 'EMERALD KAYAK', ratio: '1.33' },
-  { img: '/assets/gallery-03.jpg', title: 'TATAMI WORKSHOP', ratio: '1.33' },
-  { img: '/assets/gallery-04.jpg', title: 'GARDEN CREW', ratio: '1.33' },
-  { img: '/assets/gallery-05.jpg', title: 'PAVILION LUNCH', ratio: '0.78' },
-  { img: '/assets/gallery-06.jpg', title: 'MORNING POUR-OVER', ratio: '0.78' },
-  { img: '/assets/gallery-07.jpg', title: 'HOLOGRAPHIC ZINES', ratio: '0.78' },
-  { img: '/assets/gallery-08.jpg', title: 'GOLDEN POOLSIDE', ratio: '0.78' },
-  { img: '/assets/gallery-09.jpg', title: 'PINE FOREST DJ', ratio: '1.33' },
-  { img: '/assets/gallery-10.jpg', title: 'TERRACOTTA HANDS', ratio: '1.33' },
-  { img: '/assets/gallery-11.jpg', title: 'GRASS EASEL JAM', ratio: '1.33' },
-  { img: '/assets/gallery-12.jpg', title: 'DECK PUPPIES & FILM', ratio: '1.33' },
-  { img: '/assets/agenda-1.jpg', title: 'CABIN MORNING', ratio: '1.33' },
-  { img: '/assets/story-walk.jpg', title: 'MISTY PINE TRAIL', ratio: '1.33' },
-  { img: '/assets/agenda-2.jpg', title: 'CAMPFIRE NIGHTS', ratio: '0.82' },
-  { img: '/assets/agenda-3.jpg', title: 'PICNIC WORKSHOP', ratio: '1.33' },
-  { img: '/assets/story-invite.jpg', title: 'PRINTED INVITES', ratio: '1.33' },
-  { img: '/assets/land-bg.jpg', title: 'CRAFT TABLE', ratio: '1.45' },
-  { img: '/assets/about-butterfly.jpg', title: 'FLORA & FLUTTER', ratio: '1.33' },
-  { img: '/assets/quote-meadow.jpg', title: 'HIGHLAND MEADOW', ratio: '0.78' },
-  ...PORTRAITS.map((src, i) => ({
-    img: src,
-    title: ROSTER[i]?.name || `CREATIVE 0${i + 1}`,
-    ratio: '1.0'
-  }))
+const GALLERY_ITEMS = [
+  { name: 'KE RETREAT MORNING', img: '/assets/gallery-01.jpg' },
+  { name: 'PINE TRAIL 06', img: '/assets/gallery-02.jpg' },
+  { name: 'CABIN GATHERING', img: '/assets/gallery-03.jpg' },
+  { name: 'OUTDOOR CRITIQUE', img: '/assets/gallery-04.jpg' },
+  { name: 'CERAMIC HANDS', img: '/assets/gallery-05.jpg' },
+  { name: 'GREENHOUSE SKETCH', img: '/assets/gallery-06.jpg' },
+  { name: 'LATE STUDIO JAM', img: '/assets/gallery-07.jpg' },
+  { name: 'STILT HOUSE TALK', img: '/assets/gallery-08.jpg' },
+  { name: 'CHANDE NIGHT 02AM', img: '/assets/gallery-09.jpg' },
+  { name: 'FOREST PICNIC', img: '/assets/gallery-10.jpg' },
+  { name: 'WORKJAM TABLE', img: '/assets/gallery-11.jpg' },
+  { name: 'LAST MORNING FAREWELL', img: '/assets/gallery-12.jpg' },
+  { name: 'HILL CLIMB', img: '/assets/agenda-1.jpg' },
+  { name: 'DESIGN SESSION', img: '/assets/agenda-2.jpg' },
+  { name: 'MORNING DEW', img: '/assets/agenda-3.jpg' },
+  { name: 'WALK UPHILL', img: '/assets/story-walk.jpg' },
+  { name: 'INVITATION CARDS', img: '/assets/story-invite.jpg' },
+  { name: 'BUTTERFLY GARDEN', img: '/assets/about-butterfly.jpg' },
+  { name: 'MEADOW LANDSCAPE', img: '/assets/land-bg.jpg' },
+  { name: 'MEADOW WIND', img: '/assets/quote-meadow.jpg' }
 ];
 
-// 30 slots distributed radially across 3D Z-depth tunnel (true perspective fly-through!)
-const Z_SPAN = 1800;
-const Z_NEAR = 140;
-const FOCAL = 460;
+const NOTES_STORAGE_KEY = 'chande_g3_notes_v1';
 
-const TUNNEL_SLOTS = Array.from({ length: 30 }, (_, i) => {
-  const golden = 2.3999632297; // golden angle for natural non-grid scatter
-  const angle = i * golden + ((i % 3) - 1) * 0.14;
-  const ringDist = 0.24 + ((i * 0.37) % 0.72);
-  return {
-    idx: i,
-    angle,
-    radiusX: ringDist * 1.18,
-    radiusY: ringDist * 0.86,
-    baseW: 135 + ((i * 47) % 130),
-    z0: (i / 30) * Z_SPAN,
-    mediaIdx: i % BASE_MEDIA.length
-  };
-});
+const DEFAULT_NOTES = {
+  'KE RETREAT MORNING': [
+    { who: 'MINGG', emoji: '🌿', msg: 'Waking up at 6AM to pine fog and filter coffee.' },
+    { who: 'KAIXA', emoji: '✨', msg: 'Best opener of Season 06.' }
+  ],
+  'CERAMIC HANDS': [
+    { who: 'HANLION', emoji: '🔥', msg: 'Zero screens for 3 hours straight.' }
+  ],
+  'CHANDE NIGHT 02AM': [
+    { who: 'HUY PHAN', emoji: '🎵', msg: 'Still hearing those basslines in the woods.' }
+  ]
+};
 
-const EMOJIS = ['🐺', '🐻', '🦊', '🐯', '🐶', '🐟', '🐷', '👨‍🌾'];
-
-function smoothstep(edge0, edge1, x) {
-  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
+function readNotes(name) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || '{}');
+    const custom = Array.isArray(raw[name]) ? raw[name] : [];
+    const base = DEFAULT_NOTES[name] || [];
+    return [...base, ...custom];
+  } catch {
+    return DEFAULT_NOTES[name] || [];
+  }
 }
 
-export function mountGalleryView(container) {
-  if (!container) return () => {};
+function saveNote(name, note) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || '{}');
+    if (!Array.isArray(raw[name])) raw[name] = [];
+    raw[name].push(note);
+    localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(raw));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
-  const notesByIdx = new Map();
-  notesByIdx.set(0, [
-    { em: '🐺', name: 'HẢI PHẠM', msg: 'GIA ĐÌNH NHÀY XÔI TÔI YÊU' },
-    { em: '🐻', name: 'MINGG', msg: 'BỨC ẢNH CHỤP ĐẦU TIÊN CỦA NĂM 2026' }
-  ]);
+export function mountGalleryView(root) {
+  if (!root) return () => { };
 
-  container.innerHTML = `
-    <div class="g3-stage" id="g3-stage">
+  root.innerHTML = `
+    <div class="g3 g3-stage" id="g3-stage" aria-label="Chande Infinite Stamp Gallery">
       <div class="g3-topo" aria-hidden="true"></div>
-      <div class="g3-field" id="g3-field">
-        ${TUNNEL_SLOTS.map((slot, i) => {
-          const media = BASE_MEDIA[slot.mediaIdx];
-          return `
-          <button
-            type="button"
-            class="g3-photo"
-            data-g3-idx="${i}"
-            style="width:${(slot.baseW / 16).toFixed(2)}rem;"
-          >
-            <img src="${media.img}" alt="${media.title}" style="aspect-ratio:${media.ratio};" draggable="false" />
-          </button>`;
-        }).join('')}
-      </div>
-    </div>
+      <div class="g3-field" id="g3-field"></div>
 
-    <!-- Lightbox & Horizontal 2-Column 3D Flippable Postage-Stamp Postcard -->
-    <div class="g3-lb" id="g3-lb" aria-hidden="true">
-      <div class="g3-lb__backdrop" id="g3-lb-close-bg"></div>
-      <div class="g3-lb__wrap" id="g3-lb-wrap">
-        <div class="g3-card" id="g3-card">
-          <div class="g3-card__face g3-card__front">
-            <img id="g3-lb-img" src="" alt="" />
-          </div>
-          <div class="g3-card__face g3-card__back">
-            <div class="g3-postcard">
-              <div class="g3-postcard__left">
-                <div class="g3-notes" id="g3-notes"></div>
-              </div>
-              <div class="g3-postcard__right">
-                <form class="g3-chat__form" id="g3-chat-form">
-                  <label class="g3-field-label mono" for="g3-name">YOUR NAME</label>
-                  <input type="text" id="g3-name" required placeholder="ENTER YOUR NAME" />
-
-                  <span class="g3-field-label mono">YOUR AVATAR</span>
-                  <div class="g3-emojis" id="g3-emojis">
-                    ${EMOJIS.map((em, i) => `<button type="button" class="g3-em ${i === 0 ? 'is-active' : ''}" data-em="${em}">${em}</button>`).join('')}
-                  </div>
-
-                  <label class="g3-field-label mono" for="g3-heart">SHARE YOUR HEART</label>
-                  <textarea rows="3" id="g3-heart" required placeholder="WRITE SOMETHING GOOD"></textarea>
-
-                  <div class="g3-postcard__foot">
-                    <button type="submit" class="g3-send-btn mono">
-                      <span>SEND THE LOVE</span>
-                      <span>→</span>
-                    </button>
-                    <div class="g3-postal-stamp" aria-hidden="true">
-                      <svg viewBox="0 0 110 110">
-                        <circle cx="55" cy="55" r="44" fill="none" stroke="#d93822" stroke-width="3" />
-                        <circle cx="55" cy="55" r="35" fill="none" stroke="#d93822" stroke-width="1.5" stroke-dasharray="4 3" />
-                        <text x="55" y="48" text-anchor="middle" fill="#d93822" font-size="18" font-weight="700" font-family="Phudu, sans-serif">Chande</text>
-                        <text x="55" y="68" text-anchor="middle" fill="#d93822" font-size="9" font-family="Geist Mono, monospace">SEASON 06</text>
+      <div class="g3-lb" id="g3-lb" aria-hidden="true">
+        <div class="g3-lb__backdrop" id="g3-lb-close-bg"></div>
+        <div class="g3-lb__wrap" id="g3-lb-wrap">
+          <div class="g3-card" id="g3-card">
+            <div class="g3-card__face g3-card__front">
+              <img id="g3-front-img" src="" alt="" />
+            </div>
+            <div class="g3-card__face g3-card__back">
+              <div class="g3-postcard">
+                <div class="g3-postcard__left">
+                  <div class="mono" style="font-size:0.75rem;font-weight:600;margin-bottom:0.85rem">[ POSTCARD WALL · <span id="g3-post-title"></span> ]</div>
+                  <div class="g3-notes" id="g3-notes"></div>
+                </div>
+                <div class="g3-postcard__right">
+                  <form class="g3-chat__form" id="g3-note-form">
+                    <span class="g3-field-label mono">MOOD STAMP</span>
+                    <div class="g3-emojis" id="g3-emojis">
+                      <button type="button" class="g3-em is-active" data-em="🌿">🌿</button>
+                      <button type="button" class="g3-em" data-em="✨">✨</button>
+                      <button type="button" class="g3-em" data-em="🔥">🔥</button>
+                      <button type="button" class="g3-em" data-em="🍵">🍵</button>
+                      <button type="button" class="g3-em" data-em="📸">📸</button>
+                    </div>
+                    <label class="g3-field-label mono" for="g3-who">YOUR NAME</label>
+                    <input id="g3-who" required maxlength="28" placeholder="DESIGNER / ALIAS" />
+                    <label class="g3-field-label mono" for="g3-msg">POSTCARD NOTE</label>
+                    <textarea id="g3-msg" required rows="3" maxlength="180" placeholder="Leave a memory for the crew..."></textarea>
+                    <div class="g3-postcard__foot">
+                      <button type="submit" class="g3-send-btn mono">
+                        <span>SEND THE LOVE</span>
+                        <span>→</span>
+                      </button>
+                      <svg class="g3-postal-stamp" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="#c83728" stroke-width="2.2" stroke-dasharray="4 3" />
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="#c83728" stroke-width="1.5" />
+                        <text x="50" y="46" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="#c83728">CHANDE</text>
+                        <text x="50" y="59" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" fill="#c83728">2026·VN</text>
                       </svg>
                     </div>
-                  </div>
-                </form>
+                  </form>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="g3-bar">
-          <button type="button" class="g3-icon-btn g3-spread-btn" id="g3-chat-btn" aria-label="Spread the warmth" title="Spread the warmth">
-            <span class="g3-spread-ico">☺</span>
-            <span class="g3-spread-txt mono">SPREAD THE WARMTH!</span>
-          </button>
-          <button type="button" class="g3-icon-btn" id="g3-flip" aria-label="Flip postcard" title="Flip postcard">↻</button>
-          <button type="button" class="g3-icon-btn is-close" id="g3-lb-close" aria-label="Close" title="Close">×</button>
+          <div class="g3-bar" role="toolbar" aria-label="Postcard controls">
+            <button type="button" class="g3-icon-btn" id="g3-prev" data-tip="Previous photo" aria-label="Previous photo">←</button>
+            <button type="button" class="g3-icon-btn g3-icon-btn--msg" id="g3-flip" data-tip="Flip postcard">FLIP POSTCARD</button>
+            <button type="button" class="g3-icon-btn" id="g3-dl" data-tip="Download" aria-label="Download image">↓</button>
+            <button type="button" class="g3-icon-btn" id="g3-next" data-tip="Next photo" aria-label="Next photo">→</button>
+            <button type="button" class="g3-icon-btn" id="g3-close" data-tip="Close" aria-label="Close lightbox">×</button>
+          </div>
         </div>
       </div>
     </div>
   `;
 
-  const stage = container.querySelector('#g3-stage');
-  const photos = Array.from(container.querySelectorAll('.g3-photo'));
-  const photoImgs = photos.map((el) => el.querySelector('img'));
+  const stage = root.querySelector('#g3-stage');
+  const field = root.querySelector('#g3-field');
+  const lb = root.querySelector('#g3-lb');
+  const lbWrap = root.querySelector('#g3-lb-wrap');
+  const card = root.querySelector('#g3-card');
+  const frontImg = root.querySelector('#g3-front-img');
+  const postTitle = root.querySelector('#g3-post-title');
+  const notesEl = root.querySelector('#g3-notes');
+  const noteForm = root.querySelector('#g3-note-form');
+  const whoInput = root.querySelector('#g3-who');
+  const msgInput = root.querySelector('#g3-msg');
 
-  let scrollDepth = 260;
-  let targetDepth = 260;
-  let panX = 0;
-  let panY = 0;
-  let targetPanX = 0;
-  let targetPanY = 0;
-  let mouseNX = 0;
-  let mouseNY = 0;
-  let smoothMouseX = 0;
-  let smoothMouseY = 0;
-  let dragging = false;
-  let moved = false;
-  let sx = 0;
-  let sy = 0;
-  let lastX = 0;
-  let lastY = 0;
-  let intro = 0;
-  let raf = 0;
+  const CHUNK_W = 1480;
+  const CHUNK_H = 1040;
+  const DEPTH = 1200;
 
-  const currentCycle = new Int32Array(TUNNEL_SLOTS.length);
-  const slotMediaIdx = TUNNEL_SLOTS.map((s) => s.mediaIdx);
+  const tiles = [];
+  const seeded = (n) => {
+    const x = Math.sin(n * 9999.13) * 10000;
+    return x - Math.floor(x);
+  };
 
-  function pickUniqueMedia(slotIdx) {
-    const used = new Set();
-    for (let j = 0; j < slotMediaIdx.length; j++) {
-      if (j !== slotIdx) used.add(slotMediaIdx[j]);
-    }
-    const start = (slotMediaIdx[slotIdx] + 7) % BASE_MEDIA.length;
-    for (let offset = 0; offset < BASE_MEDIA.length; offset++) {
-      const candidate = (start + offset) % BASE_MEDIA.length;
-      if (!used.has(candidate)) return candidate;
-    }
-    return start;
+  for (let i = 0; i < 36; i++) {
+    const item = GALLERY_ITEMS[i % GALLERY_ITEMS.length];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'g3-photo';
+    btn.setAttribute('aria-label', item.name);
+
+    const w = Math.round(180 + seeded(i * 3 + 1) * 115);
+    const h = Math.round(w * (0.72 + seeded(i * 5 + 2) * 0.62));
+    const im = document.createElement('img');
+    im.src = item.img;
+    im.alt = item.name;
+    im.loading = 'lazy';
+    im.style.height = `${h}px`;
+    btn.style.width = `${w}px`;
+    btn.appendChild(im);
+    field.appendChild(btn);
+
+    const x = (seeded(i * 7 + 3) - 0.5) * CHUNK_W * 1.45;
+    const y = (seeded(i * 11 + 5) - 0.5) * CHUNK_H * 1.45;
+    const z = seeded(i * 13 + 7) * DEPTH;
+    const rot = (seeded(i * 17 + 11) - 0.5) * 10;
+
+    tiles.push({ btn, itemIndex: i % GALLERY_ITEMS.length, baseX: x, baseY: y, baseZ: z, rot, w, h });
   }
 
-  const loop = () => {
-    intro = Math.min(1, intro + 0.032);
-    const introEase = 1 - Math.pow(1 - intro, 3);
+  let camX = 0;
+  let camY = 0;
+  let camZ = 0;
+  let velX = 0;
+  let velY = 0;
+  let velZ = 0;
+  let introProgress = 0;
+  const introStart = performance.now();
 
-    // Gentle constant ambient forward drift + interactive wheel Z-travel
-    targetDepth += 0.35;
-    scrollDepth += (targetDepth - scrollDepth) * 0.075;
-    smoothMouseX += (mouseNX - smoothMouseX) * 0.08;
-    smoothMouseY += (mouseNY - smoothMouseY) * 0.08;
+  let dragging = false;
+  let moved = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
 
-    if (!dragging) {
-      targetPanX *= 0.95;
-      targetPanY *= 0.95;
-    }
-    panX += (targetPanX - panX) * 0.1;
-    panY += (targetPanY - panY) * 0.1;
+  let activeIndex = -1;
+  let selectedEmoji = '🌿';
 
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const topBarH = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 5) * rootFont;
-    const centerX = vw * 0.5;
-    const centerY = topBarH + (vh - topBarH) * 0.5;
-    const spreadScale = Math.min(vw, vh) * 0.68;
-    const mobileScale = vw <= 900 ? 0.65 : 1;
-
-    for (let i = 0; i < TUNNEL_SLOTS.length; i++) {
-      const slot = TUNNEL_SLOTS[i];
-      const el = photos[i];
-
-      const rawPos = (slot.z0 - scrollDepth) / Z_SPAN;
-      const cycle = Math.floor(rawPos);
-      // normDepth: 1 = far vanishing center, 0 = near camera
-      const normDepth = rawPos - cycle;
-      const z = Z_NEAR + normDepth * (Z_SPAN - Z_NEAR);
-
-      if (cycle !== currentCycle[i]) {
-        currentCycle[i] = cycle;
-        const nextIdx = pickUniqueMedia(i);
-        slotMediaIdx[i] = nextIdx;
-        const nextMedia = BASE_MEDIA[nextIdx];
-        const imgEl = photoImgs[i];
-        if (imgEl && imgEl.getAttribute('src') !== nextMedia.img) {
-          imgEl.src = nextMedia.img;
-          imgEl.alt = nextMedia.title;
-          imgEl.style.aspectRatio = nextMedia.ratio;
-        }
-      }
-
-      // True 3D perspective projection outward from center
-      const proj = FOCAL / z;
-      const rx = Math.cos(slot.angle) * slot.radiusX * spreadScale;
-      const ry = Math.sin(slot.angle) * slot.radiusY * spreadScale;
-      const x = centerX + (rx + panX - smoothMouseX * 140) * proj;
-      const y = centerY + (ry + panY - smoothMouseY * 100) * proj;
-
-      // Fade cleanly at far horizon & near camera clip
-      let opacity = 1;
-      if (normDepth > 0.78) {
-        opacity = 1 - smoothstep(0.78, 0.98, normDepth);
-      } else if (normDepth < 0.12) {
-        opacity = smoothstep(0.01, 0.12, normDepth);
-      }
-      opacity *= introEase;
-
-      const scale = proj * 2.1 * mobileScale * (0.45 + 0.55 * introEase);
-      const blur = normDepth > 0.72 ? (normDepth - 0.72) * 8 : 0;
-
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-      el.style.opacity = opacity.toFixed(3);
-      el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
-      el.style.zIndex = String(Math.round((1 - normDepth) * 1000));
-      el.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
-    }
-
-    raf = requestAnimationFrame(loop);
-  };
-  raf = requestAnimationFrame(loop);
-
-  const onDown = (e) => {
-    dragging = true;
-    moved = false;
-    stage.classList.add('is-grabbing');
-    sx = lastX = e.clientX;
-    sy = lastY = e.clientY;
-  };
-
-  const onMove = (e) => {
-    mouseNX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
-    mouseNY = e.clientY / Math.max(1, window.innerHeight) - 0.5;
-
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
-    targetPanX = Math.max(-360, Math.min(360, targetPanX + dx * 1.4));
-    targetPanY = Math.max(-260, Math.min(260, targetPanY + dy * 1.4));
-    lastX = e.clientX;
-    lastY = e.clientY;
-  };
-
-  const onUp = () => {
-    dragging = false;
-    stage.classList.remove('is-grabbing');
-  };
-
-  const onWheel = (e) => {
-    e.preventDefault();
-    targetDepth += e.deltaY * 1.65;
-  };
-
-  stage.addEventListener('pointerdown', onDown);
-  window.addEventListener('pointermove', onMove, { passive: true });
-  window.addEventListener('pointerup', onUp);
-  stage.addEventListener('wheel', onWheel, { passive: false });
-
-  // Lightbox + Horizontal Postage-Stamp Postcard Flip
-  const lb = container.querySelector('#g3-lb');
-  const lbWrap = container.querySelector('#g3-lb-wrap');
-  const card = container.querySelector('#g3-card');
-  const lbImg = container.querySelector('#g3-lb-img');
-  const notesEl = container.querySelector('#g3-notes');
-  let activeItemIdx = 0;
-  let activeEmoji = EMOJIS[0];
-
-  const syncFlipState = (flipped) => {
-    card.classList.toggle('is-flipped', flipped);
-    lbWrap.classList.toggle('is-postcard', flipped);
-  };
-
-  const renderNotes = () => {
-    const list = notesByIdx.get(activeItemIdx) || [];
+  const renderNotes = (name) => {
+    const list = readNotes(name);
     if (!list.length) {
-      notesEl.innerHTML = `<p class="g3-notes__empty mono">NO MESSAGES ON THIS PHOTO YET. BE THE FIRST!</p>`;
+      notesEl.innerHTML = `<p class="g3-notes__empty mono">[ NO POSTCARD NOTES YET — BE THE FIRST ]</p>`;
       return;
     }
     notesEl.innerHTML = list
       .map(
         (n) => `
         <div class="g3-note-card">
-          <div class="g3-note-card__who mono">${n.em} ${n.name}</div>
-          <div class="g3-note-card__msg mono">${n.msg}</div>
-        </div>`
+          <div class="g3-note-card__who mono">${n.emoji || '🌿'} [ ${n.who} ]</div>
+          <div class="g3-note-card__msg">${n.msg.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</div>
+        </div>
+      `
       )
       .join('');
   };
 
-  photos.forEach((st) => {
-    st.addEventListener('click', () => {
-      if (moved) return;
-      activeItemIdx = Number(st.dataset.g3Idx || 0);
-      const item = BASE_MEDIA[slotMediaIdx[activeItemIdx]];
-      if (!item) return;
-      lbImg.src = item.img;
-      lbImg.alt = item.title;
-      syncFlipState(false);
-      renderNotes();
-      lb.classList.add('is-open');
-      lb.setAttribute('aria-hidden', 'false');
-    });
-  });
-
-  const closeLb = () => {
-    if (document.activeElement && lb.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
-    lb.classList.remove('is-open');
-    lb.setAttribute('aria-hidden', 'true');
+  const openLightbox = (idx) => {
+    activeIndex = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+    const item = GALLERY_ITEMS[activeIndex];
+    frontImg.src = item.img;
+    frontImg.alt = item.name;
+    postTitle.textContent = item.name;
+    renderNotes(item.name);
+    card.classList.remove('is-flipped');
+    lbWrap.classList.remove('is-postcard');
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
   };
 
-  container.querySelector('#g3-flip')?.addEventListener('click', () => {
-    syncFlipState(!card.classList.contains('is-flipped'));
-  });
-  container.querySelector('#g3-chat-btn')?.addEventListener('click', () => {
-    syncFlipState(true);
-    setTimeout(() => container.querySelector('#g3-name')?.focus(), 320);
-  });
-  container.querySelector('#g3-lb-close')?.addEventListener('click', closeLb);
-  container.querySelector('#g3-lb-close-bg')?.addEventListener('click', closeLb);
+  const closeLightbox = () => {
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    card.classList.remove('is-flipped');
+    lbWrap.classList.remove('is-postcard');
+  };
 
-  container.querySelectorAll('.g3-em').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('.g3-em').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      activeEmoji = btn.dataset.em || '🐺';
+  tiles.forEach((t) => {
+    t.btn.addEventListener('click', () => {
+      if (moved) return;
+      openLightbox(t.itemIndex);
     });
   });
 
-  container.querySelector('#g3-chat-form')?.addEventListener('submit', (e) => {
+  root.querySelector('#g3-emojis')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.g3-em');
+    if (!b) return;
+    selectedEmoji = b.dataset.em || '🌿';
+    root.querySelectorAll('.g3-em').forEach((el) => el.classList.toggle('is-active', el === b));
+  });
+
+  noteForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const nameInput = container.querySelector('#g3-name');
-    const heartInput = container.querySelector('#g3-heart');
-    const list = notesByIdx.get(activeItemIdx) ? [...notesByIdx.get(activeItemIdx)] : [];
-    list.push({
-      em: activeEmoji,
-      name: nameInput.value.trim().toUpperCase(),
-      msg: heartInput.value.trim().toUpperCase()
-    });
-    notesByIdx.set(activeItemIdx, list);
-    nameInput.value = '';
-    heartInput.value = '';
-    renderNotes();
+    if (activeIndex < 0) return;
+    const who = whoInput.value.trim().toUpperCase();
+    const msg = msgInput.value.trim();
+    if (!who || !msg) return;
+    const name = GALLERY_ITEMS[activeIndex].name;
+    saveNote(name, { who, emoji: selectedEmoji, msg });
+    msgInput.value = '';
+    renderNotes(name);
   });
+
+  root.querySelector('#g3-flip')?.addEventListener('click', () => {
+    const flipped = card.classList.toggle('is-flipped');
+    lbWrap.classList.toggle('is-postcard', flipped);
+  });
+  root.querySelector('#g3-prev')?.addEventListener('click', () => openLightbox(activeIndex - 1));
+  root.querySelector('#g3-next')?.addEventListener('click', () => openLightbox(activeIndex + 1));
+  root.querySelector('#g3-dl')?.addEventListener('click', () => {
+    if (activeIndex < 0) return;
+    const item = GALLERY_ITEMS[activeIndex];
+    const a = document.createElement('a');
+    a.href = item.img;
+    a.download = `${item.name.toLowerCase().replace(/\s+/g, '-')}.jpg`;
+    a.click();
+  });
+  root.querySelector('#g3-close')?.addEventListener('click', closeLightbox);
+  root.querySelector('#g3-lb-close-bg')?.addEventListener('click', closeLightbox);
+
+  const onPointerDown = (e) => {
+    if (lb.classList.contains('is-open')) return;
+    dragging = true;
+    moved = false;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    stage.classList.add('is-grabbing');
+  };
+
+  const onPointerMove = (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (Math.hypot(dx, dy) > 5) moved = true;
+    velX += -dx * 0.48;
+    velY += -dy * 0.48;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+  };
+
+  const onPointerUp = () => {
+    dragging = false;
+    stage.classList.remove('is-grabbing');
+  };
+
+  const onWheel = (e) => {
+    if (lb.classList.contains('is-open')) return;
+    e.preventDefault();
+    velZ += (e.deltaY || e.deltaX) * 0.65;
+  };
+
+  const keys = new Set();
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) {
+      closeLightbox();
+      return;
+    }
+    if (lb.classList.contains('is-open')) {
+      if (e.key === 'ArrowRight') openLightbox(activeIndex + 1);
+      if (e.key === 'ArrowLeft') openLightbox(activeIndex - 1);
+      return;
+    }
+    keys.add(e.key.toLowerCase());
+  };
+  const onKeyUp = (e) => keys.delete(e.key.toLowerCase());
+
+  stage.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerup', onPointerUp);
+  stage.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+
+  let rafId = 0;
+  const wrap = (v, period) => ((((v + period * 0.5) % period) + period) % period) - period * 0.5;
+
+  const tick = (now) => {
+    if (!root.isConnected) return;
+    if (!lb.classList.contains('is-open')) {
+      if (keys.has('w') || keys.has('arrowup')) velZ += 2.2;
+      if (keys.has('s') || keys.has('arrowdown')) velZ -= 2.2;
+      if (keys.has('a') || keys.has('arrowleft')) velX -= 2.4;
+      if (keys.has('d') || keys.has('arrowright')) velX += 2.4;
+      if (keys.has('q')) velY -= 2.0;
+      if (keys.has('e')) velY += 2.0;
+
+      camX += velX;
+      camY += velY;
+      camZ += velZ;
+      velX *= 0.88;
+      velY *= 0.88;
+      velZ *= 0.88;
+    }
+
+    introProgress = Math.min(1, (now - introStart) / 950);
+    const introEase = 1 - Math.pow(1 - introProgress, 3);
+    const vw = stage.clientWidth || window.innerWidth;
+    const vh = stage.clientHeight || window.innerHeight;
+    const spanW = Math.max(vw * 1.45, CHUNK_W);
+    const spanH = Math.max(vh * 1.45, CHUNK_H);
+
+    tiles.forEach((t) => {
+      const rz = (((t.baseZ - camZ) % DEPTH) + DEPTH) % DEPTH;
+      const distNorm = rz / DEPTH; // 0 = near, 1 = far
+      const scale = (0.34 + (1 - distNorm) * 0.92) * introEase;
+      const rx = wrap(t.baseX - camX, spanW) * (0.55 + (1 - distNorm) * 0.65);
+      const ry = wrap(t.baseY - camY, spanH) * (0.55 + (1 - distNorm) * 0.65);
+      const sx = vw * 0.5 + rx * introEase - t.w * 0.5;
+      const sy = vh * 0.5 + ry * introEase - t.h * 0.5;
+
+      let alpha = 1;
+      if (distNorm > 0.72) alpha = Math.max(0.08, 1 - (distNorm - 0.72) / 0.28);
+      if (distNorm < 0.08) alpha = Math.max(0.15, distNorm / 0.08);
+      alpha *= introEase;
+
+      t.btn.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${t.rot.toFixed(2)}deg)`;
+      t.btn.style.opacity = alpha.toFixed(3);
+      t.btn.style.zIndex = String(Math.round((1 - distNorm) * 1000));
+      t.btn.style.filter = distNorm > 0.65 ? `blur(${((distNorm - 0.65) * 4).toFixed(1)}px)` : 'none';
+    });
+
+    rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
 
   return () => {
-    cancelAnimationFrame(raf);
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', onUp);
+    cancelAnimationFrame(rafId);
+    stage.removeEventListener('pointerdown', onPointerDown);
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    stage.removeEventListener('wheel', onWheel);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
   };
 }

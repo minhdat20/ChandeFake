@@ -2,6 +2,7 @@ import './styles/main.css';
 import { initCubeFields } from './engines/cubeField.js';
 import { initPosterStack } from './engines/posterStack.js';
 import { initButterfly } from './engines/butterfly.js';
+import { initGlassBubble } from './engines/glassBubble.js';
 import {
   initPreloader,
   initHeroCards,
@@ -21,11 +22,12 @@ window.addEventListener('DOMContentLoaded', () => {
   initHeroTileBurst();
   initRecapPreview();
   initLandCutouts();
+  initGlassBubble();
   initRingCanvases();
   initPosterStack();
   initButterfly();
 
   const lenis = initScrollExperience();
-  const { closeMenu, closeModal } = initUI(lenis);
-  initRouter({ lenis, closeMenu, closeModal });
+  const { closeMenu, closeModal, openModal } = initUI(lenis);
+  initRouter({ lenis, closeMenu, closeModal, openModal });
 });
